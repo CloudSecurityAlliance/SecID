@@ -4,7 +4,7 @@
 Resolvers build a subpath URL from exactly one field: a node's ``data.url``.
 SecID-Service (src/resolver.ts, resolveChildUrl) and SecID-Server-API
 (resolver.py) both read ``child.data.url`` and nothing else. A ``{id}``-style
-template placed only in ``data.urls[]`` is therefore dead: the resolver reports
+template placed only in ``data.urls[]`` is thereforee dead: the resolver reports
 the identifier as found and returns no URL at all.
 
 That is how 174 DISA STIG rule nodes (14,150 V-IDs) went live resolving to
