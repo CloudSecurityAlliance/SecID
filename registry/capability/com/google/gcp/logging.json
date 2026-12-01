@@ -232,14 +232,14 @@
       "description": "Cloud Monitoring alert policies on metrics",
       "weight": 100,
       "data": {
-        "description": "Alert policies that trigger notifications when metrics meet specified conditions. Supports metric threshold alerts (value exceeds limit), metric absence alerts (metric stops reporting), and forecast-based alerts (predicted to cross threshold). Notification channels include email, SMS, Slack, PagerDuty, webhooks, and Pub/Sub.",
+        "description": "Alert policies that trigger notifications when metrics meet specified conditions. Supports metric threshold alerts (value exceeds limit), metric absense alerts (metric stops reporting), and forecast-based alerts (predicted to cross threshold). Notification channels include email, SMS, Slack, PagerDuty, webhooks, and Pub/Sub.",
         "options": [
           {
             "type": "Metric threshold",
             "description": "Alert when metric value crosses a threshold for a specified duration"
           },
           {
-            "type": "Metric absence",
+            "type": "Metric absense",
             "description": "Alert when a metric stops reporting for a specified duration"
           },
           {
