@@ -8,7 +8,7 @@
 
 SecID registry data includes URLs, email addresses, policy descriptions, and null values that represent negative findings ("we checked, they don't have one"). Currently there's no way to know *when* any of this was verified.
 
-Git history tracks when files were committed, but not when the real-world facts were last confirmed accurate. This distinction matters because:
+Git history tracks when files were comitted, but not when the real-world facts were last confirmed accurate. This distinction matters because:
 
 - A `null` `security_txt` from 6 months ago needs re-checking; a `null` from last week is trustworthy
 - A PSIRT URL confirmed working last week is reliable; one set 2 years ago might 404
