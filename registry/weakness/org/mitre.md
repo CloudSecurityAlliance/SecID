@@ -90,7 +90,7 @@ release dates, schema versions, official URLs, SHA-256 hashes and all IDs by kin
 Run `python3 scripts/sync-cwe.py --check` offline, or add
 `--archive-dir /path/to/archives` to check the downloaded catalogs against it.
 The CI regression gate checks every numeric ID from 0 through 2100 in each release,
-including case variants and the absence of newer entries in older releases.
+including case variants and the absense of newer entries in older releases.
 
 ### Key CWEs
 
