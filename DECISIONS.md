@@ -745,7 +745,7 @@ manifest pins each ZIP's SHA-256, release date, schema and IDs. `sync-cwe.py`
 reproduces the registry; `--archive-dir` verifies it against the upstream ZIPs.
 An added CI test checks generation and exhaustive numeric membership, case
 variants, invalid IDs, the category/grouping schema transition and CWE-1448's
-absence before 4.20. Existing CI gates and reviewer instructions are unchanged.
+absense before 4.20. Existing CI gates and reviewer instructions are unchanged.
 
 Explicit versions link to the complete archived ZIP with instructions for selecting
 the requested ID. Unversioned HTML/API links remain live. The API reported 4.21
