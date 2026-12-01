@@ -19,7 +19,7 @@ This report focuses on identifying what mappings should exist, independent of wh
 
 Each recommended mapping is tagged with one or more categories explaining why it matters:
 
-- **Table Stakes** - Customers expect this as baseline coverage; absence looks like a gap
+- **Table Stakes** - Customers expect this as baseline coverage; absense looks like a gap
 - **Regulatory Pressure** - Compliance requirements are driving customer demand
 - **Competitive Differentiation** - Opportunity to lead the market while others lack coverage
 - **Visibility/Marketing** - Popular frameworks that drive awareness and demonstrate relevance
