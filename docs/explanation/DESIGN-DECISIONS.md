@@ -2591,7 +2591,7 @@ Same reasoning as `content_type`: if `?lang=de` silently returned English, the q
 
 ### The Principle
 
-Registry data includes facts that can go stale: URLs, email addresses, policy descriptions, and negative findings (null values meaning "we checked and they don't have this"). Git history tracks when files were committed, but not when someone last verified the real-world facts are still accurate.
+Registry data includes facts that can go stale: URLs, email addresses, policy descriptions, and negative findings (null values meaning "we checked and they don't have this"). Git history tracks when files were comitted, but not when someone last verified the real-world facts are still accurate.
 
 Three per-field metadata fields capture this:
 
