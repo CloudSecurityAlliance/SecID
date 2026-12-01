@@ -382,7 +382,7 @@ Put partially researched entries in `registry/_deferred/` until they're ready. T
 
 This lets us track completeness. An absent field signals work to be done.
 
-Optional `_checked`/`_updated`/`_note` suffixes make null values more informative — `"field": null` plus `"field_checked": "2026-03-06"` tells you *when* the absence was confirmed. See [REGISTRY-JSON-FORMAT.md](../reference/REGISTRY-JSON-FORMAT.md) "Per-Field Metadata" for the full convention.
+Optional `_checked`/`_updated`/`_note` suffixes make null values more informative — `"field": null` plus `"field_checked": "2026-03-06"` tells you *when* the absense was confirmed. See [REGISTRY-JSON-FORMAT.md](../reference/REGISTRY-JSON-FORMAT.md) "Per-Field Metadata" for the full convention.
 
 ### Data Freshness
 
