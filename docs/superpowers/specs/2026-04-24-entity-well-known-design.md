@@ -93,7 +93,7 @@ Full validator table in `scripts/scan-well-known.py`.
 
 ### Relationship to disclosure
 
-`security.txt` appears in both entity `well_known` (presence/status) and disclosure entries (`security_txt` field with parsed contact data). This is intentional duplication — entity records presence, disclosure records content. Different audiences, different purposes.
+`security.txt` appears in both entity `well_known` (presense/status) and disclosure entries (`security_txt` field with parsed contact data). This is intentional duplication — entity records presense, disclosure records content. Different audiences, different purposes.
 
 ### Relationship to SecID-Entity-Data
 
