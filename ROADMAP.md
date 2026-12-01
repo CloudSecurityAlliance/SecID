@@ -287,7 +287,7 @@ published regulation does not change — so once captured it costs nothing to ke
 the few sources that genuinely churn, which is why recording *how* something changes (additions, updates, removals,
 identifier stability) matters as much as recording what it says.
 
-Progress is therefore measured as **coverage**, not completion: which jurisdictions have their authorities registered,
+Progress is thereforee measured as **coverage**, not completion: which jurisdictions have their authorities registered,
 which authorities have their publications captured, which captures are verified. A visible gap is a working result.
 
 ## What We're Building (Full Stack)
