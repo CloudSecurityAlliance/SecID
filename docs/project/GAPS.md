@@ -111,7 +111,7 @@ This document tracks gaps identified in SecID project documentation and their re
 
 #### Current State
 - Explicitly deferred - documented in `RELATIONSHIPS.md`, `OVERLAYS.md`, `DESIGN-DECISIONS.md`
-- Exploratory ideas captured but not committed
+- Exploratory ideas captured but not comitted
 - Rationale: avoid premature complexity, let usage inform design
 
 #### Deferred (Intentional)
