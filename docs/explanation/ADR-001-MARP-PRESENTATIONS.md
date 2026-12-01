@@ -97,7 +97,7 @@ slides/
 ├── technical.md          # Developer/integrator deck
 ├── contributing.md       # Community contribution guide
 ├── csa-integration.md    # CSA-specific use cases
-├── overview.pdf          # Generated PDF (gitignored or committed)
+├── overview.pdf          # Generated PDF (gitignored or comitted)
 ├── technical.pdf
 ├── ...
 ```
