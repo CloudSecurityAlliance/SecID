@@ -77,7 +77,7 @@ Other standards worth eventual placement decisions (no committed work; promote t
 - SSDF (NIST 800-218) — already in `methodology/gov/nist.json` as 800-218? worth confirming
 - VERIS already covered as `methodology` (incident-management subtype)
 
-**Working rule** (now codified as ADR-009 candidate in [#73](https://github.com/CloudSecurityAlliance/SecID/issues/73)): a methodology provides standalone judgement guidance citable independent of any output format. A reference specifies how data should be formatted, with judgement-involved-incidental.
+**Working rule** (now codified as ADR-009 candidate in [#73](https://github.com/CloudSecurityAlliance/SecID/issues/73)): a methodology provides standalone judgment guidance citable independent of any output format. A reference specifies how data should be formatted, with judgment-involved-incidental.
 
 ### AI-reported link rot and dead namespaces
 
