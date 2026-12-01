@@ -23,7 +23,7 @@ The governing principle: **subtypes name provisional, still-emergent groupings w
 
 A grouping matures through four stages; move a thing along only as evidence accumulates:
 
-1. **Free tag** — an uncommitted key in `data` (e.g. `data.tags: [...]`), un-gated by CI, while a grouping is still a hunch. Zero cross-repo cost; use when you want to capture a pattern before you can name it.
+1. **Free tag** — an uncomitted key in `data` (e.g. `data.tags: [...]`), un-gated by CI, while a grouping is still a hunch. Zero cross-repo cost; use when you want to capture a pattern before you can name it.
 2. **Subtype** — a declared, CI-gated `subtype:` value once the grouping is real and recognized. Provisional but standardized-enough to validate against `type-registry.ts`.
 3. **Standardize the language** — as entries accumulate, rename/merge/split subtypes so the vocabulary reflects the observed pattern (e.g. a coarse `ai` could later split into `ai-security` / `ai-safety`).
 4. **First-class field** — when a fact is high-value or popular enough to warrant explicit, structured support, promote it to a dedicated field and drop the subtype. CNA (`cve.role`) and security.txt (`security_txt`) are the graduated exemplars.
