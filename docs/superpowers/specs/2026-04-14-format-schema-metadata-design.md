@@ -149,7 +149,7 @@ The namespace is the domain of the org that owns the schema:
 
 File: `registry/reference/org/cve.json`
 
-The CVE Project's GitHub presence (github.com/CVEProject) falls under the `cve.org` namespace — it's the same organization.
+The CVE Project's GitHub presense (github.com/CVEProject) falls under the `cve.org` namespace — it's the same organization.
 
 ```json
 {
