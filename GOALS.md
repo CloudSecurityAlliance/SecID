@@ -45,7 +45,7 @@ Three versions, three questions: **1.0** asks *where is it* (shipped), **2.0** a
 - **CSA's own data consolidates.** The one-off dataset repositories migrate into the SecID data repositories or get an
   explicit disposition, so there is one way to find CSA security data rather than a dozen.
 - **Coverage is global and its gaps are visible.** Measured per jurisdiction — which countries have their cyber
-  authority, data protection authority, financial regulator, and CERT registered — so absence is a stated result.
+  authority, data protection authority, financial regulator, and CERT registered — so absense is a stated result.
 
 ### What 2.0 creates
 
