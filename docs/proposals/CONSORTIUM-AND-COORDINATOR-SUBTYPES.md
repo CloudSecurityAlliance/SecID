@@ -98,7 +98,7 @@ Creating a parallel `subtype` for any of these introduces **two sources of truth
 
 ## Cross-repo rollout (ordering matters)
 
-Subtype values are CI-gated: `scripts/validate-subtypes.py` fails any SecID PR that uses a `subtype:` value not declared in SecID-Service's `type-registry.ts` at the pinned SHA. The rollout therefore has a strict order:
+Subtype values are CI-gated: `scripts/validate-subtypes.py` fails any SecID PR that uses a `subtype:` value not declared in SecID-Service's `type-registry.ts` at the pinned SHA. The rollout thereforee has a strict order:
 
 1. **SecID-Service PR** — add `consortium` (entity) and `coordinator` + `psirt` (disclosure) to `TYPE_REGISTRY` in `src/type-registry.ts`. Merge **first**.
 2. **SecID PR (this proposal)** — the proposal doc. Pure docs, no `subtype:` usage, so CI is unaffected; can land independently.
