@@ -50,8 +50,8 @@ data/<type>/<tld>/<domain>/<name>[/<version>]/<publisher-filename>
 Needs the `cino-prod` AWS profile (`aws sso login --profile cino-prod`).
 
 ```bash
-terraform init      # uses the committed .terraform.lock.hcl (aws provider 6.73.0)
-terraform plan      # expected: "No changes" once the committed config has been applied
+terraform init      # uses the comitted .terraform.lock.hcl (aws provider 6.73.0)
+terraform plan      # expected: "No changes" once the comitted config has been applied
 terraform apply
 ```
 
