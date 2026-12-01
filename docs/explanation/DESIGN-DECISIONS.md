@@ -204,7 +204,7 @@ The `disclosure` type is the first type added after the original seven. It was s
 
 3. **Semantics drift** — `entity` answers "What is this organization/product?" while `disclosure` answers "How do I report a vulnerability to this organization?" These are meaningfully different questions with different urgency profiles.
 
-4. **Volume justifies it** — Every organization with a security presence has disclosure channels: PSIRT programs, bug bounty platforms, security.txt files, disclosure policies. Bug bounty platforms (HackerOne, Bugcrowd, Intigriti) host thousands of programs. RFC 9116 (security.txt) standardizes machine-readable disclosure information.
+4. **Volume justifies it** — Every organization with a security presense has disclosure channels: PSIRT programs, bug bounty platforms, security.txt files, disclosure policies. Bug bounty platforms (HackerOne, Bugcrowd, Intigriti) host thousands of programs. RFC 9116 (security.txt) standardizes machine-readable disclosure information.
 
 **Additional factor: freshness requirements.** Disclosure data goes stale fast — contact emails change, reporting forms move, bug bounty programs open and close. Entity data (product names, descriptions) is relatively stable. The `_checked` / `_updated` metadata fields are especially important for disclosure entries, where a stale email address means a vulnerability report goes undelivered.
 
