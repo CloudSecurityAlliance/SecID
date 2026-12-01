@@ -132,7 +132,7 @@ Before executing, verify:
 - [ ] Live service resolves correctly (test a few queries)
 - [ ] MCP server responds to tool calls
 - [ ] SDKs work against live service
-- [ ] No uncommitted changes in any repo
+- [ ] No uncomitted changes in any repo
 - [ ] All repos pushed to origin
 
 ## What 1.0 Means
