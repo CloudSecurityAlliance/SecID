@@ -60,7 +60,7 @@ NIST's glossary alone is 3–5 MB. The current registry files are typically 5–
 
 - **Cloudflare KV value limit (25 MB per value)**: NIST fits, but the headroom shrinks
 - **KV read cost**: every resolution loads the full file value, even to extract one term
-- **Deploy chain churn**: every term update requires the full file to be re-committed and re-deployed
+- **Deploy chain churn**: every term update requires the full file to be re-comitted and re-deployed
 - **Citation latency**: resolving one term reads ~5 MB to extract ~200 bytes
 - **Git diff readability**: PRs adding/changing a few terms become unreviewable in a 6,000-line file
 
