@@ -171,7 +171,7 @@ When nothing applies, use `reference`.
 | CVSS v4.0 | `methodology/first.org/cvss@4.0` | A repeatable process producing a score |
 | The CVSS v4.0 specification document | `reference/first.org/cvss@4.0` | The document, as distinct from the method |
 | AWS S3 default encryption | `capability/amazon.com/aws/s3/...` | A feature of one product |
-| A NIST mapping between CSF and 800-53 | `methodology/nist.gov/...` | Produces a mapping — judgement, not format |
+| A NIST mapping between CSF and 800-53 | `methodology/nist.gov/...` | Produces a mapping — judgment, not format |
 | ISO 27001 (licensed) | `control/iso.org/27001@2022` | Type is unaffected by licensing; content is metadata-only |
 | An arXiv paper | `reference/arxiv.org/2303.08774` | Catch-all: a document |
 
