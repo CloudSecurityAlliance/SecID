@@ -44,7 +44,7 @@
           "ECMA-424"
         ],
         "description": "A lightweight Bill of Materials (BOM) standard designed for application security contexts and supply chain component analysis. Supports SBOM, SaaSBOM, HBOM, ML-BOM, OBOM, MBOM, CBOM, and VDR (Vulnerability Disclosure Report).",
-        "notes": "Multiple format encodings (JSON, XML, Protocol Buffers). Widely used in modern SBOM tooling — Trivy, Syft, Anchore, Dependency-Track all produce or consume CycloneDX. Companion/alternative to SPDX. A data format; the value-add is in the tools that produce/consume CycloneDX, not in standalone judgement guidance — placed under reference.\n\nStandardised as ECMA-424 under Ecma TC54. Version 1.7 (2025-10-21) is current. Schema files for each version are listed in urls below and follow the stable pattern https://cyclonedx.org/schema/bom-<version>.{schema.json,xsd,proto}.",
+        "notes": "Multiple format encodings (JSON, XML, Protocol Buffers). Widely used in modern SBOM tooling — Trivy, Syft, Anchore, Dependency-Track all produce or consume CycloneDX. Companion/alternative to SPDX. A data format; the value-add is in the tools that produce/consume CycloneDX, not in standalone judgment guidance — placed under reference.\n\nStandardised as ECMA-424 under Ecma TC54. Version 1.7 (2025-10-21) is current. Schema files for each version are listed in urls below and follow the stable pattern https://cyclonedx.org/schema/bom-<version>.{schema.json,xsd,proto}.",
         "version_required": false,
         "unversioned_behavior": "current_with_history",
         "versions_available": [
