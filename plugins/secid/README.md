@@ -16,7 +16,7 @@ Local Claude Code plugin for resolving security identifiers. Provides three MCP 
 ## Install
 
 ```bash
-pip install mcp httpx
+pip install 'mcp>=2.1' httpx
 ```
 
 ## Usage
