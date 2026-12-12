@@ -38,6 +38,81 @@
         ],
         "examples": []
       }
+    },
+    {
+      "patterns": [
+        "(?i)^publication$"
+      ],
+      "description": "ANSSI technical publications and position papers",
+      "weight": 100,
+      "data": {
+        "official_name": "ANSSI Publications",
+        "common_name": "ANSSI Publications",
+        "alternate_names": null,
+        "description": "Technical guides, position papers, and FAQs published by ANSSI (including post-quantum cryptography transition guidance).",
+        "notes": "Includes ANSSI's 2022 position paper and 2023 follow-up on the post-quantum cryptography transition (three-phase hybridation roadmap) and ongoing PQC FAQ.",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://cyber.gouv.fr/en/publications"
+          }
+        ],
+        "examples": [
+          "anssi-views-pqc-transition",
+          "faq-pqc"
+        ]
+      },
+      "children": [
+        {
+          "patterns": [
+            "(?i)^anssi-views-pqc-transition$"
+          ],
+          "description": "ANSSI views on the Post-Quantum Cryptography transition (2022 position paper and 2023 follow-up)",
+          "weight": 100,
+          "data": {
+            "versions_available": [
+              {"version": "2022", "note": "Initial position paper (Jan 2022; technical version Mar 2022)"},
+              {"version": "2023", "note": "2023 follow-up position paper (Dec 2023)"}
+            ],
+            "url": "https://cyber.gouv.fr/en/publications/anssi-views-post-quantum-cryptography-transition",
+            "urls": [
+              {
+                "type": "website",
+                "url": "https://cyber.gouv.fr/en/publications/anssi-views-post-quantum-cryptography-transition"
+              },
+              {
+                "type": "pdf",
+                "url": "https://messervices.cyber.gouv.fr/documents-guides/follow_up_position_paper_on_post_quantum_cryptography.pdf",
+                "note": "2023 follow-up position paper PDF"
+              }
+            ],
+            "examples": [
+              {
+                "input": "anssi-views-pqc-transition",
+                "url": "https://cyber.gouv.fr/en/publications/anssi-views-post-quantum-cryptography-transition",
+                "note": "ANSSI PQC transition position paper"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^faq-pqc$"
+          ],
+          "description": "ANSSI Post-Quantum Cryptography FAQ (FaQ sur la Cryptographie post-quantique)",
+          "weight": 100,
+          "data": {
+            "url": "https://cyber.gouv.fr/enjeux-technologiques/cryptographie-post-quantique/faq-pqc/",
+            "examples": [
+              {
+                "input": "faq-pqc",
+                "url": "https://cyber.gouv.fr/enjeux-technologiques/cryptographie-post-quantique/faq-pqc/",
+                "note": "ANSSI PQC FAQ"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "tags": {"country": ["FR"]},
