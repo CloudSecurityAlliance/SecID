@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SecID MCP Server — local server that calls the SecID REST API.
 
-Install: pip install mcp httpx
+Install: pip install 'mcp>=2.1' httpx
 Run:     python server.py
          python server.py --base-url https://internal-secid.example.org
 
@@ -15,7 +15,7 @@ import re
 import sys
 
 import httpx
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 SECID_TYPES = [
     "advisory", "capability", "control", "disclosure", "entity",
@@ -29,7 +29,7 @@ DEFAULT_BASE_URL = "https://secid.cloudsecurityalliance.org"
 # the CLI when run as a script.
 _base_url = DEFAULT_BASE_URL
 
-mcp = FastMCP(
+mcp = MCPServer(
     "SecID",
     instructions="Resolve, look up, and describe security knowledge identifiers across 700+ sources — CVEs, CWEs, ATT&CK, NIST controls, and more.",
 )
