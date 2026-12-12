@@ -78,20 +78,21 @@
           }
         },
         {
-          "patterns": ["^[A-Z]{2}-\\d+$"],
-          "description": "Base control (e.g., AC-1, SI-7). Belongs to a family.",
+          "patterns": ["^(?:AC|AT|AU|CA|CM|CP|IA|IR|MA|MP|PE|PL|PM|PS|PT|RA|SA|SC|SI|SR|AP|AR|DI|DM|IP|SE|TR|UL)-[1-9]\\d?$"],
+          "description": "Base control (e.g., AC-1, SI-7; Rev. 4 Appendix J privacy controls e.g. TR-1). Belongs to a family.",
           "weight": 100,
           "data": {
             "type": "control",
             "note": "No official per-control web URL. To find this control: (1) Use the OSCAL data from GitHub for programmatic access. (2) Browse the NIST CPRT interactive tool. (3) Third-party: csf.tools provides per-control pages (requires lowercased family and control ID in URL path).",
             "examples": [
               {"input": "AC-1", "note": "No official per-control URL. Third-party: csf.tools/reference/nist-sp-800-53/r5/ac/ac-1/"},
-              {"input": "SI-7", "note": "System and Information Integrity control"}
+              {"input": "SI-7", "note": "System and Information Integrity control"},
+              {"input": "TR-1", "note": "Rev. 4 Appendix J Transparency privacy control"}
             ]
           }
         },
         {
-          "patterns": ["^[A-Z]{2}-\\d+\\(\\d+\\)$"],
+          "patterns": ["^(?:AC|AT|AU|CA|CM|CP|IA|IR|MA|MP|PE|PL|PM|PS|PT|RA|SA|SC|SI|SR|AP|AR|DI|DM|IP|SE|TR|UL)-[1-9]\\d?\\([1-9]\\d?\\)$"],
           "description": "Control enhancement (e.g., AC-2(1), SI-7(6)). Parentheses are part of the ID — preserve them exactly.",
           "weight": 100,
           "data": {
