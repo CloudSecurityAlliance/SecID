@@ -52,6 +52,25 @@
         ],
         "examples": ["cyber-essentials"]
       }
+    },
+    {
+      "patterns": ["(?i)^pqc-migration-timelines$"],
+      "description": "NCSC Timelines for migration to post-quantum cryptography (2028, 2031, 2035 milestones)",
+      "weight": 100,
+      "data": {
+        "official_name": "Timelines for migration to post-quantum cryptography",
+        "common_name": "NCSC PQC Migration Timelines",
+        "notes": "UK NCSC guidance defining three phased migration milestones: discovery and planning by 2028, high-priority migration by 2031, and full migration by 2035. First published March 2025; updated August 2026.",
+        "versions_available": [
+          {"version": "2025-03", "note": "Initial publication (March 2025)"},
+          {"version": "2026-08", "note": "August 2026 PDF revision"}
+        ],
+        "urls": [
+          {"type": "pdf", "url": "https://www.ncsc.gov.uk/sites/default/files/2026-08/Timelines-for-migration-to-post-quantum-cryptography.pdf"},
+          {"type": "website", "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"}
+        ],
+        "examples": ["pqc-migration-timelines"]
+      }
     }
   ],
   "tags": {"country": ["GB"]}

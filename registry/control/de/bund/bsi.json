@@ -297,6 +297,43 @@
           }
         }
       ]
+    },
+    {
+      "patterns": [
+        "(?i)^tr-02102$",
+        "(?i)^bsi-tr-02102$"
+      ],
+      "description": "BSI TR-02102 — Cryptographic Mechanisms: Recommendations and Key Lengths",
+      "weight": 100,
+      "data": {
+        "official_name": "BSI Technical Guideline TR-02102: Cryptographic Mechanisms: Recommendations and Key Lengths",
+        "common_name": "BSI TR-02102",
+        "alternate_names": ["TR-02102"],
+        "description": "German Federal Office for Information Security (BSI) technical guideline providing long-term cryptographic algorithm recommendations, key lengths, and hybrid post-quantum cryptography guidance.",
+        "notes": "Updated annually by BSI. Covers general cryptographic mechanisms (Part 1), TLS (Part 2), IPsec/IKE (Part 3), and SSH (Part 4).",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html"
+          }
+        ],
+        "examples": ["TR-02102-1", "TR-02102-2", "TR-02102-3", "TR-02102-4"]
+      },
+      "children": [
+        {
+          "patterns": [
+            "(?i)^TR-02102-[1-4]$"
+          ],
+          "description": "BSI TR-02102 Part (1: General, 2: TLS, 3: IPsec/IKE, 4: SSH)",
+          "weight": 100,
+          "data": {
+            "examples": [
+              {"input": "TR-02102-1", "note": "Part 1: Cryptographic Mechanisms: Recommendations and Key Lengths"},
+              {"input": "TR-02102-2", "note": "Part 2: Use of Transport Layer Security (TLS)"}
+            ]
+          }
+        }
+      ]
     }
   ],
   "tags": {"country": ["DE"]},
