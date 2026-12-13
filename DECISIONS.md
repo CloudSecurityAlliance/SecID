@@ -773,3 +773,88 @@ recorded `--archive-dir` check verifies all five hashes and extracted membership
 against downloaded official archives; it is a separate author-run check (D3).
 The full replacement of generated children is intentional; edits belong in the
 generator or manifest, with `--check` catching registry-only drift (D5).
+
+---
+
+## 2026-12-11: Data repositories move to `CloudSecurityAlliance-DataSets`; measure a domain before committing it; repository placement rules; a master domain index; no copies of GitHub-hosted upstreams (amending the 2026-11-06 entry)
+
+**Date:** 2026-12-11
+**Status:** Accepted by Kurt (2026-12-11). This record awaits independent review by a different vendor's agent.
+**Decision method:** Kurt's directives in conversation (2026-12-10 and 2026-12-11), recorded by the governing agent (Claude). Measurements were taken the same day from the GitHub API and the registry.
+
+**Context:**
+1. The 2026-11-06 entry places every `SecID-Data-*` repository in the `CloudSecurityAlliance` org. That entry plans about 35 of them (#238–#272), including 10 defensive mirror forks, against 82 repositories in the org today.
+2. Registry links to data repositories are still few. There are 696 links into `CloudSecurityAlliance/SecID-Data-disa.mil`, all in `registry/control/mil/disa.json`, which `sync-disa-stigs.py` generates. The 1,020 interim links into `CloudSecurityAlliance-DataSets/dataset-public-laws-regulations-standards` (2026-11-14 corrections) are already in the destination org. SecID-Service, SecID-Server-API and SecID-Client-SDK contain no data-repository names.
+3. Extracted text measured today, with binaries excluded:
+   - `mitre.org` 127 MB, mostly CWE;
+   - `nist.gov` 107 MB (228 MB with images);
+   - `cloudsecurityalliance.org` 96 MB;
+   - `fedramp.gov` 30 MB, `gov.uk` 29 MB, `europa.eu` 28 MB;
+   - every other domain under 11 MB. That is 368 domains in the public repository; the private repository totals 71 MB.
+
+   The registry has 655 content-bearing domains across about 90 top-level domains. Most `.com` domains are registry-only: an ID pattern plus a URL template, with nothing to host.
+
+**Decision (Kurt, 2026-12-10 and 2026-12-11):**
+1. **Data repositories live in `CloudSecurityAlliance-DataSets`.** *"I think moving the repos to the CloudSecurityAlliance-DataSets would be better so as not to clutter up CloudSecurityAlliance with SecID-Data-[domain name] stuff."* They keep their `SecID-Data-*` names. `SecID-Data-disa.mil` transfers, and its 696 registry links are rewritten in the same change rather than left to GitHub's redirects. This amends decision 3 of the 2026-11-06 entry. The options analysis ([`docs/research/2026-12-11-data-repository-location-options.md`](docs/research/2026-12-11-data-repository-location-options.md)) confirms this choice over staying put, a new org, one large repository, or hosting off GitHub. It sets four conditions: move by GitHub transfer, rewrite links in the same change, restrict public-repository creation in DataSets to owners, and adopt stable SecID-hosted URLs (open question 4).
+2. **GitHub stays the storage and distribution layer.** *"github also makes it easy to ensure you have it all, and up to date, and easily refresh it."* A commit hash proves a copy is complete, `git pull` fetches only what changed, and tags pin releases. These are the properties the v3.0 local resolver needs.
+3. **No copies of upstream data that already lives on GitHub.** *"we don't need to copy cvelistv5 because it is reliably in github, same for GHSA (github security advisories) and so on."* The registry links to the upstream repository. This drops the defensive mirror forks of decision 5 in the 2026-11-06 entry (#246, #263–#272). The "point at both" fallback copy (2026-11-14 corrections, governance ADR-004) remains for upstreams published only on websites.
+4. **Measure each domain exhaustively before committing it to git.** *"we should process domains one at a time and realy get EVERYTHING so we have a good sense of how big it is, how much change their is, and thus if it qualifies for it's own repo or not before we start shoving stuff into github and ballonning up the repos."*
+   - The crawl runs on the *experimental crawl tooling* (the program's code name for its crawler), and its results stay in a local working store outside git.
+   - Each domain gets a measurement report covering:
+     - hosts and documents;
+     - the number of items with identifiers;
+     - for each source, whether it is registry-only, hosted, or metadata-only (licensed);
+     - extracted size and packed git size;
+     - change rate;
+     - licensing tier.
+   - Only then is the domain committed. The hosting tier is enforced when content is published, not when it is crawled.
+   - This puts decision 2 of the 2026-11-06 entry into practice.
+5. **Placement rules.** Placement exists to manage repository size, churn and convenient cloning. It is not how anything is found. *"it doesn't really matter where we put it as long as it can be found and discovered … it's more for just managing GitHub repository, bloat, and turn and making it a bit easier to get clone and get the stuff you care about."* The resolver finds items by domain, and by metadata such as tags, sector and where something operates, whichever repository holds them.
+   - **Anchor authorities get their own repository regardless of size,** with sibling domains rolled up per the 2026-11-06 umbrella rule:
+     - `mitre.org`: *"we want to give them white glove treatment"* (#537);
+     - `nist.gov`;
+     - `disa.mil`.
+   - **Other domains get their own repository when their measurement passes the threshold.**
+   - **One repository per country by default, even if small** (*"lets split countries by default, even if small"*). Each is created when the country's first content arrives.
+   - **An EU repository (`SecID-Data-europa.eu`) and an international repository** for bodies not tied to one country (*"we should probably have an EU repo and maybe an international repo as well"*).
+   - **Other publishers (companies, for example)** are placed pragmatically. A known home country is a reasonable default; otherwise they go in the international repository.
+6. **A master index of every domain and host lives in `CloudSecurityAlliance-DataSets/SecID-Data` as `index.csv`.** It replaces per-domain issues: *"use that instead of filing 1 million issues with URLs. We just update that file."*
+   - **Layout:** one row per host (a domain or subdomain), sorted, as CSV, so diffs and merges stay clean and the file opens in a spreadsheet.
+   - **Generated columns** are rebuilt from the registry on every run:
+     - registry types;
+     - namespaces;
+     - the registry's last-change time.
+   - **Curated columns** are preserved across runs:
+     - parent;
+     - country;
+     - description;
+     - data repository;
+     - status;
+     - measurements;
+     - notes.
+   - **Timestamps per stage** (*"also last processed/crawled/etc. like date/timestamp"*): `crawled_at`, `changed_at`, `measured_at`, `reviewed_at`, `registry_updated_at` and `committed_at`. All are in UTC, and a blank means it never happened. Each host's re-crawl interval follows from how often it changes, so "what's overdue" is a filter on the file.
+   - **The `status` column is the backlog:** `candidate`, `registered`, `scoped`, `crawled`, `measured`, `placed`, `committed`, `registry-only`, `infrastructure`, `out-of-scope`.
+   - **It is also the tooling map.** The experimental crawl tooling reads its scope from the file and writes measurements back. `host → data_repo` is the lookup for any resolver redirect.
+   - **The registry stays authoritative for identity.** The index adds only what the registry does not hold: data location, measurement, subdomains, and domains not yet registered. That is consistent with ADR-010 ("no new registry fields").
+   - **Issues remain for program-level work,** for example #536 and #537.
+
+**Rejected alternatives:**
+- **Keeping data repositories in `CloudSecurityAlliance`.** About 35 or more data repositories would crowd out the program's code and specification repositories.
+- **Cloudflare R2 or other object storage as the primary store.** It loses git's proof of completeness, incremental refresh and pinned releases. R2 stays shelved, as decided on 2026-11-06.
+- **Defensive mirror forks of upstreams hosted on GitHub.** They sit on the same platform as the original, so they add no availability.
+- **Committing first and splitting later.** `git rm` does not reclaim pack space (2026-11-06 entry, context item 2).
+- **Placement by meaning (sector, or a company's headquarters) as the way users find things.** Discovery is the resolver's and the metadata's job.
+
+**Open questions:**
+1. Does the size threshold apply to packed git size or to uncompressed text, and is it a 3-year projection that includes change?
+2. Durable upstreams not on GitHub (for example OSV's public bucket at `osv-vulnerabilities.storage.googleapis.com`): link only, or link plus a fallback copy?
+3. Where the v3.0 private data repositories live: `CloudSecurityAlliance-DataSets` or `CloudSecurityAlliance-Internal`. The latter is currently planned (`docs/project/V2-V3-PROGRAM.md`).
+4. Whether the registry should store `secid.cloudsecurityalliance.org/data/...` URLs that the Worker redirects to GitHub, so that later repository moves never change registry content.
+5. Whether `cisa.gov`, `cloudsecurityalliance.org` and `fedramp.gov` are anchor authorities or are placed by measurement.
+
+**Follow-up:**
+- Transfer `SecID-Data-disa.mil` and rewrite its registry links and documentation.
+- Update `docs/reference/DATA-HOSTING-RULES.md` §3, `docs/reference/INFRASTRUCTURE.md`, `docs/project/V2-V3-PROGRAM.md` and `AGENTS.md`. The `AGENTS.md` change needs a review from a different vendor's agent.
+- Record the repository membership in `CSA-Internal-Governance/Charter/PROGRAMS.md`.
+- Close or rescope #246 and #263–#272.
+- Extend the experimental crawl tooling for SecID: discovery, measurement report, extraction, classification with hosting tier, and registry PRs. It reads its scope from `index.csv` and writes measurements back.
