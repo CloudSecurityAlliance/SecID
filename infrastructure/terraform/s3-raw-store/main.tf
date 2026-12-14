@@ -206,6 +206,19 @@ resource "aws_iam_user_policy" "writer" {
         }
       },
       {
+        # Multipart staging (CreateMultipartUpload, UploadPart) needs s3:PutObject but
+        # cannot carry If-None-Match. Allow it; the object only appears on
+        # CompleteMultipartUpload, which the statement above still requires to be
+        # conditional. AWS: s3/userguide/conditional-writes-enforce.html
+        Sid      = "RawObjectsMultipartStaging"
+        Effect   = "Allow"
+        Action   = ["s3:PutObject"]
+        Resource = "${aws_s3_bucket.raw.arn}/sha256/*"
+        Condition = {
+          Bool = { "s3:ObjectCreationOperation" = "false" }
+        }
+      },
+      {
         # Files the design rewrites on every check.
         Sid    = "RawStoreRewritable"
         Effect = "Allow"
@@ -237,6 +250,16 @@ resource "aws_iam_user_policy" "writer" {
         Resource = "${local.mirror_arn}/*"
         Condition = {
           Null = { "s3:if-none-match" = "false" }
+        }
+      },
+      {
+        # Multipart staging for the mirror; completion stays create-only (above).
+        Sid      = "MirrorMultipartStaging"
+        Effect   = "Allow"
+        Action   = ["s3:PutObject"]
+        Resource = "${local.mirror_arn}/*"
+        Condition = {
+          Bool = { "s3:ObjectCreationOperation" = "false" }
         }
       }
     ]
