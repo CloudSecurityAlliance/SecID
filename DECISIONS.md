@@ -901,3 +901,32 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **PDFs in git.** At ~33 GB, with files over the 100 MB limit, they break GitHub's limits and the text-only rule (`DATA-HOSTING-RULES.md` §2).
 
 **Follow-ups:** #549 (NVD tooling); #239 (nist.gov extraction pilot); delete `SecID-Data-nvd.nist.gov`; the remaining follow-ups of the 2026-12-11 entry.
+
+## 2026-12-14: A private raw store for fetched originals, with change detection that learns what to ignore
+
+**Date:** 2026-12-14
+**Status:** Accepted by Kurt (2026-12-14) as a design. The bucket is created only after independent review by a different vendor's agent and Kurt's go to apply.
+**Decision method:** Kurt's directives in conversation (2026-12-14), recorded by the governing agent (Claude). Bucket inventory checked the same day with the AWS CLI (`cino-prod`).
+
+**Context:**
+1. ADR-017's public mirror (`secid-data-502869771730-us-west-2-an`) exists and is empty. Its README limits it to binaries that are safe to publish.
+2. Processing fetches much that may not be published: certificate pages carrying vendor contact details, vendor material, content behind logins.
+3. The 2026-12-13 entry decided that SecID publishes extracted content, never raw downloads. Extraction will keep improving, so what was fetched should be kept for reprocessing.
+
+**Decisions:**
+
+1. **A new private bucket, `secid-raw-…-an`, holds what SecID's processing fetches.** Kurt: *"lets do a NEW s3 bucket for the raw secid data like the PDF's from nist.gov so we can reprocess them easily."* Terraform in `infrastructure/terraform/s3-raw-store/`.
+2. **Objects are content-addressed (SHA-256), with indexes by URL, by fetch date and by SecID.** Kurt proposed the SecID layout because *"it's part of the value, making it easier to find"*. It is used where people look things up (the public mirror and the repositories) and as the raw store's `by-secid/` index, but not as the raw store's object keys, because a fetched file often has no SecID yet, can serve several, and mappings change.
+3. **Each object has write-once metadata and a rewritable status file**, recording first sighting, back and forward links per URL, and check history. Kurt: *"the meta data should also maybe include when we checked it, e.g. knowing it hasn't ever changed in 5 years and we check monthly could be valuable"*, and *"we can also forward link to a new sha256, and from the new one link back to the old one"*.
+4. **Change is judged at three levels (raw, text, meaning), and every derived hash names the extractor version that made it.** Kurt: *"should we have like a simply ... link to the script/tool that we use to extract and sha256 the data we care about?"*
+5. **Trivial changes are not stored; they are noted, and AI turns them into rules.** Kurt: *"we can get the new one, compare to the old one and then not store it as a new raw item, instead updating the last fetched and make a note about what thing changed but was ignored (like the navbar or copyright), this is a perfect use case for AI that then generates software that makes this efficient at scale as we learn what changes to ignore"*.
+6. **No write-once locking.** Kurt: *"I;m not sure we want to be so paranoid about keeping the originals, but lets go with it for now."* Versioning with 90-day expiry of old versions is the safety net instead.
+7. **One IAM user for the processing host**, writing the raw store and the public mirror, with no delete or configuration rights; its key is created by hand, outside Terraform state.
+
+**Rejected alternatives:**
+- **SecID layout as raw object keys:** reclassifying would mean moving objects; S3 has no rename.
+- **URL paths as object keys (mirroring the website):** URLs change and repeat content, and every refetch needs a dated key. URLs are recorded in the fetch logs and URL histories instead.
+- **Object Lock or deny-delete on raw objects:** more protection than Kurt wants for now, and it would block the rewritable status files.
+- **Storing every fetch:** most refetches of web pages differ only in boilerplate.
+
+**Follow-ups:** apply the Terraform (Kurt's go); create the writer's access key; adopt the layout in *experimental crawl tooling*; per-source normalizer rules alongside the extractors; record the flow in each `SOURCE.md`.
