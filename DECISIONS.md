@@ -858,3 +858,46 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - Record the repository membership in `CSA-Internal-Governance/Charter/PROGRAMS.md`.
 - Close or rescope #246 and #263–#272.
 - Extend the experimental crawl tooling for SecID: discovery, measurement report, extraction, classification with hosting tier, and registry PRs. It reads its scope from `index.csv` and writes measurements back.
+
+## 2026-12-13: The purpose of SecID's data (easy to find, easy to consume, reliable, every version kept); point at NVD and provide tools; `SecID-Data-nist.gov`; rollout order (amending the 2026-12-11 entry)
+
+**Date:** 2026-12-13
+**Status:** Accepted by Kurt (2026-12-13). This record awaits independent review by a different vendor's agent.
+**Decision method:** Kurt's directives in conversation (2026-12-13), recorded by the governing agent (Claude). Measurements were taken the same day by downloading NVD's bulk feeds and NIST's publication metadata to a local working store.
+
+**Context:**
+1. The 2026-12-11 entry moved data repositories to `CloudSecurityAlliance-DataSets`, required measuring a domain before committing it, and named Canada (`cyber.gc.ca`) as the pilot.
+2. Measured 2026-12-13 (SecID #239):
+   - **NVD:** 444,338 CVE records, 3.0 GB of raw JSON, 491 MB packed in git as one file per CVE; about 1,500 records change a day. CPE dictionary 1,892,472 entries (921 MB); CPE match 685,891 entries (4.2 GB).
+   - **NIST publications:** 20,257 in the technical series; PDFs estimated at 33 GB for the security-related series and 75 GB for all, some over GitHub's 100 MB file limit. NIST already publishes the metadata (`usnistgov/NIST-Tech-Pubs`) and SP 800-53 in OSCAL (`usnistgov/oscal-content`) on GitHub.
+3. `DATA-HOSTING-RULES.md` Rule 2 already listed CWE and GDPR as reasons to host, and "What We Don't Host" already listed CVE and NVD. These decisions confirm those rules and state the goal behind them.
+
+**Decisions:**
+
+1. **The purpose of SecID's data work is making security knowledge easy for an AI to find and consume, reliably, with every version kept. A copy is a means, not the goal.** Kurt:
+   > *"keep in mind it's not so much about mirroring the data as it is about making the data available in a way that the AI can easily consume it like markdown or structured JSON files, or both."*
+   >
+   > *"one of the major goals is to make this information easy for the AI to find and consume so that means also reliable ... Essentially, if something is hosted in GitHub, unless it's a complete mess like CWE with their XML format, Chances are we are not going to need to mirror or copy and distribute it because we can just point out the files and GitHub, and also that means deleted files will be recoverable in the get of history and any changes will be recoverable."*
+
+   The resulting test, recorded in `DATA-HOSTING-RULES.md` (Purpose):
+   - clean data on GitHub → point;
+   - a messy format that is small and slow-changing → host an AI-ready form (CWE: *"we mirror that data because it is XML, knd of messy and also not that big/canges relatively slowly, we're talking 1000 entries"*);
+   - rarely changing, not on GitHub, versions matter → host the machine-readable form and keep every version (GDPR);
+   - clean, with a reliable API, large and fast-changing → point and provide tools.
+
+2. **What SecID publishes is structured, extracted content (Markdown, JSON), never raw downloads.** Kurt: *"our copy/distrbution of the data is also not the raw data, but the structured, extracted, good stuff"*. PDFs go to the ADR-017 S3 mirror; their Markdown extractions go to GitHub (*"the PDF's go into S3. the markdown extraction of the PDF's go into github"*).
+
+3. **NVD and CVE: point, don't copy; provide tools.** Kurt: *"so to confirm for NVDCVE we DO NOT MIRROR the data or make a copy of it, we just point to it"*, and *"we might build a tool to translate the JSON data to descriptive markdown"*. NVD's own JSON format (CVE API 2.0) is not the CVE Record Format, so SecID registers NVD's schema, writes parsing instructions and builds a converter (#549).
+
+4. **`SecID-Data-nist.gov` holds every `nist.gov` host, and says explicitly where NVD fits.** Kurt: *"lets do a nist.gov repo and mention witihin it the NVD stuff as planned. also in the main secid repo we mention nvd.nist.gov is in SecID-Data-nist.gov just to be really explicit"*. Created 2026-12-13 in DataSets. A separate `SecID-Data-nvd.nist.gov` was created and then judged unnecessary, because no NVD data is hosted and placement exists only to manage size and churn (2026-12-11 decision 5); it is to be deleted.
+
+5. **Copy policy restated** (#547): government content on public websites without a login is copied and distributed; government content behind a login is decided by how the login works; non-government public content is reviewed and usually published; login-gated and paid content usually is not; standards sold by their publishers (ISO and similar) never are. Recorded against Rule 0 in `DATA-HOSTING-RULES.md`.
+
+6. **Rollout order** (#548), replacing the Canada pilot in the 2026-12-11 entry. Kurt: *"lets do nist.gov first, and then disa.mil, those are two MASSIVE datasets that clearly deserve their own repos... then lets finish up the BIG us ones ... and then we'll do canada, EU, etc."* US federal law follows the publisher of each document type (#247).
+
+**Rejected alternatives:**
+- **Mirror NVD into its own repository.** NVD's API and feeds are reliable and structured; the measured size and daily churn would make the repository one of the largest SecID holds while adding nothing an agent can't already get.
+- **Keep an empty `SecID-Data-nvd.nist.gov` for discoverability.** Discovery is by lookup (registry, `index.csv`), not by repository name, and an empty repository named after NVD implies data it doesn't hold.
+- **PDFs in git.** At ~33 GB, with files over the 100 MB limit, they break GitHub's limits and the text-only rule (`DATA-HOSTING-RULES.md` §2).
+
+**Follow-ups:** #549 (NVD tooling); #239 (nist.gov extraction pilot); delete `SecID-Data-nvd.nist.gov`; the remaining follow-ups of the 2026-12-11 entry.
