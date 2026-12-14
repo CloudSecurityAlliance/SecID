@@ -31,6 +31,10 @@ Three versions, three questions: **1.0** asks *where is it* (shipped), **2.0** a
 *can I run it myself*. Outcomes only below; the lifecycle and publishing model are deliberately unsettled
 (see [docs/project/TODO.md](docs/project/TODO.md)) and will be answered by building.
 
+- **Every source is easy for an AI to find and consume, reliable, and kept in every version.** Where an upstream
+  already provides that (clean data on GitHub, whose history keeps every version), SecID points at it. Where it
+  doesn't, SecID hosts structured Markdown or JSON, never raw downloads (DATA-HOSTING-RULES.md, Purpose; Kurt,
+  2026-12-13).
 - **A SecID returns the content, not just a link.** Where redistribution is permitted, resolution yields structured,
   attributed text addressable at the subpath level — an article, a control, a term — rather than a URL to a PDF.
 - **What we cannot serve, we explain.** Licensed and restricted material carries metadata, acquisition instructions,
@@ -56,7 +60,7 @@ See [DATA-HOSTING-RULES.md §3](docs/reference/DATA-HOSTING-RULES.md#3-canonical
 | **Anchor Authorities (`SecID-Data-disa.mil` [live], `SecID-Data-cloudsecurityalliance.org`, `SecID-Data-nist.gov`, `SecID-Data-fedramp.gov`, `SecID-Data-cisa.gov`, `SecID-Data-mitre.org`, `SecID-Data-owasp.org`)** | Dedicated repositories for major standards and US federal operational authorities (`>50–100 MB` or high-demand anchors), including rolled-in sibling domains (`cve.org` → `mitre.org`, `cyclonedx.org`+`owaspai.org` → `owasp.org`). |
 | **Major Jurisdictions (`SecID-Data-europa.eu`, `SecID-Data-gov`, `SecID-Data-ca`, `SecID-Data-jp`, `SecID-Data-uk`, `SecID-Data-de`, `SecID-Data-au`, `SecID-Data-sg`, `SecID-Data-in`, `SecID-Data-cn`)** | One repository per major national/supranational jurisdiction containing all of its statutes, regulations, national cyber controls, and sector guidelines (`tags.sector`), so practitioners can clone 100% of their jurisdiction. |
 | **Shared Repository (`SecID-Data`)** | General shared repository for `<50 MB` open global standards (OpenSSF/SPDX/OpenVEX/SLSA/CNCF, IETF/RFCs, FIRST, OASIS), format schemas (`#203`), cross-domain glossaries (`#62`), vendor capability baselines, and smaller country jurisdictions until they cross the ~50–100 MB promotion threshold. |
-| **Defensive Upstream Mirror Forks (`SecID-Data-cvelistV5`, `SecID-Data-advisory-database`, `SecID-Data-vulnrichment`, `SecID-Data-attack-stix-data`, `SecID-Data-cve-schema`, `SecID-Data-osv-schema`, `SecID-Data-CSAF`, `SecID-Data-vulndb`, `SecID-Data-rustsec-advisory-db`, `SecID-Data-pypa-advisory-database`)** | Public GitHub forks (at `$0` GitHub storage quota) with gated daily sync, providing one-line failover insurance if an upstream repository breaks layout or corrupts records. |
+| **Defensive Upstream Mirror Forks (`SecID-Data-cvelistV5`, `SecID-Data-advisory-database`, `SecID-Data-vulnrichment`, `SecID-Data-attack-stix-data`, `SecID-Data-cve-schema`, `SecID-Data-osv-schema`, `SecID-Data-CSAF`, `SecID-Data-vulndb`, `SecID-Data-rustsec-advisory-db`, `SecID-Data-pypa-advisory-database`)** | **Dropped (DECISIONS.md, 2026-12-11 decision 3).** Upstreams reliably on GitHub are pointed at, not forked. |
 
 Public structured text (`.json`, `.md`, `.csv`, `.yaml`) is served directly from GitHub via `raw.githubusercontent.com` at zero egress cost (Cloudflare R2 serving is shelved per the 2026-11-06 decision in [DECISIONS.md](DECISIONS.md)).
 
