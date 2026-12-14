@@ -2,6 +2,23 @@
 
 How we decide what data to host, where it goes, and how to handle licensing.
 
+## Purpose: easy to find, easy to consume, reliable, every version kept (2026-12-13)
+
+SecID's data work exists to make security knowledge **easy for an AI to find and consume**, in Markdown, structured JSON, or both. Holding a copy is a means, not the goal. Kurt, 2026-12-13:
+
+> *"one of the major goals is to make this information easy for the AI to find and consume so that means also reliable so for example the GDPR is relatively easy to find and relatively easy to consume, but the machine readable version I have is much much easier and more reliable and things like the GDP are change very rarely and we also wanna make sure we keep the various versions of. So especially something like CVE which is hosted in GitHub, you have not only all the data in a structured format, but you have all the past versions. Essentially, if something is hosted in GitHub, unless it's a complete mess like CWE with their XML format, Chances are we are not going to need to mirror or copy and distribute it because we can just point out the files and GitHub, and also that means deleted files will be recoverable in the get of history and any changes will be recoverable."*
+
+Every source should have four properties: **easy to find, easy to consume, reliable, and every version kept.** Rules 1–3 below say when hosting supplies a missing property. In short:
+
+| Upstream | Decision | Example |
+|---|---|---|
+| On GitHub, clean structured format | **Point at the files.** Git history already keeps every version and recovers deletions | cvelistV5, GHSA, OSCAL |
+| Messy format (XML dump, PDF, HTML), small, changes slowly | **Host an AI-ready form** (Rule 2) | CWE (~1,000 entries in XML) |
+| Not on GitHub, rarely changes, versions matter | **Host the machine-readable form and keep every version** | GDPR and most law |
+| Clean structured format with a reliable API, large, changes fast | **Point, and provide tools** (schema, parsing instructions, converters such as JSON to Markdown) | NVD ([#549](https://github.com/CloudSecurityAlliance/SecID/issues/549)) |
+
+**What we publish is the structured, extracted content, never raw downloads** (*"our copy/distrbution of the data is also not the raw data, but the structured, extracted, good stuff"*, Kurt, 2026-12-13). Markdown and JSON go to the `SecID-Data-*` repositories on GitHub. Original binaries such as PDFs go to the public S3 mirror (ADR-017), where Rule 0 allows.
+
 ## The Three Rules (plus Rule 0)
 
 ### Rule 0: The Four-Tier Access & License Rule (2026-11-09)
@@ -26,6 +43,15 @@ How we decide what data to host, where it goes, and how to handle licensing.
 | **Free login / registration wall** | **Ask Kurt first (Tier 3)** before mirroring publicly. |
 | **Paid login / paid access / members-only (`iso.org`, etc.)** | **DO NOT HOST PUBLICLY (Tier 4)** unless an explicit, well-documented exception with solid reasons is granted. Registry entry with description + purchase/access URL only (full text stays in `dataset-private-laws-regulations-standards`). |
 | **User-generated content** (social media, forums) | Archive for preservation (Rule 1) with clear provenance. Don't claim ownership. Link to original. |
+
+**Restated by Kurt on 2026-12-13** ([#547](https://github.com/CloudSecurityAlliance/SecID/issues/547)), with two refinements to the tiers above:
+
+> *"we *try* to respect the license, but for things released by governments, on public websites that don't require a login, we're going to treat that as being public, and we can make a copy and distribute it. for stuff that requires a login, depending on how the login works, we may also copy it and distribute it. for stuff that is NOT a government, we're going to be more careful, but again if it's public without a login, we will review and probably copy/distribute it. if it requires a login, and especially if it requires payment, we will likely NOT copy/distribute it. and if it's special stuff like ISO, we definitely do not copy/distribute it."*
+
+- **Government content behind a login** is decided case by case by how the login works, rather than always going to Tier 3.
+- **Non-government public content** (Tier 2) is reviewed before it is published, and is usually published.
+
+Tier 1 and Tier 4 are unchanged.
 
 ### Rule 1: Persistence Risk
 
@@ -66,7 +92,7 @@ Data that already has good machine-readable, per-item, reliable sources:
 | Source | Why Not | Use Instead |
 |--------|---------|-------------|
 | CVE records | cvelistV5 is per-record JSON in GitHub | `github.com/CVEProject/cvelistV5` |
-| NVD data | NIST provides a structured API | `services.nvd.nist.gov/rest/json/cves/2.0` |
+| NVD data | NIST provides a structured API and bulk feeds; measured 2026-12-13 at 444,338 CVE records (3.0 GB raw JSON) changing ~1,500 a day | `services.nvd.nist.gov/rest/json/cves/2.0`; SecID provides the schema reference, parsing instructions and a JSON-to-Markdown converter instead of data ([#549](https://github.com/CloudSecurityAlliance/SecID/issues/549)) |
 | GHSA | GitHub advisory database is per-advisory JSON | `github.com/github/advisory-database` |
 | ATT&CK | MITRE publishes STIX JSON (Apache 2.0) | `github.com/mitre-attack/attack-stix-data` |
 | ATLAS | MITRE publishes YAML | `github.com/mitre-atlas/atlas-data` |
@@ -121,6 +147,12 @@ Because **`git rm` does not reclaim space in `.git/objects/pack`** (without hist
 
 ### 3. Canonical List of Separate `SecID-Data-*` Repositories
 
+> **Updates since this list was written.** The tables below are the 2026-11-06 plan and still name `CloudSecurityAlliance` as the owner.
+> - **Location:** data repositories live in [`CloudSecurityAlliance-DataSets`](https://github.com/CloudSecurityAlliance-DataSets) (2026-12-11 decision 1). `SecID-Data-disa.mil` moves there by transfer.
+> - **3D is dropped:** no defensive mirror forks (2026-12-11 decision 3).
+> - **`SecID-Data-nist.gov` exists** (2026-12-13) and covers every `nist.gov` host. **`nvd.nist.gov` is placed in `SecID-Data-nist.gov`, but no NVD data is copied**: SecID points at NVD and provides tools (see the Purpose section and [#549](https://github.com/CloudSecurityAlliance/SecID/issues/549)).
+> - **Current placement of every host** is in [`SecID-Data/index.csv`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data/blob/main/index.csv).
+
 Below is the canonical inventory of all **28 `SecID-Data-*` repositories** under `CloudSecurityAlliance` — grouped into (A) US Government & Global Standards Anchor Authorities, (B) Major National & Supranational Jurisdictions, (C) Shared General Repository, and (D) Defensive Upstream Dataset Mirror Forks.
 
 #### 3A. US Government & Global Standards Anchor Authorities (7 Repositories)
@@ -129,7 +161,7 @@ Below is the canonical inventory of all **28 `SecID-Data-*` repositories** under
 |---|---|---|---|---|
 | **[`SecID-Data-disa.mil`](https://github.com/CloudSecurityAlliance/SecID-Data-disa.mil)** | **Live** ([`#64`](https://github.com/CloudSecurityAlliance/SecID/issues/64), [`PR #237`](https://github.com/CloudSecurityAlliance/SecID/pull/237)) | `disa.mil`, `cyber.mil` (`data/control/mil/disa/...`) | `245 MB` unpacked (`54,185` JSON files across `175` STIGs/SRGs, `53,674` rules) / **`18 MiB`** `.git` packfile | Exceeds the 50–100 MB threshold on its own; quarterly compilation tags (`vYYYY.MM`) delta-compress ~13:1 within a dedicated packfile. |
 | **`SecID-Data-cloudsecurityalliance.org`** | Planned ([`#238`](https://github.com/CloudSecurityAlliance/SecID/issues/238)) | `cloudsecurityalliance.org` (`data/<type>/org/cloudsecurityalliance/...`) | `47.4 MB` pure text in `dataset-public` (`94.2 MB` raw across `242` files); `~50–75 MB` full corpus | First-party CSA flagship corpus (CCM, AICM, CAIQ, AI-CAIQ, SDP, Glueck, auditing/implementation guidelines, Cloud Security Glossary). |
-| **`SecID-Data-nist.gov`** | Planned ([`#239`](https://github.com/CloudSecurityAlliance/SecID/issues/239)) | `nist.gov`, `csrc.nist.gov`, `nvd.nist.gov`, `pages.nist.gov` (`data/<type>/gov/nist/...`) | `135.8 MB` pure text in `dataset-public` (`317.8 MB` raw across `688` files) + `usnistgov/oscal-content` (`93.8 MB`) | Largest standards corpus in `dataset-public` (SP 800/1800 series, CSF, AI RMF, FIPS, CSRC Glossary, OSCAL/CPE schemas). |
+| **[`SecID-Data-nist.gov`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-nist.gov)** | Created 2026-12-13 in DataSets ([`#239`](https://github.com/CloudSecurityAlliance/SecID/issues/239)) | `nist.gov`, `csrc.nist.gov`, `pages.nist.gov` (`data/<type>/gov/nist/...`); **`nvd.nist.gov` placed here with no data copied** (point and tools, [`#549`](https://github.com/CloudSecurityAlliance/SecID/issues/549)) | `135.8 MB` pure text in `dataset-public` (`317.8 MB` raw across `688` files) + `usnistgov/oscal-content` (`93.8 MB`) | Largest standards corpus in `dataset-public` (SP 800/1800 series, CSF, AI RMF, FIPS, CSRC Glossary, OSCAL/CPE schemas). |
 | **`SecID-Data-fedramp.gov`** | Planned ([`#240`](https://github.com/CloudSecurityAlliance/SecID/issues/240)) | `fedramp.gov` (`data/<type>/gov/fedramp/...`) | `23.7 MB` pure text in `dataset-public` (`31.9 MB` raw across `100` files) + `GSA/fedramp-automation` (`144.6 MB`) | High-demand US federal cloud authorization anchor (Rev 4/5 High/Moderate/Low/LI-SaaS baselines, 20x KSIs, playbooks, guidance). |
 | **`SecID-Data-cisa.gov`** | Planned ([`#241`](https://github.com/CloudSecurityAlliance/SecID/issues/241)) | `cisa.gov`, `niccs.cisa.gov`, `us-cert.cisa.gov` (`data/<type>/gov/cisa/...`) | `10.1 MB` pure text in `dataset-public` (`14.1 MB` raw across `98` files); `~30–60 MB` full corpus | Primary US operational cyber authority (KEV catalog, SCuBA baselines, CPGs, ZTMM, BOD/ED directives, GovCAR, NICCS Glossary). |
 | **`SecID-Data-mitre.org`** | Planned ([`#245`](https://github.com/CloudSecurityAlliance/SecID/issues/245)) | `mitre.org` (`attack.mitre.org`, `cwe.mitre.org`, `capec.mitre.org`, `d3fend.mitre.org`, `atlas.mitre.org`, `emb3d.mitre.org`, `saf.mitre.org`) + rolled-in **`cve.org`** (`data/<type>/org/mitre/...` and `data/<type>/org/cve/...`) | `41.5 MB` pure text in `dataset-public`; `~150–250 MB` unpacked (`~25–40 MB` `.git` packfile) across full MITRE + `cve.org` program docs | MITRE operates `cve.org` alongside CWE, CAPEC, D3FEND, EMB3D, FiGHT, MAEC, CTID mappings, and CVE program schemas/glossaries. |
