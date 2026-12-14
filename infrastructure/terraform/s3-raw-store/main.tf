@@ -156,6 +156,15 @@ resource "aws_s3_bucket_lifecycle_configuration" "raw" {
 # public mirror; may not delete objects or change either bucket's configuration.
 # No access key is created here: a key in Terraform state would be a secret in
 # state. Create it by hand after apply (README).
+#
+# Write-once where it matters: a PutObject that must create a new key is allowed
+# only with an If-None-Match header (S3 conditional write), so S3 refuses it when
+# the key already exists. That covers raw objects and their .meta.json files, and
+# every object in the public mirror. Without it, an overwrite plus the 90-day
+# version expiry would amount to a delete, and a compromised key could replace
+# public documents. Only the files the design rewrites (.status.json and the
+# urls/, fetches/, by-secid/ indexes) are writable unconditionally. Replacing a
+# document in the public mirror is a maintainer action.
 resource "aws_iam_user" "writer" {
   name = var.writer_user
   path = "/secid/"
@@ -175,9 +184,9 @@ resource "aws_iam_user_policy" "writer" {
     Version = "2012-10-17"
     Statement = [
       {
-        Sid      = "RawStoreReadWrite"
+        Sid      = "RawStoreRead"
         Effect   = "Allow"
-        Action   = ["s3:GetObject", "s3:PutObject"]
+        Action   = ["s3:GetObject"]
         Resource = "${aws_s3_bucket.raw.arn}/*"
       },
       {
@@ -187,10 +196,31 @@ resource "aws_iam_user_policy" "writer" {
         Resource = aws_s3_bucket.raw.arn
       },
       {
-        # Public mirror: add and read only. Versioning there keeps any overwritten copy.
-        Sid      = "MirrorReadWrite"
+        # Raw objects and .meta.json: create only, never overwrite.
+        Sid      = "RawObjectsCreateOnly"
         Effect   = "Allow"
-        Action   = ["s3:GetObject", "s3:PutObject"]
+        Action   = ["s3:PutObject"]
+        Resource = "${aws_s3_bucket.raw.arn}/sha256/*"
+        Condition = {
+          Null = { "s3:if-none-match" = "false" }
+        }
+      },
+      {
+        # Files the design rewrites on every check.
+        Sid    = "RawStoreRewritable"
+        Effect = "Allow"
+        Action = ["s3:PutObject"]
+        Resource = [
+          "${aws_s3_bucket.raw.arn}/sha256/*.status.json",
+          "${aws_s3_bucket.raw.arn}/urls/*",
+          "${aws_s3_bucket.raw.arn}/fetches/*",
+          "${aws_s3_bucket.raw.arn}/by-secid/*"
+        ]
+      },
+      {
+        Sid      = "MirrorRead"
+        Effect   = "Allow"
+        Action   = ["s3:GetObject"]
         Resource = "${local.mirror_arn}/*"
       },
       {
@@ -198,6 +228,16 @@ resource "aws_iam_user_policy" "writer" {
         Effect   = "Allow"
         Action   = ["s3:ListBucket"]
         Resource = local.mirror_arn
+      },
+      {
+        # Public mirror: add new documents only; never replace a published one.
+        Sid      = "MirrorCreateOnly"
+        Effect   = "Allow"
+        Action   = ["s3:PutObject"]
+        Resource = "${local.mirror_arn}/*"
+        Condition = {
+          Null = { "s3:if-none-match" = "false" }
+        }
       }
     ]
   })

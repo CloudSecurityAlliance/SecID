@@ -17,7 +17,7 @@ Bucket: **`secid-raw-502869771730-us-west-2-an`** (`cino-prod`, `us-west-2`), pe
 - The bucket: ACLs off, public access blocked, SSE-S3 encryption, TLS-only policy.
 - Versioning, with old versions expiring after 90 days: a safety net for the `*.status.json` files, which are rewritten on every check.
 - Lifecycle: raw objects under `sha256/` go to Intelligent-Tiering; incomplete multipart uploads are aborted after 7 days.
-- IAM user `secid-raw-store-writer` for the processing host: read, write and list on this bucket, and read, write and list on the public mirror. **No delete, and no bucket configuration rights.**
+- IAM user `secid-raw-store-writer` for the processing host: read and list on both buckets. **No delete, and no bucket configuration rights.** Writes are create-only (S3 conditional writes, `If-None-Match: *`) for raw objects, their `.meta.json`, and everything in the public mirror. Only `.status.json` and the `urls/`, `fetches/` and `by-secid/` indexes may be overwritten. The writing code must send `If-None-Match: *` on create-only puts (boto3: `IfNoneMatch="*"`); a `412 Precondition Failed` means the object already exists, which for content-addressed keys is success.
 
 ## After `terraform apply`
 

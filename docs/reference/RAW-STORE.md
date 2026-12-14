@@ -100,4 +100,5 @@ Kurt, 2026-12-14: *"this is a perfect use case for AI that then generates softwa
 ## Access
 
 - The raw store is private: public access fully blocked, SSE-S3 encryption, TLS only.
-- The processing host writes with one IAM user that may read, write and list the raw store and the public mirror, and may not delete objects or change either bucket's configuration. Its access key is created by hand, outside Terraform state.
+- The processing host writes with one IAM user that may read and list both buckets, and may not delete objects or change either bucket's configuration. Its access key is created by hand, outside Terraform state.
+- **Create-only writes.** Raw objects, their `.meta.json`, and everything in the public mirror can only be created, never overwritten (S3 conditional writes, enforced in IAM). Otherwise an overwrite followed by the 90-day expiry of old versions would amount to a delete, and a leaked key could replace public documents. Only `.status.json` and the `urls/`, `fetches/` and `by-secid/` indexes are rewritable. Replacing a published mirror document is a maintainer action.
