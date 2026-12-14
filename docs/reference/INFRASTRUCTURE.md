@@ -166,6 +166,17 @@ The registry was originally compiled into the Worker bundle; it outgrew that app
 
 See [AGENTS.md "CI/CD"](../../AGENTS.md#cicd) for the deploy chain from a merge here to KV.
 
+### Data Storage (AWS, `cino-prod`, `us-west-2`)
+
+Two S3 buckets back the data program (v2.0). Neither is read by the resolver.
+
+| Bucket | Access | Holds | Terraform | Design |
+|---|---|---|---|---|
+| `secid-data-502869771730-us-west-2-an` | Public, Requester Pays, HTTPS only | Binaries the copy policy lets out (government publications, open standards), in the SecID layout | [`infrastructure/terraform/s3-data-mirror/`](../../infrastructure/terraform/s3-data-mirror/) | [DECISIONS.md ADR-017](../../DECISIONS.md) |
+| `secid-raw-502869771730-us-west-2-an` (created 2026-12-14) | Private | Everything fetched, as fetched, for reprocessing; content-addressed with URL, fetch and SecID indexes | [`infrastructure/terraform/s3-raw-store/`](../../infrastructure/terraform/s3-raw-store/) | [RAW-STORE.md](RAW-STORE.md) |
+
+The processing host writes both with one IAM user, `secid-raw-store-writer`: read, list and create-only writes, no delete, no configuration rights. Terraform state for both modules is local for now ([#554](https://github.com/CloudSecurityAlliance/SecID/issues/554)).
+
 ### OpenAPI Schema
 
 The REST API is described by a hand-maintained OpenAPI document in this repo: [schemas/openapi.yaml](../../schemas/openapi.yaml). The Worker does not generate or serve an OpenAPI document.
