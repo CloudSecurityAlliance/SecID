@@ -921,7 +921,8 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 4. **Change is judged at three levels (raw, text, meaning), and every derived hash names the extractor version that made it.** Kurt: *"should we have like a simply ... link to the script/tool that we use to extract and sha256 the data we care about?"*
 5. **Trivial changes are not stored; they are noted, and AI turns them into rules.** Kurt: *"we can get the new one, compare to the old one and then not store it as a new raw item, instead updating the last fetched and make a note about what thing changed but was ignored (like the navbar or copyright), this is a perfect use case for AI that then generates software that makes this efficient at scale as we learn what changes to ignore"*.
 6. **No write-once locking.** Kurt: *"I;m not sure we want to be so paranoid about keeping the originals, but lets go with it for now."* Versioning with 90-day expiry of old versions is the safety net instead.
-7. **One IAM user for the processing host**, writing the raw store and the public mirror, with no delete or configuration rights; its key is created by hand, outside Terraform state.
+7. **Threads (GitHub issues, discussions, pull requests; mailing lists) are stored per post and fetched incrementally, from a curated watchlist of repositories.** Kurt: *"for github we would be tracking specific repos like the ModelContextProtocol repo where the protocol is discussed"*. Not a GitHub-wide sweep.
+8. **One IAM user for the processing host**, writing the raw store and the public mirror, with no delete or configuration rights; its key is created by hand, outside Terraform state.
 
 **Rejected alternatives:**
 - **SecID layout as raw object keys:** reclassifying would mean moving objects; S3 has no rename.
