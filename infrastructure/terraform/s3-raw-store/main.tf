@@ -41,7 +41,7 @@ resource "aws_s3_bucket" "raw" {
     Project     = "SecID"
     ManagedBy   = "Terraform"
     Environment = "Production"
-    Purpose     = "SecID raw store - private, fetched originals for reprocessing"
+    Purpose     = "SecID raw store - private fetched originals for reprocessing"
     Repository  = "https://github.com/CloudSecurityAlliance/SecID"
   }
 }
