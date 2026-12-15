@@ -956,3 +956,36 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **"Infosec practitioner" alone:** it is read too narrowly for privacy, AI-policy and assurance material that CSA works on.
 - **A test without a list:** two readers reach different answers at the edges.
 - **Collect everything from a publisher regardless of field:** the effort goes to material no security or adjacent practitioner needs, and the corpus gets harder to use.
+
+## 2026-12-15: From discovery to publication: the research loop, the processing pipeline, and the screening ledger
+
+**Date:** 2026-12-15
+**Status:** Accepted by Kurt (2026-12-15).
+**Decision method:** Decided with Kurt in conversation. The governing agent (Claude) restated each point and Kurt refined and confirmed it (#562).
+
+**Context:**
+- NIST's publication catalogue (19,850 documents) showed that keyword filtering misses in-scope documents (SP 500-169, SP 1500-4).
+- It also showed that a missing document is ambiguous: we can't tell whether it was excluded or never processed.
+- Local models now make examining documents at scale affordable.
+
+**Decisions** (detail in [DATA-HOSTING-RULES.md](docs/reference/DATA-HOSTING-RULES.md#from-discovery-to-publication-the-research-loop-and-the-pipeline-2026-12-15)):
+1. **A domain research loop precedes any download.** From a trigger (an artifact, a set, an organisation), expand to the whole domain, inventory and size it, judge scope set by set, decide placement, and record it.
+2. **The download is chosen by sense-making:** all of it, a sample, or nothing.
+3. **Every downloaded document is extracted:** MarkItDown, plus AI models where software falls short, with a quality check. The extraction is stored privately beside the original.
+4. **Pass 0** is a cheap, deterministic concept scan over everything extracted: the surprise detector. It never excludes anything on its own.
+5. **Model examination is prioritised and sampled, with backfill:**
+   - a summary and a scope scan per document examined;
+   - mixed sets are sampled;
+   - flagged documents are examined first.
+6. **Include early; exclude only on evidence.**
+7. **Two decisions per document,** with per-publisher thresholds: list it in SecID, and distribute its extraction.
+8. **A public screening ledger** of every document held, with its status, summary, findings, decisions, reasons, who decided, and when.
+9. **Special-case publishers** (NIST, MITRE) get more of the examination budget.
+10. **Before any bulk run:** an answer key and the 95% accuracy bar.
+
+**Rejected alternatives:**
+- **Keyword filtering to choose what to fetch or keep:** it missed real in-scope documents.
+- **Examine every document of every source:** this spends capacity where nothing is found; sampling and backfill spend it where it pays.
+- **Exclude by title or series:** an exclusion needs evidence, because a wrong one is silent.
+- **No record of exclusions:** "excluded" and "not yet processed" can't be told apart.
+- **Extract only in-scope documents:** then screening and re-screening would need the documents downloaded and processed again.

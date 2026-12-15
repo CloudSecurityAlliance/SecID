@@ -118,6 +118,87 @@ Data that already has good machine-readable, per-item, reliable sources:
 | Twitter/X posts | User content, platform ToS | **Carefully** | Archive for preservation, cite original |
 | Reddit posts | User content, Reddit ToS | **Carefully** | Archive for preservation, cite original |
 
+## From discovery to publication: the research loop and the pipeline (2026-12-15)
+
+How every SecID-Data-* repository finds, sizes, fetches, examines and records content (#562). Agreed with Kurt on 2026-12-15. The design aims to spend effort where it finds in-scope material, and to leave no doubt about what was examined.
+
+### The domain research loop
+
+1. **Something of interest turns up:** an artifact (a paper, a control set), a set of things, or an organisation. It may come from SecID feedback, a reference in another document, or a question.
+2. **Expand to the whole domain.** Who publishes it, and what else do they publish: sites and subdomains, programs, datasets, GitHub repositories, publication series, and the other things they do.
+3. **Inventory and size it:** content types, volume, formats, rate of change, licence, how hard it is to retrieve, and whether a clean upstream exists.
+4. **Judge scope set by set** against the scope test ([CLASSIFY.md Step 0](../guides/CLASSIFY.md#step-0-is-it-in-scope)): clearly in, clearly out, or uncertain.
+5. **Decide placement:** its own SecID-Data repository, inside another (a jurisdiction's, or the shared one), or point-only (§3 and the purpose section above).
+6. **Record it:** a catalogue of every source in the repository (for example `index.csv`), its `SCOPE.md`, and SecID registry entries for the identifiers.
+
+Sense-making should settle most sources, because most are clearly security or clearly not. Sampling is for the genuinely uncertain.
+
+### The processing pipeline
+
+1. **Download** what the loop chose:
+   - **clearly in scope:** all of it;
+   - **clearly out of scope:** nothing; the source is listed once, with the reason;
+   - **uncertain:** a sample of 10–100 documents first, then decide whether to download the rest.
+2. **Extract every downloaded document,** whether or not it turns out to be in scope.
+   - **Text and structure:** Microsoft MarkItDown first, to Markdown, plus structured JSON (headings, sections, tables, pages, metadata).
+   - **AI models where software falls short:** scanned pages (OCR), complex tables, figures.
+   - **Quality check per document:** a low score routes the document to the AI models instead of keeping a bad extraction.
+   - **Storage:** originals and extractions go to the private raw store ([RAW-STORE.md](RAW-STORE.md)), each extraction naming the tool and model versions that made it.
+
+   Extracting everything means screening, re-screening and better extraction never need a second download.
+3. **Pass 0: concept scan over everything extracted.** Deterministic Python with no language model: matching against term lists drawn from SecID's own sources (glossaries, CWE, ATT&CK), plus key phrases. It records hits by field and page.
+   - It is cheap enough to run on everything, including sets excluded by sample, and to re-run whenever the term lists grow.
+   - It is the **surprise detector:** a hit sends that document to examination.
+   - It focuses the models on the pages that matter.
+   - **It never excludes anything on its own.**
+4. **Model examination, prioritised.** Two passes per document:
+   - a one- or two-sentence **summary** written from the content;
+   - a **scope scan** listing each in-scope finding with its location, field and substance (a passing mention, a section, or the main topic).
+
+   It is spent where it pays:
+   - mixed sets are **sampled**;
+   - many hits mean examine the whole set;
+   - no hits mean `excluded-by-sample` for now;
+   - documents flagged by pass 0 are examined straight away;
+   - the rest is **backfilled** as capacity allows, lowest-confidence exclusions first.
+5. **Include early, exclude only on evidence.**
+   - A document can be included from what it is, such as its series or an unambiguous title.
+   - It is excluded only after its own examination, or as part of a set whose sample found nothing.
+   - A wrong inclusion costs a reviewer a minute; a wrong exclusion silently loses the document.
+6. **Two decisions per document,** each with a threshold set per publisher in its `SCOPE.md`:
+   - **list it in SecID?**
+   - **distribute its extraction in the public repository?** This depends on the licence.
+
+   For example, NIST requires a section or more, or the main topic. A White House executive order counts on a passing mention of AI.
+7. **Record everything in the screening ledger** (below).
+
+**If a random sample of n finds nothing, the share in scope is probably below about 3/n.** For 100 documents that is about 3%: near enough to nothing for a typical set, but around 100 documents among NIST's 3,653 IRs. So the sample grows with the set, and large high-value sets are examined in full.
+
+### The screening ledger
+
+Every SecID-Data repository keeps a public ledger of every document it holds, so a missing document is never ambiguous: not yet processed, excluded, or unavailable. Each row records:
+- the document ID and title;
+- its **status:** `pending`, `in-scope`, `out-of-scope` (examined), `excluded-by-sample` (pointing to its sample), `unavailable` or `unreadable`;
+- the **summary,** showing the document was examined;
+- the **pass 0 hits** and the **scope findings,** with pages;
+- **both decisions,** with reasons;
+- **who decided** (the model and its version, and whether a person or a second model checked it), and the date.
+
+The ledger lists out-of-scope titles in the data repository, not in SecID. Originals, and extractions of out-of-scope documents, stay private.
+
+The ledger makes three things cheap:
+- **re-screening** when scope or a threshold changes;
+- **scoring the models,** by spot-checking rows;
+- **finding new documents,** which appear as `pending`.
+
+### Special-case publishers
+
+High-value, high-volume publishers whose in-scope work is spread across mixed series get more of the examination budget. NIST is the first, and MITRE the next. Each repository's `SCOPE.md` says how. NIST, for example, downloads and extracts its whole publication catalogue. It examines the security series first, then the mixed series by yield, and backfills the rest.
+
+### Test before scaling
+
+Before any bulk run, the models are tested on an **answer key** of about 150 deliberately hard documents. They must reach the **95% accuracy bar** for extraction quality, summaries and scope decisions alike. The test is re-run for each new kind of data.
+
 ## Data Repository Structure (SecID 2.0)
 
 > **Historical note (2026-11-06):** Earlier drafts of this document (and [`SecID#64`](https://github.com/CloudSecurityAlliance/SecID/issues/64)) proposed per-type repositories (`SecID-weakness`, `SecID-control`, …) and a `data_federation` registry field, and [`ADR-011`](../../DECISIONS.md#adr-011-data-repositories-shard-by-region-keyed-by-the-authority-behind-the-material) explored regional repositories (`SecID-Data-North-America`, …). Those were superseded by [`ADR-010`](../../DECISIONS.md#adr-010-secid-20-serves-content-the-registry-is-unchanged), [`ADR-013`](../../DECISIONS.md#adr-013-a-single-source-corpus-promotes-out-of-its-region-repository-at-a-size-threshold), [`ADR-014`](../../DECISIONS.md#adr-014-every-secid-data--repository-uses-one-layout-mirroring-the-registry), and the 2026-11-06 **Domain-First Exhaustive Extraction & Zero-Egress GitHub Serving** decision below.
