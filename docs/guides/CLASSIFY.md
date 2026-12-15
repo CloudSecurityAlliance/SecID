@@ -24,7 +24,11 @@ Then `secid:<type>/<namespace>/<name>[@version][#subpath]`.
 
 ## Step 0: Is it in scope?
 
-**Would an infosec practitioner benefit from being able to find this easily? If yes, it is in scope.**
+**Would a security practitioner, or a practitioner in a security-adjacent field, get value from being able to
+find this easily? If yes, it is in scope.**
+
+The security-adjacent fields are listed below, in [The fields in scope](#the-fields-in-scope). The list is what
+makes the test actionable: it says which practitioners count.
 
 That is the whole test. SecID exists to label and find things, so scope is a usefulness question, not a
 subject-matter one. "Security knowledge" is read **broadly and deliberately**.
@@ -69,8 +73,8 @@ Material outside them is generally avoided. These lists name the fields; the tes
 - Blockchain and distributed ledgers: security and custody.
 - Trust and safety, and online harms, where they are AI-driven.
 
-A rule of thumb for the edge: it is in scope if a security, privacy or AI-risk practitioner would be expected
-to know about it, act on it, or be audited on it.
+At the edge, ask whether a practitioner in one of these fields would be expected to know about it, act on it,
+or be audited on it.
 
 Each SecID-Data-* repository applies these fields to its own publisher in its SCOPE.md
 ([DATA-HOSTING-RULES.md §4](../reference/DATA-HOSTING-RULES.md#4-standard-repository-layout-adr-014)).
@@ -82,7 +86,7 @@ and they are fixed differently:
 
 | Question | Test | Enforced by |
 |---|---|---|
-| **In scope?** | Would an infosec practitioner benefit from finding it? | This step |
+| **In scope?** | Would a security or security-adjacent practitioner get value from finding it? | This step |
 | **Registerable?** | Is there an issuing authority, and can its identifiers be enumerated or given a discriminating pattern? | The pattern-breadth gate — `scripts/check-pattern-breadth.py` |
 
 A generic 5×5 risk matrix shows why this matters. It passes the first test easily: practitioners use them
