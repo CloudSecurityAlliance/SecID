@@ -138,7 +138,7 @@ Sense-making should settle most sources, because most are clearly security or cl
 1. **Download** what the loop chose:
    - **clearly in scope:** all of it;
    - **clearly out of scope:** nothing; the source is listed once, with the reason;
-   - **uncertain:** a sample of 10–100 documents first, then decide whether to download the rest.
+   - **uncertain:** a sample of 10–100 documents first, then decide whether to download the rest. If the rest is not downloaded, its catalogued documents are still recorded in the ledger as `not-downloaded`, pointing to the sample.
 2. **Extract every downloaded document,** whether or not it turns out to be in scope.
    - **Text and structure:** Microsoft MarkItDown first, to Markdown, plus structured JSON (headings, sections, tables, pages, metadata).
    - **AI models where software falls short:** scanned pages (OCR), complex tables, figures.
@@ -147,7 +147,8 @@ Sense-making should settle most sources, because most are clearly security or cl
 
    Extracting everything means screening, re-screening and better extraction never need a second download.
 3. **Pass 0: concept scan over everything extracted.** Deterministic Python with no language model: matching against term lists drawn from SecID's own sources (glossaries, CWE, ATT&CK), plus key phrases. It records hits by field and page.
-   - It is cheap enough to run on everything, including sets excluded by sample, and to re-run whenever the term lists grow.
+   - It is cheap enough to run on everything extracted, including sets excluded by sample, and to re-run whenever the term lists grow.
+   - It can only scan what was downloaded. Documents left `not-downloaded` are recorded as unscanned; they are caught by re-sampling, or by downloading the set when capacity allows.
    - It is the **surprise detector:** a hit sends that document to examination.
    - It focuses the models on the pages that matter.
    - **It never excludes anything on its own.**
@@ -176,15 +177,20 @@ Sense-making should settle most sources, because most are clearly security or cl
 
 ### The screening ledger
 
-Every SecID-Data repository keeps a public ledger of every document it holds, so a missing document is never ambiguous: not yet processed, excluded, or unavailable. Each row records:
+Every SecID-Data repository keeps a ledger of every document it knows of, whether downloaded or only catalogued. A missing document is then never ambiguous: not yet processed, excluded, not downloaded, or unavailable. Each row records:
 - the document ID and title;
-- its **status:** `pending`, `in-scope`, `out-of-scope` (examined), `excluded-by-sample` (pointing to its sample), `unavailable` or `unreadable`;
+- its **status:** `pending`, `in-scope`, `out-of-scope` (examined), `excluded-by-sample` (downloaded but not examined, pointing to its sample), `not-downloaded` (catalogued only, pointing to its sample; not scanned), `unavailable` or `unreadable`;
 - the **summary,** showing the document was examined;
 - the **pass 0 hits** and the **scope findings,** with pages;
 - **both decisions,** with reasons;
 - **who decided** (the model and its version, and whether a person or a second model checked it), and the date.
 
 The ledger lists out-of-scope titles in the data repository, not in SecID. Originals, and extractions of out-of-scope documents, stay private.
+
+**What the public ledger may show follows the source's access tier** ([Rule 0](#rule-0-the-four-tier-access--license-rule-2026-11-09)). Summaries and findings are drawn from the document's content, so they are published only where the content itself could be:
+- **Tiers 1 and 2:** the full ledger is public.
+- **Tier 3 (free login):** the summary and findings stay private unless publishing is approved.
+- **Tier 4 (paid):** the public ledger carries only the ID, title, status and reason; the rest stays private.
 
 The ledger makes three things cheap:
 - **re-screening** when scope or a threshold changes;

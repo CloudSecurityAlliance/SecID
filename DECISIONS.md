@@ -979,7 +979,7 @@ generator or manifest, with `--check` catching registry-only drift (D5).
    - flagged documents are examined first.
 6. **Include early; exclude only on evidence.**
 7. **Two decisions per document,** with per-publisher thresholds: list it in SecID, and distribute its extraction.
-8. **A public screening ledger** of every document held, with its status, summary, findings, decisions, reasons, who decided, and when.
+8. **A screening ledger** of every document known, downloaded or only catalogued. It records each document's status, summary, findings, decisions and reasons, plus who decided and when. It is public as far as the source's access tier allows (Rule 0).
 9. **Special-case publishers** (NIST, MITRE) get more of the examination budget.
 10. **Before any bulk run:** an answer key and the 95% accuracy bar.
 
