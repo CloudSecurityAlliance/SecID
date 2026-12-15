@@ -24,7 +24,11 @@ Then `secid:<type>/<namespace>/<name>[@version][#subpath]`.
 
 ## Step 0: Is it in scope?
 
-**Would an infosec practitioner benefit from being able to find this easily? If yes, it is in scope.**
+**Would a security practitioner, or a practitioner in a security-adjacent field, get value from being able to
+find this easily? If yes, it is in scope.**
+
+The security-adjacent fields are listed below, in [The fields in scope](#the-fields-in-scope). The list is what
+makes the test actionable: it says which practitioners count.
 
 That is the whole test. SecID exists to label and find things, so scope is a usefulness question, not a
 subject-matter one. "Security knowledge" is read **broadly and deliberately**.
@@ -35,6 +39,46 @@ on medical devices, vehicles, industrial control and avionics need to find them,
 those industries is stated in their terms. **Being a safety standard rather than a security standard is not
 a reason to exclude something.**
 
+### The fields in scope
+
+SecID's north star is security, together with the fields that share its practitioners, risks and governance.
+Material outside them is generally avoided. These lists name the fields; the test above still decides each case.
+
+**Core**
+- **Security:** cybersecurity, cryptography, vulnerabilities, threats, controls, forensics, incident response.
+- **Privacy:** privacy frameworks, data protection law and guidance.
+- **AI risk and governance:** AI safety, AI security, evaluation, and AI policy. From government publishers,
+  capture everything on AI (for example every whitehouse.gov executive order, memo or action plan on AI),
+  because policy and risk cannot be cleanly separated there. From research sources such as arXiv, capture AI
+  risk, security and safety.
+
+**Adjacent** (in scope)
+- **Compliance, audit and assurance:** certification schemes, attestations, audit standards (SOC 2, ISO
+  certification, FedRAMP, EUCS, CSA STAR).
+- **Cloud governance and digital sovereignty:** data residency, sovereign cloud schemes, cloud procurement rules.
+- **Software supply chain:** SBOM, provenance (SLSA), open-source and vendor risk.
+- **Operational resilience and critical infrastructure:** DORA, NIS2, OT/ICS, IoT and cyber-physical systems,
+  and the safety-critical frameworks above.
+- **Digital identity and trust services:** eIDAS, digital wallets, identity proofing, identity for AI agents.
+- **Agentic AI and agent protocols:** MCP, agent-to-agent protocols, agent authorisation, tool security.
+- **Content provenance and synthetic media:** C2PA, deepfake detection, watermarking.
+- **Workforce and certification:** NICE and other skills frameworks, professional certifications.
+- **Post-quantum migration:** PQC standards, migration guidance, quantum policy.
+
+**Case by case** (in scope where the material sets controls, measures risk, or overlaps a field above)
+- Cyber insurance and risk quantification.
+- Fraud and financial crime, where they touch identity and authentication.
+- Telecom and 5G: security specifications, not general telecom standards.
+- Export controls on technology: AI chips, cryptography, surveillance tools.
+- Blockchain and distributed ledgers: security and custody.
+- Trust and safety, and online harms, where they are AI-driven.
+
+At the edge, ask whether a practitioner in one of these fields would be expected to know about it, act on it,
+or be audited on it.
+
+Each SecID-Data-* repository applies these fields to its own publisher in its SCOPE.md
+([DATA-HOSTING-RULES.md §4](../reference/DATA-HOSTING-RULES.md#4-standard-repository-layout-adr-014)).
+
 ### Scope is not the same question as registrability
 
 Something can be plainly in scope and still not registerable yet. Keep the two apart — they fail differently
@@ -42,7 +86,7 @@ and they are fixed differently:
 
 | Question | Test | Enforced by |
 |---|---|---|
-| **In scope?** | Would an infosec practitioner benefit from finding it? | This step |
+| **In scope?** | Would a security or security-adjacent practitioner get value from finding it? | This step |
 | **Registerable?** | Is there an issuing authority, and can its identifiers be enumerated or given a discriminating pattern? | The pattern-breadth gate — `scripts/check-pattern-breadth.py` |
 
 A generic 5×5 risk matrix shows why this matters. It passes the first test easily: practitioners use them
