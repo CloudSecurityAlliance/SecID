@@ -214,6 +214,7 @@ Every `SecID-Data*` repository uses the identical layout established by [`SecID-
 ```
 SecID-Data-<shard>/
 ├── README.md                           # Corpus overview, provenance, refresh procedure
+├── SCOPE.md                            # What from this publisher is in scope, what is out, and why (#556)
 ├── AGENTS.md                           # Canonical agent instructions (CLAUDE.md / GEMINI.md shims)
 ├── LICENSE                             # Repo license + per-source attribution in provenance
 ├── data/                               # Extracted content, addressed mechanically by SecID
@@ -229,6 +230,15 @@ SecID-Data-<shard>/
 ├── indexes/                            # Generated corpus and provenance manifests
 └── docs/                               # Source notes and extraction documentation
 ```
+
+**Every repository states its own scope in `SCOPE.md`** (#556). Publishers differ, and so do the rules: a standards agency (nist.gov), a policy office (whitehouse.gov), a legislature (senate.gov) and a non-profit with clean upstreams (mitre.org) each need their own. `SCOPE.md` gives:
+- the scope test as read for that publisher;
+- what is in scope, with examples and why;
+- what is out, and why;
+- how in-scope sources are handled (extract, or point);
+- the decisions behind it, quoted, and any open questions.
+
+The first is [`SecID-Data-nist.gov/SCOPE.md`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-nist.gov/blob/main/SCOPE.md).
 
 A SecID maps to a path mechanically:
 
