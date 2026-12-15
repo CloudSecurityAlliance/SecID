@@ -137,7 +137,7 @@ Sense-making should settle most sources, because most are clearly security or cl
 
 1. **Download** what the loop chose. Point-only sources (such as NVD) are not downloaded or extracted at all. They are listed with notes on how to get and parse them, and the pipeline below does not apply to them.
    - **clearly in scope:** all of it;
-   - **clearly out of scope:** nothing; the source is listed once, with the reason;
+   - **clearly out of scope:** nothing. The source is listed once, with the reason. If its catalogue is known, each catalogued document gets a ledger row with status `excluded-set`;
    - **uncertain:** a random sample of 10–100 documents first (see *Sampling* below), then decide whether to download the rest. If the rest is not downloaded, its catalogued documents are still recorded in the ledger as `not-downloaded`, pointing to the sample.
 2. **Extract every downloaded document,** whether or not it turns out to be in scope.
    - **Text and structure:** Microsoft MarkItDown first, to Markdown, plus structured JSON (headings, sections, tables, pages, metadata).
@@ -181,7 +181,7 @@ Sense-making should settle most sources, because most are clearly security or cl
 
 Every SecID-Data repository keeps a ledger of every document it knows of, whether downloaded or only catalogued. A missing document is then never ambiguous: not yet processed, excluded, not downloaded, or unavailable. Each row records:
 - the document ID and title;
-- its **status:** `pending`, `in-scope`, `out-of-scope` (examined), `excluded-by-sample` (downloaded but not examined, pointing to its sample), `not-downloaded` (catalogued only, pointing to its sample; not scanned), `unavailable` or `unreadable`;
+- its **status:** `pending`, `in-scope`, `out-of-scope` (examined), `excluded-by-sample` (downloaded but not examined, pointing to its sample), `not-downloaded` (catalogued only, pointing to its sample; not scanned), `excluded-set` (part of a set judged clearly out of scope, pointing to that judgement; not downloaded or scanned), `unavailable` or `unreadable`;
 - the **summary,** showing the document was examined;
 - the **pass 0 hits** and the **scope findings,** with pages;
 - **both decisions,** with reasons;
@@ -192,8 +192,8 @@ The ledger lists out-of-scope titles in the data repository, not in SecID. Origi
 **What the public ledger may show follows the source's access tier** ([Rule 0](#rule-0-the-four-tier-access--license-rule-2026-11-09)). Summaries and findings are drawn from the document's content, so they are published only where the content itself could be:
 - **Tier 1 (public government website):** the full ledger is public.
 - **Tier 2 (public web, no login):** the full ledger is public once the source has passed the same review as its content.
-- **Tier 3 (free login):** the summary and findings stay private unless publishing is approved.
-- **Tier 4 (paid):** the public ledger carries only the ID, title, status and reason; the rest stays private.
+- **Tier 3 (free login):** the summary, findings and detailed reasons stay private unless publishing is approved. The public ledger carries the ID, title, status and a reason code (for example `outside-fields` or `passing-mention`).
+- **Tier 4 (paid):** the public ledger carries only the ID, title, status and a reason code, never a reason drawn from the content. Everything else stays private.
 
 The ledger makes three things cheap:
 - **re-screening** when scope or a threshold changes;
