@@ -135,7 +135,7 @@ Sense-making should settle most sources, because most are clearly security or cl
 
 ### The processing pipeline
 
-1. **Download** what the loop chose:
+1. **Download** what the loop chose. Point-only sources (such as NVD) are not downloaded or extracted at all. They are listed with notes on how to get and parse them, and the pipeline below does not apply to them.
    - **clearly in scope:** all of it;
    - **clearly out of scope:** nothing; the source is listed once, with the reason;
    - **uncertain:** a random sample of 10–100 documents first (see *Sampling* below), then decide whether to download the rest. If the rest is not downloaded, its catalogued documents are still recorded in the ledger as `not-downloaded`, pointing to the sample.
@@ -190,7 +190,8 @@ Every SecID-Data repository keeps a ledger of every document it knows of, whethe
 The ledger lists out-of-scope titles in the data repository, not in SecID. Originals, and extractions of out-of-scope documents, stay private.
 
 **What the public ledger may show follows the source's access tier** ([Rule 0](#rule-0-the-four-tier-access--license-rule-2026-11-09)). Summaries and findings are drawn from the document's content, so they are published only where the content itself could be:
-- **Tiers 1 and 2:** the full ledger is public.
+- **Tier 1 (public government website):** the full ledger is public.
+- **Tier 2 (public web, no login):** the full ledger is public once the source has passed the same review as its content.
 - **Tier 3 (free login):** the summary and findings stay private unless publishing is approved.
 - **Tier 4 (paid):** the public ledger carries only the ID, title, status and reason; the rest stays private.
 
