@@ -931,3 +931,28 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **Storing every fetch:** most refetches of web pages differ only in boilerplate.
 
 **Follow-ups:** apply the Terraform (Kurt's go); create the writer's access key; adopt the layout in *experimental crawl tooling*; per-source normalizer rules alongside the extractors; record the flow in each `SOURCE.md`.
+
+## 2026-12-15: The scope test names security-adjacent practitioners, and the fields in scope are listed
+
+**Date:** 2026-12-15
+**Status:** Accepted by Kurt (2026-12-15).
+**Decision method:** Decided with Kurt in conversation. The governing agent (Claude) restated each point and Kurt confirmed it, and the agreed wording is recorded here (#558, #560).
+
+**Context:**
+1. The scope test asked whether an infosec practitioner would benefit from finding something.
+2. Data-repository work (SecID-Data-nist.gov) showed this leaves room to disagree over neighbouring fields: privacy, AI policy, compliance.
+
+**Decisions:**
+1. **The north star is security, with the fields adjacent to it.** Material outside them is generally avoided.
+2. **The scope test becomes:** *would a security practitioner, or a practitioner in a security-adjacent field, get value from being able to find this easily?*
+3. **The fields are listed explicitly in CLASSIFY.md Step 0**, because the list is what makes the test actionable:
+   - **Core:** security, privacy, and AI risk and governance.
+   - **Adjacent:** compliance and assurance, cloud governance and sovereignty, software supply chain, resilience and critical infrastructure, digital identity, agentic AI, content provenance, workforce, post-quantum migration.
+   - **Case by case:** six named edges.
+4. **AI material from government publishers is captured in full.** For example, everything on whitehouse.gov about AI. Policy and risk can't be separated there.
+5. **Each SecID-Data-* repository applies the fields to its publisher in its SCOPE.md.** A publisher may warrant extra effort. NIST does: its whole catalogue is fetched and screened, and only the in-scope items are extracted and listed.
+
+**Rejected alternatives:**
+- **"Infosec practitioner" alone:** it is read too narrowly for privacy, AI-policy and assurance material that CSA works on.
+- **A test without a list:** two readers reach different answers at the edges.
+- **Collect everything from a publisher regardless of field:** the effort goes to material no security or adjacent practitioner needs, and the corpus gets harder to use.
