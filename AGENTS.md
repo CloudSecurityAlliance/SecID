@@ -8,7 +8,7 @@ Vendor-neutral guidance for AI agents (Gemini, Claude Code, Codex, Copilot, Anti
 
 SecID provides a grammar and registry for referencing security knowledge. SecID does not assign identifiers—those come from their respective authorities (MITRE, NIST, etc.).
 
-**Scope is deliberately broad.** The test is *would an infosec practitioner benefit from being able to find this easily?* — if yes, it is in scope. That includes the risk and assurance frameworks of safety-critical industries (ISO 26262/ASIL, IEC 61508/SIL, ISO 14971, DO-178C); being a safety rather than a security standard is not grounds for exclusion. Scope is a separate question from **registrability** — whether an issuing authority and an enumerable identifier space exist. See [CLASSIFY.md Step 0](docs/guides/CLASSIFY.md#step-0-is-it-in-scope).
+**Scope is deliberately broad.** The test is *would a security practitioner, or a practitioner in a security-adjacent field, get value from being able to find this easily?* — if yes, it is in scope. The security-adjacent fields (privacy, AI risk and governance, compliance and assurance, and others) are listed in [CLASSIFY.md Step 0](docs/guides/CLASSIFY.md#the-fields-in-scope). That includes the risk and assurance frameworks of safety-critical industries (ISO 26262/ASIL, IEC 61508/SIL, ISO 14971, DO-178C); being a safety rather than a security standard is not grounds for exclusion. Scope is a separate question from **registrability** — whether an issuing authority and an enumerable identifier space exist. See [CLASSIFY.md Step 0](docs/guides/CLASSIFY.md#step-0-is-it-in-scope).
 
 Format: `secid:type/namespace/name[@version][?qualifiers][#subpath[@item_version][?qualifiers]]`
 
@@ -50,7 +50,7 @@ With 20+ markdown files, know which document answers which question:
 | Why does SecID exist? | [RATIONALE.md](docs/explanation/RATIONALE.md) |
 | Why was X designed this way? | [DESIGN-DECISIONS.md](docs/explanation/DESIGN-DECISIONS.md) - longer-form explanations |
 | When was X decided, what were the alternatives? | [DECISIONS.md](DECISIONS.md) - chronological ADR log with rejected alternatives |
-| **Is this in scope, and what type is it?** | **[CLASSIFY.md](docs/guides/CLASSIFY.md)** - Step 0 scope test (would a practitioner benefit from finding it?), then the classification procedure: type, subtype, namespace, name; boundary tests; worked examples; how to spot gaps |
+| **Is this in scope, and what type is it?** | **[CLASSIFY.md](docs/guides/CLASSIFY.md)** - Step 0 scope test (would a security or security-adjacent practitioner get value from finding it?) and the fields in scope, then the classification procedure: type, subtype, namespace, name; boundary tests; worked examples; how to spot gaps |
 | How do I add a namespace? | [REGISTRY-GUIDE.md](docs/guides/REGISTRY-GUIDE.md) - principles, patterns, process |
 | How do I add a namespace (step-by-step)? | [ADD-NAMESPACE.md](docs/guides/ADD-NAMESPACE.md) - task-oriented walkthrough |
 | How do I update an existing namespace? | [UPDATE-NAMESPACE.md](docs/guides/UPDATE-NAMESPACE.md) |
@@ -62,6 +62,7 @@ With 20+ markdown files, know which document answers which question:
 | How does versioning work? | [VERSIONING.md](docs/reference/VERSIONING.md) - analysis, API behavior, response outcomes |
 | Edge cases with domains? | [EDGE-CASES.md](docs/reference/EDGE-CASES.md) |
 | When do we host data ourselves? | [DATA-HOSTING-RULES.md](docs/reference/DATA-HOSTING-RULES.md) - the 3 rules, licensing, data repo structure |
+| Where do fetched originals go, and when has a source changed? | [RAW-STORE.md](docs/reference/RAW-STORE.md) - private raw store, metadata, change detection |
 | **What's the plan for v2/v3?** | **[V2-V3-PROGRAM.md](docs/project/V2-V3-PROGRAM.md)** - the index of every workstream, what's decided, what's open, and the order things depend on |
 | What's deferred? | [TODO.md](docs/project/TODO.md), [registry/_deferred/](registry/_deferred/) |
 | What's proposed? | [docs/proposals/](docs/proposals/) - proposals for registry schema changes |
