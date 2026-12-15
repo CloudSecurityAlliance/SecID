@@ -35,6 +35,46 @@ on medical devices, vehicles, industrial control and avionics need to find them,
 those industries is stated in their terms. **Being a safety standard rather than a security standard is not
 a reason to exclude something.**
 
+### The fields in scope
+
+SecID's north star is security, together with the fields that share its practitioners, risks and governance.
+Material outside them is generally avoided. These lists name the fields; the test above still decides each case.
+
+**Core**
+- **Security:** cybersecurity, cryptography, vulnerabilities, threats, controls, forensics, incident response.
+- **Privacy:** privacy frameworks, data protection law and guidance.
+- **AI risk and governance:** AI safety, AI security, evaluation, and AI policy. From government publishers,
+  capture everything on AI (for example every whitehouse.gov executive order, memo or action plan on AI),
+  because policy and risk cannot be cleanly separated there. From research sources such as arXiv, capture AI
+  risk, security and safety.
+
+**Adjacent** (in scope)
+- **Compliance, audit and assurance:** certification schemes, attestations, audit standards (SOC 2, ISO
+  certification, FedRAMP, EUCS, CSA STAR).
+- **Cloud governance and digital sovereignty:** data residency, sovereign cloud schemes, cloud procurement rules.
+- **Software supply chain:** SBOM, provenance (SLSA), open-source and vendor risk.
+- **Operational resilience and critical infrastructure:** DORA, NIS2, OT/ICS, IoT and cyber-physical systems,
+  and the safety-critical frameworks above.
+- **Digital identity and trust services:** eIDAS, digital wallets, identity proofing, identity for AI agents.
+- **Agentic AI and agent protocols:** MCP, agent-to-agent protocols, agent authorisation, tool security.
+- **Content provenance and synthetic media:** C2PA, deepfake detection, watermarking.
+- **Workforce and certification:** NICE and other skills frameworks, professional certifications.
+- **Post-quantum migration:** PQC standards, migration guidance, quantum policy.
+
+**Case by case** (in scope where the material sets controls, measures risk, or overlaps a field above)
+- Cyber insurance and risk quantification.
+- Fraud and financial crime, where they touch identity and authentication.
+- Telecom and 5G: security specifications, not general telecom standards.
+- Export controls on technology: AI chips, cryptography, surveillance tools.
+- Blockchain and distributed ledgers: security and custody.
+- Trust and safety, and online harms, where they are AI-driven.
+
+A rule of thumb for the edge: it is in scope if a security, privacy or AI-risk practitioner would be expected
+to know about it, act on it, or be audited on it.
+
+Each SecID-Data-* repository applies these fields to its own publisher in its SCOPE.md
+([DATA-HOSTING-RULES.md §4](../reference/DATA-HOSTING-RULES.md#4-standard-repository-layout-adr-014)).
+
 ### Scope is not the same question as registrability
 
 Something can be plainly in scope and still not registerable yet. Keep the two apart — they fail differently
