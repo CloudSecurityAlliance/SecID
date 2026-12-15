@@ -138,7 +138,7 @@ Sense-making should settle most sources, because most are clearly security or cl
 1. **Download** what the loop chose:
    - **clearly in scope:** all of it;
    - **clearly out of scope:** nothing; the source is listed once, with the reason;
-   - **uncertain:** a sample of 10–100 documents first, then decide whether to download the rest. If the rest is not downloaded, its catalogued documents are still recorded in the ledger as `not-downloaded`, pointing to the sample.
+   - **uncertain:** a random sample of 10–100 documents first (see *Sampling* below), then decide whether to download the rest. If the rest is not downloaded, its catalogued documents are still recorded in the ledger as `not-downloaded`, pointing to the sample.
 2. **Extract every downloaded document,** whether or not it turns out to be in scope.
    - **Text and structure:** Microsoft MarkItDown first, to Markdown, plus structured JSON (headings, sections, tables, pages, metadata).
    - **AI models where software falls short:** scanned pages (OCR), complex tables, figures.
@@ -172,6 +172,8 @@ Sense-making should settle most sources, because most are clearly security or cl
 
    For example, NIST requires a section or more, or the main topic. A White House executive order counts on a passing mention of AI.
 7. **Record everything in the screening ledger** (below).
+
+**Sampling.** A sample must be **random and spread across the set**: drawn at random within each sub-series, decade or other natural grouping, in proportion to size. It is never the first or most convenient documents, so a cluster of in-scope documents in one corner of the set can't be missed by construction. The ledger records how the sample was drawn (the groups, the counts, and the random seed), so it can be checked and repeated.
 
 **If a random sample of n finds nothing, the share in scope is probably below about 3/n.** For 100 documents that is about 3%: near enough to nothing for a typical set, but around 100 documents among NIST's 3,653 IRs. So the sample grows with the set, and large high-value sets are examined in full.
 
