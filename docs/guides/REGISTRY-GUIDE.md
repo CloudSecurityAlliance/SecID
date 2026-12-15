@@ -307,7 +307,7 @@ Before adding anything, study how the source is **presented** and how people **u
 
 ### Step 2: Decision Tree
 
-1. **Is it in scope?** Ask: *would an infosec practitioner benefit from being able to find this easily?*
+1. **Is it in scope?** Ask: *would a security practitioner, or a practitioner in a security-adjacent field, get value from being able to find this easily?* (fields listed in [CLASSIFY.md](CLASSIFY.md#the-fields-in-scope))
    If yes, it is in scope. Scope is deliberately broad and includes the risk and assurance frameworks of
    safety-critical industries (ISO 26262/ASIL, IEC 61508/SIL, ISO 14971) — being a safety rather than a
    security standard is not grounds for exclusion. See

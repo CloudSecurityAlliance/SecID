@@ -901,3 +901,91 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **PDFs in git.** At ~33 GB, with files over the 100 MB limit, they break GitHub's limits and the text-only rule (`DATA-HOSTING-RULES.md` §2).
 
 **Follow-ups:** #549 (NVD tooling); #239 (nist.gov extraction pilot); delete `SecID-Data-nvd.nist.gov`; the remaining follow-ups of the 2026-12-11 entry.
+
+## 2026-12-14: A private raw store for fetched originals, with change detection that learns what to ignore
+
+**Date:** 2026-12-14
+**Status:** Accepted by Kurt (2026-12-14) as a design. The bucket is created only after independent review by a different vendor's agent and Kurt's go to apply.
+**Decision method:** Kurt's directives in conversation (2026-12-14), recorded by the governing agent (Claude). Bucket inventory checked the same day with the AWS CLI (`cino-prod`).
+
+**Context:**
+1. ADR-017's public mirror (`secid-data-502869771730-us-west-2-an`) exists and is empty. Its README limits it to binaries that are safe to publish.
+2. Processing fetches much that may not be published: certificate pages carrying vendor contact details, vendor material, content behind logins.
+3. The 2026-12-13 entry decided that SecID publishes extracted content, never raw downloads. Extraction will keep improving, so what was fetched should be kept for reprocessing.
+
+**Decisions:**
+
+1. **A new private bucket, `secid-raw-…-an`, holds what SecID's processing fetches.** Kurt: *"lets do a NEW s3 bucket for the raw secid data like the PDF's from nist.gov so we can reprocess them easily."* Terraform in `infrastructure/terraform/s3-raw-store/`.
+2. **Objects are content-addressed (SHA-256), with indexes by URL, by fetch date and by SecID.** Kurt proposed the SecID layout because *"it's part of the value, making it easier to find"*. It is used where people look things up (the public mirror and the repositories) and as the raw store's `by-secid/` index, but not as the raw store's object keys, because a fetched file often has no SecID yet, can serve several, and mappings change.
+3. **Each object has write-once metadata and a rewritable status file**, recording first sighting, back and forward links per URL, and check history. Kurt: *"the meta data should also maybe include when we checked it, e.g. knowing it hasn't ever changed in 5 years and we check monthly could be valuable"*, and *"we can also forward link to a new sha256, and from the new one link back to the old one"*.
+4. **Change is judged at three levels (raw, text, meaning), and every derived hash names the extractor version that made it.** Kurt: *"should we have like a simply ... link to the script/tool that we use to extract and sha256 the data we care about?"*
+5. **Trivial changes are not stored; they are noted, and AI turns them into rules.** Kurt: *"we can get the new one, compare to the old one and then not store it as a new raw item, instead updating the last fetched and make a note about what thing changed but was ignored (like the navbar or copyright), this is a perfect use case for AI that then generates software that makes this efficient at scale as we learn what changes to ignore"*.
+6. **No write-once locking.** Kurt: *"I;m not sure we want to be so paranoid about keeping the originals, but lets go with it for now."* Versioning with 90-day expiry of old versions is the safety net instead.
+7. **Threads (GitHub issues, discussions, pull requests; mailing lists) are stored per post and fetched incrementally, from a curated watchlist of repositories.** Kurt: *"for github we would be tracking specific repos like the ModelContextProtocol repo where the protocol is discussed"*. Not a GitHub-wide sweep.
+8. **One IAM user for the processing host**, writing the raw store and the public mirror, with no delete or configuration rights; its key is created by hand, outside Terraform state.
+
+**Rejected alternatives:**
+- **SecID layout as raw object keys:** reclassifying would mean moving objects; S3 has no rename.
+- **URL paths as object keys (mirroring the website):** URLs change and repeat content, and every refetch needs a dated key. URLs are recorded in the fetch logs and URL histories instead.
+- **Object Lock or deny-delete on raw objects:** more protection than Kurt wants for now, and it would block the rewritable status files.
+- **Storing every fetch:** most refetches of web pages differ only in boilerplate.
+
+**Follow-ups:** apply the Terraform (Kurt's go); create the writer's access key; adopt the layout in *experimental crawl tooling*; per-source normalizer rules alongside the extractors; record the flow in each `SOURCE.md`.
+
+## 2026-12-15: The scope test names security-adjacent practitioners, and the fields in scope are listed
+
+**Date:** 2026-12-15
+**Status:** Accepted by Kurt (2026-12-15).
+**Decision method:** Decided with Kurt in conversation. The governing agent (Claude) restated each point and Kurt confirmed it, and the agreed wording is recorded here (#558, #560).
+
+**Context:**
+1. The scope test asked whether an infosec practitioner would benefit from finding something.
+2. Data-repository work (SecID-Data-nist.gov) showed this leaves room to disagree over neighbouring fields: privacy, AI policy, compliance.
+
+**Decisions:**
+1. **The north star is security, with the fields adjacent to it.** Material outside them is generally avoided.
+2. **The scope test becomes:** *would a security practitioner, or a practitioner in a security-adjacent field, get value from being able to find this easily?*
+3. **The fields are listed explicitly in CLASSIFY.md Step 0**, because the list is what makes the test actionable:
+   - **Core:** security, privacy, and AI risk and governance.
+   - **Adjacent:** compliance and assurance, cloud governance and sovereignty, software supply chain, resilience and critical infrastructure, digital identity, agentic AI, content provenance, workforce, post-quantum migration.
+   - **Case by case:** six named edges.
+4. **AI material from government publishers is captured in full.** For example, everything on whitehouse.gov about AI. Policy and risk can't be separated there.
+5. **Each SecID-Data-* repository applies the fields to its publisher in its SCOPE.md.** A publisher may warrant extra effort. NIST does: its whole catalogue is fetched and screened, and only the in-scope items are extracted and listed.
+
+**Rejected alternatives:**
+- **"Infosec practitioner" alone:** it is read too narrowly for privacy, AI-policy and assurance material that CSA works on.
+- **A test without a list:** two readers reach different answers at the edges.
+- **Collect everything from a publisher regardless of field:** the effort goes to material no security or adjacent practitioner needs, and the corpus gets harder to use.
+
+## 2026-12-15: From discovery to publication: the research loop, the processing pipeline, and the screening ledger
+
+**Date:** 2026-12-15
+**Status:** Accepted by Kurt (2026-12-15).
+**Decision method:** Decided with Kurt in conversation. The governing agent (Claude) restated each point and Kurt refined and confirmed it (#562).
+
+**Context:**
+- NIST's publication catalogue (19,850 documents) showed that keyword filtering misses in-scope documents (SP 500-169, SP 1500-4).
+- It also showed that a missing document is ambiguous: we can't tell whether it was excluded or never processed.
+- Local models now make examining documents at scale affordable.
+
+**Decisions** (detail in [DATA-HOSTING-RULES.md](docs/reference/DATA-HOSTING-RULES.md#from-discovery-to-publication-the-research-loop-and-the-pipeline-2026-12-15)):
+1. **A domain research loop precedes any download.** From a trigger (an artifact, a set, an organisation), expand to the whole domain, inventory and size it, judge scope set by set, decide placement, and record it.
+2. **The download is chosen by sense-making:** all of it, a sample, or nothing.
+3. **Every downloaded document is extracted:** MarkItDown, plus AI models where software falls short, with a quality check. The extraction is stored privately beside the original.
+4. **Pass 0** is a cheap, deterministic concept scan over everything extracted: the surprise detector. It never excludes anything on its own.
+5. **Model examination is prioritised and sampled, with backfill:**
+   - a summary and a scope scan per document examined;
+   - mixed sets are sampled;
+   - flagged documents are examined first.
+6. **Include early; exclude only on evidence.**
+7. **Two decisions per document,** with per-publisher thresholds: list it in SecID, and distribute its extraction.
+8. **A screening ledger** of every document known, downloaded or only catalogued. It records each document's status, summary, findings, decisions and reasons, plus who decided and when. It is public as far as the source's access tier allows (Rule 0).
+9. **Special-case publishers** (NIST, MITRE) get more of the examination budget.
+10. **Before any bulk run:** an answer key and the 95% accuracy bar.
+
+**Rejected alternatives:**
+- **Keyword filtering to choose what to fetch or keep:** it missed real in-scope documents.
+- **Examine every document of every source:** this spends capacity where nothing is found; sampling and backfill spend it where it pays.
+- **Exclude by title or series:** an exclusion needs evidence, because a wrong one is silent.
+- **No record of exclusions:** "excluded" and "not yet processed" can't be told apart.
+- **Extract only in-scope documents:** then screening and re-screening would need the documents downloaded and processed again.
