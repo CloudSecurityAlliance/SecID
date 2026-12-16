@@ -35,6 +35,8 @@ MONTHS = ["January", "February", "March", "April", "May", "June",
 # Programme-level nodes are hand-written and must survive a sync.
 PROGRAMME_PATTERNS = {"(?i)^stig$", "(?i)^srg$", "(?i)^cci$"}
 GENERATED_KEY = "_generated_from"
+# Documents whose archive holds no XCCDF, so SecID-Data-disa.mil has no rules for them.
+NO_XCCDF = {"epas"}
 
 DOC_RE = re.compile(
     r'^U_(?P<prod>.+?)_(?:V(?P<maj>\d+)R(?P<min>\d+)|Y(?P<yy>\d{2})M(?P<mm>\d{2}))_(?P<kind>STIG|SRG)\.zip$')
@@ -291,15 +293,15 @@ def main():
     if not data_root.is_dir():
         raise SystemExit(f"{data_root} does not exist; --data-repo must be a SecID-Data-disa.mil "
                          f"checkout at the ingest of {name}.")
-    # Also catch a checkout that predates a document entirely (no directory at all): if the
-    # registry already resolved rules for it, losing them now can only mean a stale checkout.
-    had_rules = {n["patterns"][0] for n in doc["match_nodes"] if n.get("children")}
+    # Every document must come with rules. A missing data directory, a directory without
+    # this release, or a document new this quarter that the checkout predates all mean a
+    # stale or wrong --data-repo. The only exceptions are documents known to contain no
+    # XCCDF, listed in NO_XCCDF.
     hollow = [n["patterns"][0] for n, d in zip(generated, docs)
-              if not n.get("children")
-              and ((data_root / d["slug"]).is_dir() or n["patterns"][0] in had_rules)]
+              if not n.get("children") and d["slug"] not in NO_XCCDF]
     if hollow:
-        raise SystemExit(f"{len(hollow)} documents have data or earlier rules but no rules for this "
-                         f"release; is --data-repo at the ingest of {name}? {hollow[:5]}")
+        raise SystemExit(f"{len(hollow)} documents have no rules for this release; is --data-repo "
+                         f"at the ingest of {name}? {hollow[:5]}")
 
     # DISA drops documents from the compilation (sunset products, renames such as
     # marklogic-server-v9 -> ml-server-v9). Existing SecIDs for them must keep resolving
