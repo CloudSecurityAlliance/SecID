@@ -291,10 +291,14 @@ def main():
     if not data_root.is_dir():
         raise SystemExit(f"{data_root} does not exist; --data-repo must be a SecID-Data-disa.mil "
                          f"checkout at the ingest of {name}.")
+    # Also catch a checkout that predates a document entirely (no directory at all): if the
+    # registry already resolved rules for it, losing them now can only mean a stale checkout.
+    had_rules = {n["patterns"][0] for n in doc["match_nodes"] if n.get("children")}
     hollow = [n["patterns"][0] for n, d in zip(generated, docs)
-              if not n.get("children") and (data_root / d["slug"]).is_dir()]
+              if not n.get("children")
+              and ((data_root / d["slug"]).is_dir() or n["patterns"][0] in had_rules)]
     if hollow:
-        raise SystemExit(f"{len(hollow)} documents have data directories but no rules for this "
+        raise SystemExit(f"{len(hollow)} documents have data or earlier rules but no rules for this "
                          f"release; is --data-repo at the ingest of {name}? {hollow[:5]}")
 
     # DISA drops documents from the compilation (sunset products, renames such as
