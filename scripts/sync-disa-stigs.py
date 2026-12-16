@@ -35,6 +35,8 @@ MONTHS = ["January", "February", "March", "April", "May", "June",
 # Programme-level nodes are hand-written and must survive a sync.
 PROGRAMME_PATTERNS = {"(?i)^stig$", "(?i)^srg$", "(?i)^cci$"}
 GENERATED_KEY = "_generated_from"
+# Documents whose archive holds no XCCDF, so SecID-Data-disa.mil has no rules for them.
+NO_XCCDF = {"epas"}
 
 DOC_RE = re.compile(
     r'^U_(?P<prod>.+?)_(?:V(?P<maj>\d+)R(?P<min>\d+)|Y(?P<yy>\d{2})M(?P<mm>\d{2}))_(?P<kind>STIG|SRG)\.zip$')
@@ -270,24 +272,79 @@ def main():
     generated = [build_node(d, name, checked, args.data_repo) for d in docs]
     # This script never fetches the per-document ZIPs, so a fresh `checked` date on every
     # run would claim a check that did not happen. Carry the previous date forward for any
-    # URL that is unchanged; only a new URL takes today's date.
+    # URL that is unchanged.
     prior = {u["url"]: u["checked"]
              for n in doc["match_nodes"] for u in n.get("data", {}).get("urls", [])
              if isinstance(u, dict) and u.get("checked")}
+    # A URL that is new this quarter has not been requested by anyone, so it gets no date:
+    # a filename in the compilation does not prove the separate download URL is served.
     for n in generated:
         for u in n["data"]["urls"]:
-            if "checked" in u and u["url"] in prior:
-                u["checked"] = prior[u["url"]]
+            if "checked" in u:
+                if u["url"] in prior:
+                    u["checked"] = prior[u["url"]]
+                else:
+                    del u["checked"]
+
+    # A document can be in the data repository but missing its rules only when --data-repo
+    # is stale or wrong. Then the node is written with no children and every V-ID lookup
+    # quietly falls through, so refuse instead of writing.
+    data_root = Path(args.data_repo) / "data/control/mil/disa"
+    if not data_root.is_dir():
+        raise SystemExit(f"{data_root} does not exist; --data-repo must be a SecID-Data-disa.mil "
+                         f"checkout at the ingest of {name}.")
+    # Every document must come with rules. A missing data directory, a directory without
+    # this release, or a document new this quarter that the checkout predates all mean a
+    # stale or wrong --data-repo. The only exceptions are documents known to contain no
+    # XCCDF, listed in NO_XCCDF.
+    hollow = [n["patterns"][0] for n, d in zip(generated, docs)
+              if not n.get("children") and d["slug"] not in NO_XCCDF]
+    if hollow:
+        raise SystemExit(f"{len(hollow)} documents have no rules for this release; is --data-repo "
+                         f"at the ingest of {name}? {hollow[:5]}")
+
+    # DISA drops documents from the compilation (sunset products, renames such as
+    # marklogic-server-v9 -> ml-server-v9). Existing SecIDs for them must keep resolving
+    # (docs/guides/UPDATE-NAMESPACE.md), and their records stay in SecID-Data-disa.mil, so
+    # carry the old node forward, marked as no longer in the latest compilation.
+    new_patterns = {n["patterns"][0] for n in generated}
+    carried = []
+    for n in doc["match_nodes"]:
+        p = n["patterns"][0]
+        if p in PROGRAMME_PATTERNS or p in new_patterns:
+            continue
+        data = n.setdefault("data", {})
+        last = data.get(GENERATED_KEY, "an earlier compilation")
+        marker = f"Not in {name}; last published in {last}."
+        if marker not in data.get("notes", ""):
+            # Replace any marker from an earlier quarter rather than stacking them.
+            notes = re.sub(r"^Not in U_SRG-STIG_Library_\S+; last published in \S+\. ", "",
+                           data.get("notes", ""))
+            data["notes"] = f"{marker} {notes}"
+        for v in data.get("versions_available", []):
+            v["status"] = "historical"
+        carried.append(n)
+    carried.sort(key=lambda n: n["patterns"][0])
+
+    rules = sum(len(c["patterns"]) for n in generated for c in n.get("children", []))
+    print(f"rules: {rules:,} V-IDs across {sum(1 for n in generated if n.get('children'))} "
+          f"of {len(generated)} documents")
+    if carried:
+        print(f"carried forward (not in {name}): "
+              f"{', '.join(n['patterns'][0][5:-1] for n in carried)}")
 
     before = len(doc["match_nodes"])
-    doc["match_nodes"] = kept + generated
+    doc["match_nodes"] = kept + generated + carried
     doc["status_notes"] = (
         f"Programme entries plus {len(generated)} STIG/SRG documents generated from {name} "
         f"by scripts/sync-disa-stigs.py. V-IDs are enumerated for "
         f"{sum(1 for n in generated if n.get('children'))} of them and resolve to structured "
-        f"records in SecID-Data-disa.mil; rule IDs and STIG IDs are not subpaths.")
+        f"records in SecID-Data-disa.mil; rule IDs and STIG IDs are not subpaths."
+        + (f" {len(carried)} documents no longer in the compilation are kept from earlier "
+           f"compilations so existing references resolve." if carried else ""))
 
-    print(f"match_nodes: {before} -> {len(doc['match_nodes'])} ({len(kept)} programme + {len(generated)} documents)")
+    print(f"match_nodes: {before} -> {len(doc['match_nodes'])} ({len(kept)} programme + "
+          f"{len(generated)} documents + {len(carried)} carried forward)")
     if args.dry_run:
         print("dry run; nothing written.")
         return
