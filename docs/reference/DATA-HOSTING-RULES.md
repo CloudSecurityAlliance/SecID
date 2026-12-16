@@ -241,6 +241,7 @@ Because **`git rm` does not reclaim space in `.git/objects/pack`** (without hist
 > - **Location:** data repositories live in [`CloudSecurityAlliance-DataSets`](https://github.com/CloudSecurityAlliance-DataSets) (2026-12-11 decision 1). `SecID-Data-disa.mil` moves there by transfer.
 > - **3D is dropped:** no defensive mirror forks (2026-12-11 decision 3).
 > - **`SecID-Data-nist.gov` exists** (2026-12-13) and covers every `nist.gov` host. **`nvd.nist.gov` is placed in `SecID-Data-nist.gov`, but no NVD data is copied**: SecID points at NVD and provides tools (see the Purpose section and [#549](https://github.com/CloudSecurityAlliance/SecID/issues/549)).
+> - **Every cloud provider has its own repository, and all are treated equally** (2026-12-16, [#573](https://github.com/CloudSecurityAlliance/SecID/issues/573)): see 3E. This replaces "vendor capability baselines" in the shared repository (3C).
 > - **Current placement of every host** is in [`SecID-Data/index.csv`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data/blob/main/index.csv).
 
 Below is the canonical inventory of all **28 `SecID-Data-*` repositories** under `CloudSecurityAlliance` — grouped into (A) US Government & Global Standards Anchor Authorities, (B) Major National & Supranational Jurisdictions, (C) Shared General Repository, and (D) Defensive Upstream Dataset Mirror Forks.
@@ -278,7 +279,7 @@ Each major jurisdiction gets a single dedicated repository containing all of its
 
 | Repository (`CloudSecurityAlliance/*`) | Status / Tracking Issue | Scope & Umbrella Domains Included | Measured / Target Text Footprint | Promotion Rule |
 |---|---|---|---|---|
-| **`SecID-Data`** | Planned ([`#243`](https://github.com/CloudSecurityAlliance/SecID/issues/243), [`#254`](https://github.com/CloudSecurityAlliance/SecID/issues/254), [`#203`](https://github.com/CloudSecurityAlliance/SecID/issues/203), [`#62`](https://github.com/CloudSecurityAlliance/SecID/issues/62)) | All remaining `<50 MB` public open standards, Linux Foundation / OpenSSF / SPDX (`spdx.dev`) / OpenVEX (`openvex.dev`) / SLSA (`slsa.dev`) / CNCF (`cncf.io`, `kubernetes.io`) umbrella ([`#254`](https://github.com/CloudSecurityAlliance/SecID/issues/254)), IETF (`ietf.org`, `rfc-editor.org`), FIRST (`first.org` CVSS/EPSS/SSVC/TLP), OASIS (`oasis-open.org` CSAF/STIX/TAXII/CACAO/ODRL), CIS Controls metadata, SAFECode, FinOps, C2PA, format schemas ([`#203`](https://github.com/CloudSecurityAlliance/SecID/issues/203)), cross-domain glossaries ([`#62`](https://github.com/CloudSecurityAlliance/SecID/issues/62)), vendor capability baselines, intergovernmental strategy bodies (`au.int`, `itu.int`, `oas.org`), and smaller national jurisdictions (`kr`, `br`, `fr`, `ch`, `nl`, `es`, `it`, `ae`, `sa`, `za`, `il`, `nz`, `mx`, `tw`, `my`, `qa`, `lu`, `cr`, `do`, `jm`, `bz`, etc.) | `~92 MB` pure text currently in `dataset-public` across `~215` smaller domains (`~19 MB` compressed) | Any domain or national jurisdiction whose full text extraction crosses **~50–100 MB** promotes out into its own `SecID-Data-<domain/cc>` repository BEFORE bulk history is committed. |
+| **`SecID-Data`** | Planned ([`#243`](https://github.com/CloudSecurityAlliance/SecID/issues/243), [`#254`](https://github.com/CloudSecurityAlliance/SecID/issues/254), [`#203`](https://github.com/CloudSecurityAlliance/SecID/issues/203), [`#62`](https://github.com/CloudSecurityAlliance/SecID/issues/62)) | All remaining `<50 MB` public open standards, Linux Foundation / OpenSSF / SPDX (`spdx.dev`) / OpenVEX (`openvex.dev`) / SLSA (`slsa.dev`) / CNCF (`cncf.io`, `kubernetes.io`) umbrella ([`#254`](https://github.com/CloudSecurityAlliance/SecID/issues/254)), IETF (`ietf.org`, `rfc-editor.org`), FIRST (`first.org` CVSS/EPSS/SSVC/TLP), OASIS (`oasis-open.org` CSAF/STIX/TAXII/CACAO/ODRL), CIS Controls metadata, SAFECode, FinOps, C2PA, format schemas ([`#203`](https://github.com/CloudSecurityAlliance/SecID/issues/203)), cross-domain glossaries ([`#62`](https://github.com/CloudSecurityAlliance/SecID/issues/62)), intergovernmental strategy bodies (`au.int`, `itu.int`, `oas.org`), and smaller national jurisdictions (`kr`, `br`, `fr`, `ch`, `nl`, `es`, `it`, `ae`, `sa`, `za`, `il`, `nz`, `mx`, `tw`, `my`, `qa`, `lu`, `cr`, `do`, `jm`, `bz`, etc.) | `~92 MB` pure text currently in `dataset-public` across `~215` smaller domains (`~19 MB` compressed) | Any domain or national jurisdiction whose full text extraction crosses **~50–100 MB** promotes out into its own `SecID-Data-<domain/cc>` repository BEFORE bulk history is committed. |
 
 #### 3D. Defensive Upstream Dataset Forks / Mirror Insurance (10 Repositories, Umbrella [`#246`](https://github.com/CloudSecurityAlliance/SecID/issues/246))
 
@@ -296,6 +297,27 @@ For large, authoritative upstream GitHub vulnerability, advisory, TTP, and schem
 | **`SecID-Data-vulndb`** | [`#270`](https://github.com/CloudSecurityAlliance/SecID/issues/270) | [`golang/vulndb`](https://github.com/golang/vulndb) | `53.8 MB` | `secid:advisory/go.dev/vulndb` (`GO-YYYY-NNNN` advisories) |
 | **`SecID-Data-rustsec-advisory-db`** | [`#271`](https://github.com/CloudSecurityAlliance/SecID/issues/271) | [`rustsec/advisory-db`](https://github.com/rustsec/advisory-db) | `44.5 MB` | `secid:advisory/rustsec.org/advisories` (`RUSTSEC-YYYY-NNNN` advisories) |
 | **`SecID-Data-pypa-advisory-database`** | [`#272`](https://github.com/CloudSecurityAlliance/SecID/issues/272) | [`pypa/advisory-database`](https://github.com/pypa/advisory-database) | `21.9 MB` | `secid:advisory/pypi.org/advisory-db` (`PYSEC-YYYY-NNN` advisories) |
+
+#### 3E. Cloud Provider Repositories (2026-12-16, [#573](https://github.com/CloudSecurityAlliance/SecID/issues/573))
+
+**Every cloud provider gets its own repository, whatever its size, and all are treated equally.** The reasons are neutrality and clarity: no provider's data sits inside another's, or in a shared repository where it would look secondary. The 50–100 MB promotion rule (3C) does not apply to them.
+
+**Equal treatment is structural:**
+- one shared set of rules: every `SCOPE.md` opens with the same text, identical apart from the provider's name;
+- provider-specific decisions and evidence (which sources are extracted or pointed at, access limits, licence notes) go in that provider's `index.csv` and in the closing section of its `SCOPE.md`, which is generated from `index.csv`. Each decision applies the shared rules; none sets its own;
+- the same eight groups, in the same order, in every `README.md` and `index.csv`: authorization model (permissions, actions, condition keys, built-in roles); API definitions; built-in policies and configuration rules; security benchmark; compliance mappings; compliance programs and services in scope; documentation; and security advisories (backfill);
+- a group a provider has nothing in is still shown, marked "to research", so a difference between repositories reflects what each provider publishes, not a choice made here.
+
+**The purpose is mapping cloud capabilities to controls.** Security advisories are collected last. They are used for analysing kinds of vulnerabilities and trends; the providers' own search serves lookups.
+
+| Repository (`CloudSecurityAlliance-DataSets/*`) | Status | Provider |
+|---|---|---|
+| [`SecID-Data-amazon.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-amazon.com) | Created 2026-12-16, private ([#572](https://github.com/CloudSecurityAlliance/SecID/issues/572)) | Amazon Web Services |
+| [`SecID-Data-microsoft.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-microsoft.com) | Created 2026-12-16, private | Microsoft (Azure, Entra, Defender, Purview, Intune) |
+| [`SecID-Data-google.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-google.com) | Created 2026-12-16, private | Google Cloud |
+| [`SecID-Data-digitalocean.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-digitalocean.com) | Created 2026-12-16, private | DigitalOcean |
+
+Other providers (for example Oracle, IBM, Alibaba Cloud, Cloudflare, Akamai, Hetzner and OVHcloud) get a repository from the same template when work on their data starts. The repository is named after the provider's registry namespace domain.
 
 ### 4. Standard Repository Layout (`ADR-014`)
 
