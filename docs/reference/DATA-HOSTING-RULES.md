@@ -310,14 +310,41 @@ For large, authoritative upstream GitHub vulnerability, advisory, TTP, and schem
 
 **The purpose is mapping cloud capabilities to controls.** Security advisories are collected last. They are used for analysing kinds of vulnerabilities and trends; the providers' own search serves lookups.
 
-| Repository (`CloudSecurityAlliance-DataSets/*`) | Status | Provider |
-|---|---|---|
-| [`SecID-Data-amazon.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-amazon.com) | Created 2026-12-16, private ([#572](https://github.com/CloudSecurityAlliance/SecID/issues/572)) | Amazon Web Services |
-| [`SecID-Data-microsoft.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-microsoft.com) | Created 2026-12-16, private | Microsoft (Azure, Entra, Defender, Purview, Intune) |
-| [`SecID-Data-google.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-google.com) | Created 2026-12-16, private | Google Cloud |
-| [`SecID-Data-digitalocean.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-digitalocean.com) | Created 2026-12-16, private | DigitalOcean |
+| Repository (`CloudSecurityAlliance-DataSets/*`) | Provider |
+|---|---|
+| [`SecID-Data-amazon.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-amazon.com) | Amazon Web Services |
+| [`SecID-Data-microsoft.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-microsoft.com) | Microsoft (Azure, Entra, Defender, Purview, Intune) |
+| [`SecID-Data-google.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-google.com) | Google Cloud |
+| [`SecID-Data-digitalocean.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-digitalocean.com) | DigitalOcean |
+| [`SecID-Data-alibabacloud.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-alibabacloud.com) | Alibaba Cloud |
+| [`SecID-Data-tencentcloud.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-tencentcloud.com) | Tencent Cloud |
+| [`SecID-Data-huaweicloud.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-huaweicloud.com) | Huawei Cloud |
+| [`SecID-Data-volcengine.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-volcengine.com) | Volcengine (ByteDance) |
+| [`SecID-Data-baidu.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-baidu.com) | Baidu AI Cloud |
+| [`SecID-Data-ovhcloud.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-ovhcloud.com) | OVHcloud |
+| [`SecID-Data-scaleway.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-scaleway.com) | Scaleway |
+| [`SecID-Data-stackit.cloud`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-stackit.cloud) | STACKIT (Schwarz Digits) |
+| [`SecID-Data-t-systems.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-t-systems.com) | Open Telekom Cloud (T-Systems) |
+| [`SecID-Data-outscale.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-outscale.com) | 3DS Outscale |
+| [`SecID-Data-exoscale.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-exoscale.com) | Exoscale |
+| [`SecID-Data-upcloud.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-upcloud.com) | UpCloud |
+| [`SecID-Data-hetzner.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-hetzner.com) | Hetzner |
+| [`SecID-Data-ionos.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-ionos.com) | IONOS Cloud |
+| [`SecID-Data-ibm.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-ibm.com) | IBM Cloud |
+| [`SecID-Data-oracle.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-oracle.com) | Oracle Cloud Infrastructure (OCI) |
+| [`SecID-Data-cloudflare.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-cloudflare.com) | Cloudflare |
+| [`SecID-Data-akamai.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-akamai.com) | Akamai Cloud (Linode) |
+| [`SecID-Data-ncloud.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-ncloud.com) | Naver Cloud |
+| [`SecID-Data-yandex.cloud`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-yandex.cloud) | Yandex Cloud |
+| [`SecID-Data-vultr.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-vultr.com) | Vultr |
 
-Other providers (for example Oracle, IBM, Alibaba Cloud, Cloudflare, Akamai, Hetzner and OVHcloud) get a repository from the same template when work on their data starts. The repository is named after the provider's registry namespace domain.
+All 25 were created on 2026-12-16, private ([#572](https://github.com/CloudSecurityAlliance/SecID/issues/572)). The CINO decided to collect every major provider identified, including the Chinese providers and Yandex Cloud, on the same terms.
+
+**Naming:** each repository is named after the domain the provider publishes its cloud documentation on, using the international English site where there are two. So `aws.amazon.com` gives `amazon.com`, `cloud.google.com` gives `google.com`, and `docs.otc.t-systems.com` gives `t-systems.com`. Anyone can check the rule for any provider, and it does not depend on how the registry happens to name a company today.
+
+**Generated, never hand-edited:** all of them are written by one generator (SecID-Data-Index `cloud-providers/gen.py`). It also gives every group with no known source an explicit "to research" row, for every provider alike. A new provider is added there and gets the same template.
+
+**Upstream GitHub repositories are sources** (2026-12-16), like a PDF. They are cloned to the raw store, pulled weekly, and each pull's added, changed, deleted and renamed files are processed into the provider's repository. The raw clone is never republished.
 
 ### 4. Standard Repository Layout (`ADR-014`)
 
