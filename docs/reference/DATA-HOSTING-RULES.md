@@ -310,7 +310,7 @@ For large, authoritative upstream GitHub vulnerability, advisory, TTP, and schem
 
 **The purpose is mapping cloud capabilities to controls.** Security advisories are collected last. They are used for analysing kinds of vulnerabilities and trends; the providers' own search serves lookups.
 
-**The list** is the generator itself (SecID-Data-Index `cloud-providers/gen.py`), so it cannot drift from the repositories. 51 providers as of 2026-12-16:
+**The list** is the generator itself (SecID-Data-Index `cloud-providers/gen.py`), so it cannot drift from the repositories. 63 providers as of 2026-12-16:
 
 - **The first 25 (2026-12-16):**
   - **hyperscalers:** AWS, Microsoft and Google;
@@ -323,6 +323,7 @@ For large, authoritative upstream GitHub vulnerability, advisory, TTP, and schem
   - edge and security providers (Fastly, Zscaler, Netskope, Thales/Imperva, F5);
   - Japanese, Korean and Russian clouds (NTT, Fujitsu, Sakura Internet, KT Cloud, NHN Cloud, Cloud.ru, VK Cloud);
   - SaaS platforms (Salesforce, SAP, ServiceNow).
+- **12 AI model and inference providers the same day:** OpenAI, Anthropic, Mistral AI, Cohere, xAI, DeepSeek, Moonshot AI, Hugging Face, Groq, Fireworks AI, Replicate and Cerebras. AI services inside the hyperscalers (Bedrock, Azure AI Foundry, Vertex AI) stay in those providers' repositories.
 
 **Priority** (CINO, 2026-12-16): only the largest providers get manual work now. These are AWS, Microsoft and Google, 61% of the market between them (Synergy Research, Q3 2026). Every other provider is **backlog**: its repository and any automated weekly pull run now, and manual work waits. Priority orders the work; it does not change the template, the rules or the groups, and every README states its repository's priority.
 
