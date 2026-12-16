@@ -225,7 +225,63 @@ def build_node(d, compilation, checked, data_repo=None):
                               "note": "First requirement in this document."}],
             },
         }]
+        node["children"] += historical_children(d, vids, data_repo)
     return node
+
+
+MONTH_ORDER = {m: i for i, m in enumerate(
+    ["January", "February", "March", "April", "May", "June", "July", "August",
+     "September", "October", "November", "December"])}
+
+
+def compilation_order(name):
+    m = re.match(r"U_SRG-STIG_Library_([A-Za-z]+)_(\d{4})\.zip$", name or "")
+    return (int(m[2]), MONTH_ORDER.get(m[1], -1)) if m else (0, -1)
+
+
+def historical_children(d, current_vids, data_repo):
+    """Rule children for V-IDs that the current release dropped.
+
+    Without these, a reference such as google-android-14#V-258408 stops resolving the
+    quarter DISA drops the rule, although its record stays in SecID-Data-disa.mil. Each
+    older release that holds such IDs gets its own child, with that release hardcoded in
+    the URL, so an ID resolves to the newest release that actually contains it and never
+    to a current-release URL that would 404. Versioned lookups (@<old release>) are a
+    separate problem: SecID #570.
+    """
+    root = Path(data_repo) / "data" / "control" / "mil" / "disa" / d["slug"]
+    releases = []
+    for f in root.glob("*/stig.json"):
+        if f.parent.name == d["version"]:
+            continue
+        try:
+            meta = json.loads(f.read_text())
+        except Exception:
+            continue
+        releases.append((compilation_order(meta.get("provenance", {}).get("source_compilation")),
+                         meta.get("status_date") or "", f.parent.name))
+    seen, children = set(current_vids), []
+    for _, _, release in sorted(releases, reverse=True):
+        ids = [v for v in (rule_ids(data_repo, d["slug"], release) or []) if v not in seen]
+        if not ids:
+            continue
+        seen.update(ids)
+        url = f"{DATA_RAW}/data/control/mil/disa/{d['slug']}/{release}/rules/{{id}}.json"
+        children.append({
+            "patterns": [f"^{v}$" for v in ids],
+            "description": (f"A requirement no longer in the current {d['product']} {d['kind']} "
+                            f"release; resolves to {release}, the newest release that contains it."),
+            "weight": 50,
+            "data": {
+                "note": (f"Dropped after {release}. The record is kept in SecID-Data-disa.mil."),
+                "url": url,
+                "format": "json",
+                "parsability": "structured",
+                "examples": [{"input": ids[0], "url": url.replace("{id}", ids[0]),
+                              "note": f"Last published in {release}."}],
+            },
+        })
+    return children
 
 
 def main():
