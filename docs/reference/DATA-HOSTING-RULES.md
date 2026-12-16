@@ -310,35 +310,21 @@ For large, authoritative upstream GitHub vulnerability, advisory, TTP, and schem
 
 **The purpose is mapping cloud capabilities to controls.** Security advisories are collected last. They are used for analysing kinds of vulnerabilities and trends; the providers' own search serves lookups.
 
-| Repository (`CloudSecurityAlliance-DataSets/*`) | Provider |
-|---|---|
-| [`SecID-Data-amazon.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-amazon.com) | Amazon Web Services |
-| [`SecID-Data-microsoft.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-microsoft.com) | Microsoft (Azure, Entra, Defender, Purview, Intune) |
-| [`SecID-Data-google.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-google.com) | Google Cloud |
-| [`SecID-Data-digitalocean.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-digitalocean.com) | DigitalOcean |
-| [`SecID-Data-alibabacloud.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-alibabacloud.com) | Alibaba Cloud |
-| [`SecID-Data-tencentcloud.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-tencentcloud.com) | Tencent Cloud |
-| [`SecID-Data-huaweicloud.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-huaweicloud.com) | Huawei Cloud |
-| [`SecID-Data-volcengine.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-volcengine.com) | Volcengine (ByteDance) |
-| [`SecID-Data-baidu.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-baidu.com) | Baidu AI Cloud |
-| [`SecID-Data-ovhcloud.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-ovhcloud.com) | OVHcloud |
-| [`SecID-Data-scaleway.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-scaleway.com) | Scaleway |
-| [`SecID-Data-stackit.cloud`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-stackit.cloud) | STACKIT (Schwarz Digits) |
-| [`SecID-Data-t-systems.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-t-systems.com) | Open Telekom Cloud (T-Systems) |
-| [`SecID-Data-outscale.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-outscale.com) | 3DS Outscale |
-| [`SecID-Data-exoscale.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-exoscale.com) | Exoscale |
-| [`SecID-Data-upcloud.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-upcloud.com) | UpCloud |
-| [`SecID-Data-hetzner.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-hetzner.com) | Hetzner |
-| [`SecID-Data-ionos.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-ionos.com) | IONOS Cloud |
-| [`SecID-Data-ibm.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-ibm.com) | IBM Cloud |
-| [`SecID-Data-oracle.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-oracle.com) | Oracle Cloud Infrastructure (OCI) |
-| [`SecID-Data-cloudflare.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-cloudflare.com) | Cloudflare |
-| [`SecID-Data-akamai.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-akamai.com) | Akamai Cloud (Linode) |
-| [`SecID-Data-ncloud.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-ncloud.com) | Naver Cloud |
-| [`SecID-Data-yandex.cloud`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-yandex.cloud) | Yandex Cloud |
-| [`SecID-Data-vultr.com`](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-vultr.com) | Vultr |
+**The list** is the generator itself (SecID-Data-Index `cloud-providers/gen.py`), so it cannot drift from the repositories. 51 providers as of 2026-12-16:
 
-All 25 were created on 2026-12-16, private ([#572](https://github.com/CloudSecurityAlliance/SecID/issues/572)). The CINO decided to collect every major provider identified, including the Chinese providers and Yandex Cloud, on the same terms.
+- **The first 25 (2026-12-16):**
+  - **hyperscalers:** AWS, Microsoft and Google;
+  - **regional and smaller clouds:** DigitalOcean, OVHcloud, Scaleway, STACKIT, Open Telekom Cloud, 3DS Outscale, Exoscale, UpCloud, Hetzner, IONOS, Vultr, Akamai (Linode) and Naver;
+  - **Chinese and Russian:** Alibaba, Tencent, Huawei, Volcengine, Baidu and Yandex;
+  - **others:** IBM, Oracle and Cloudflare.
+- **26 more the same day:**
+  - Chinese state carriers and other Chinese clouds (China Telecom eSurfing, China Mobile, China Unicom, Kingsoft, JD);
+  - AI neoclouds (CoreWeave, Nebius, Crusoe, Lambda, Together AI, Nscale);
+  - edge and security providers (Fastly, Zscaler, Netskope, Thales/Imperva, F5);
+  - Japanese, Korean and Russian clouds (NTT, Fujitsu, Sakura Internet, KT Cloud, NHN Cloud, Cloud.ru, VK Cloud);
+  - SaaS platforms (Salesforce, SAP, ServiceNow).
+
+**Priority** (CINO, 2026-12-16): only the largest providers get manual work now. These are AWS, Microsoft and Google, 61% of the market between them (Synergy Research, Q3 2026). Every other provider is **backlog**: its repository and any automated weekly pull run now, and manual work waits. Priority orders the work; it does not change the template, the rules or the groups, and every README states its repository's priority.
 
 **Naming:** each repository is named after the domain the provider publishes its cloud documentation on, using the international English site where there are two. So `aws.amazon.com` gives `amazon.com`, `cloud.google.com` gives `google.com`, and `docs.otc.t-systems.com` gives `t-systems.com`. Anyone can check the rule for any provider, and it does not depend on how the registry happens to name a company today.
 
