@@ -270,14 +270,19 @@ def main():
     generated = [build_node(d, name, checked, args.data_repo) for d in docs]
     # This script never fetches the per-document ZIPs, so a fresh `checked` date on every
     # run would claim a check that did not happen. Carry the previous date forward for any
-    # URL that is unchanged; only a new URL takes today's date.
+    # URL that is unchanged.
     prior = {u["url"]: u["checked"]
              for n in doc["match_nodes"] for u in n.get("data", {}).get("urls", [])
              if isinstance(u, dict) and u.get("checked")}
+    # A URL that is new this quarter has not been requested by anyone, so it gets no date:
+    # a filename in the compilation does not prove the separate download URL is served.
     for n in generated:
         for u in n["data"]["urls"]:
-            if "checked" in u and u["url"] in prior:
-                u["checked"] = prior[u["url"]]
+            if "checked" in u:
+                if u["url"] in prior:
+                    u["checked"] = prior[u["url"]]
+                else:
+                    del u["checked"]
 
     # A document can be in the data repository but missing its rules only when --data-repo
     # is stale or wrong. Then the node is written with no children and every V-ID lookup
