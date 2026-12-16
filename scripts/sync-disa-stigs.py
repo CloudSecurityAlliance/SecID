@@ -279,15 +279,61 @@ def main():
             if "checked" in u and u["url"] in prior:
                 u["checked"] = prior[u["url"]]
 
+    # A document can be in the data repository but missing its rules only when --data-repo
+    # is stale or wrong. Then the node is written with no children and every V-ID lookup
+    # quietly falls through, so refuse instead of writing.
+    data_root = Path(args.data_repo) / "data/control/mil/disa"
+    if not data_root.is_dir():
+        raise SystemExit(f"{data_root} does not exist; --data-repo must be a SecID-Data-disa.mil "
+                         f"checkout at the ingest of {name}.")
+    hollow = [n["patterns"][0] for n, d in zip(generated, docs)
+              if not n.get("children") and (data_root / d["slug"]).is_dir()]
+    if hollow:
+        raise SystemExit(f"{len(hollow)} documents have data directories but no rules for this "
+                         f"release; is --data-repo at the ingest of {name}? {hollow[:5]}")
+
+    # DISA drops documents from the compilation (sunset products, renames such as
+    # marklogic-server-v9 -> ml-server-v9). Existing SecIDs for them must keep resolving
+    # (docs/guides/UPDATE-NAMESPACE.md), and their records stay in SecID-Data-disa.mil, so
+    # carry the old node forward, marked as no longer in the latest compilation.
+    new_patterns = {n["patterns"][0] for n in generated}
+    carried = []
+    for n in doc["match_nodes"]:
+        p = n["patterns"][0]
+        if p in PROGRAMME_PATTERNS or p in new_patterns:
+            continue
+        data = n.setdefault("data", {})
+        last = data.get(GENERATED_KEY, "an earlier compilation")
+        marker = f"Not in {name}; last published in {last}."
+        if marker not in data.get("notes", ""):
+            # Replace any marker from an earlier quarter rather than stacking them.
+            notes = re.sub(r"^Not in U_SRG-STIG_Library_\S+; last published in \S+\. ", "",
+                           data.get("notes", ""))
+            data["notes"] = f"{marker} {notes}"
+        for v in data.get("versions_available", []):
+            v["status"] = "historical"
+        carried.append(n)
+    carried.sort(key=lambda n: n["patterns"][0])
+
+    rules = sum(len(c["patterns"]) for n in generated for c in n.get("children", []))
+    print(f"rules: {rules:,} V-IDs across {sum(1 for n in generated if n.get('children'))} "
+          f"of {len(generated)} documents")
+    if carried:
+        print(f"carried forward (not in {name}): "
+              f"{', '.join(n['patterns'][0][5:-1] for n in carried)}")
+
     before = len(doc["match_nodes"])
-    doc["match_nodes"] = kept + generated
+    doc["match_nodes"] = kept + generated + carried
     doc["status_notes"] = (
         f"Programme entries plus {len(generated)} STIG/SRG documents generated from {name} "
         f"by scripts/sync-disa-stigs.py. V-IDs are enumerated for "
         f"{sum(1 for n in generated if n.get('children'))} of them and resolve to structured "
-        f"records in SecID-Data-disa.mil; rule IDs and STIG IDs are not subpaths.")
+        f"records in SecID-Data-disa.mil; rule IDs and STIG IDs are not subpaths."
+        + (f" {len(carried)} documents no longer in the compilation are kept from earlier "
+           f"compilations so existing references resolve." if carried else ""))
 
-    print(f"match_nodes: {before} -> {len(doc['match_nodes'])} ({len(kept)} programme + {len(generated)} documents)")
+    print(f"match_nodes: {before} -> {len(doc['match_nodes'])} ({len(kept)} programme + "
+          f"{len(generated)} documents + {len(carried)} carried forward)")
     if args.dry_run:
         print("dry run; nothing written.")
         return
