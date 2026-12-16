@@ -303,7 +303,8 @@ For large, authoritative upstream GitHub vulnerability, advisory, TTP, and schem
 **Every cloud provider gets its own repository, whatever its size, and all are treated equally.** The reasons are neutrality and clarity: no provider's data sits inside another's, or in a shared repository where it would look secondary. The 50–100 MB promotion rule (3C) does not apply to them.
 
 **Equal treatment is structural:**
-- one shared `SCOPE.md`, identical apart from the provider's name;
+- one shared set of rules: every `SCOPE.md` opens with the same text, identical apart from the provider's name;
+- provider-specific decisions and evidence (which sources are extracted or pointed at, access limits, licence notes) go in that provider's `index.csv` and in the closing section of its `SCOPE.md`, which is generated from `index.csv`. Each decision applies the shared rules; none sets its own;
 - the same eight groups, in the same order, in every `README.md` and `index.csv`: authorization model (permissions, actions, condition keys, built-in roles); API definitions; built-in policies and configuration rules; security benchmark; compliance mappings; compliance programs and services in scope; documentation; and security advisories (backfill);
 - a group a provider has nothing in is still shown, marked "to research", so a difference between repositories reflects what each provider publishes, not a choice made here.
 
