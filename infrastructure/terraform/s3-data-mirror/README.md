@@ -1,29 +1,30 @@
 # SecID S3 Binary Mirror (Terraform)
 
-Terraform for the public S3 bucket that mirrors publisher binaries (`.pdf`, `.xlsx`, `.docx`, `.zip`) behind SecID. Decision record: [ADR-017](../../../DECISIONS.md#adr-017-public-s3-binary-mirror-with-account-regional-namespaces-and-requester-pays-for-public-government-and-open-legal-standards).
+Terraform for the S3 bucket that mirrors publisher binaries (`.pdf`, `.xlsx`, `.docx`, `.zip`) behind SecID. Decision record: [ADR-017](../../../DECISIONS.md#adr-017-public-s3-binary-mirror-with-account-regional-namespaces-and-requester-pays-for-public-government-and-open-legal-standards).
 
-Bucket: **`secid-data-502869771730-us-west-2-an`** (`cino-prod` account, `us-west-2`). It is permanent: `prevent_destroy` makes Terraform refuse to delete or replace it.
+Bucket: **`secid-data-502869771730-us-west-2-an`** (`cino-prod` account, `us-west-2`). **Private since 2026-12-17** ([#580](https://github.com/CloudSecurityAlliance/SecID/issues/580)), with Requester Pays kept on. It is permanent: `prevent_destroy` makes Terraform refuse to delete or replace it.
 
 ## What may go in it
 
-Only documents that are safe to mirror publicly: public government publications and open standards (US public laws, NIST SPs, White House EOs, EUR-Lex texts, Canadian bills). Kurt, 2026-11-12: *"we mirror 'Safe' stuff like gov docs, public docs, not corp stuff, e.g. no csa"*.
+Only documents that would be safe to mirror publicly: public government publications and open standards (US public laws, NIST SPs, White House EOs, EUR-Lex texts, Canadian bills). Kurt, 2026-11-12: *"we mirror 'Safe' stuff like gov docs, public docs, not corp stuff, e.g. no csa"*.
 
-This is narrower than the public dataset's rule ([DATA-HOSTING-RULES.md Rule 0](../../../docs/reference/DATA-HOSTING-RULES.md)). Tier 2 (open web, no login) lets vendor material such as glossaries into the public *text* repositories, but not into this bucket.
+This is narrower than the dataset's rule ([DATA-HOSTING-RULES.md Rule 0](../../../docs/reference/DATA-HOSTING-RULES.md)). Tier 2 (open web, no login) lets vendor material such as glossaries into the *text* repositories, but not into this bucket.
 
 Never: CSA documents, corporate or vendor material even when it is on the open web, Tier 3 (free login), or Tier 4 paid standards (ISO/IEC and the like).
 
 ## Who can read it, and who pays
 
-- **Requester Pays is on.** S3 rejects anonymous requests to a Requester Pays bucket, so every request must be signed with AWS credentials, and every reader outside CSA's account must send `x-amz-request-payer: requester` (the bucket owner's own requests don't need it). The account whose credentials signed it pays for that request and its data transfer. That is normally the reader, but for a presigned URL it is whoever presigned it.
-- **What CSA still pays for:** storage (including retained versions), its own uploads, listings and downloads, and the requests [AWS bills to the bucket owner](https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html) (for example, denied requests from within CSA's own account or organization). External readers cannot run up CSA's transfer bill.
-- **The bucket policy allows `s3:GetObject` and `s3:ListBucket` to `Principal: "*"`.** Because of Requester Pays, that means any AWS account willing to pay, not anonymous users.
-- **Never turn Requester Pays off on its own.** Without it the same policy makes the bucket anonymous-public, and CSA pays all egress.
+- **The bucket is private.** All four Block Public Access settings are on, and the bucket policy grants no read access to anyone outside CSA's account. It was public (any AWS account, paying its own way) from 2026-11-12 to 2026-12-17; access will be granted later through a separate system, in line with the `SecID-Data-*` repositories ([DECISIONS.md, 2026-12-17](../../../DECISIONS.md)).
+- **Requester Pays stays on.** S3 rejects anonymous requests to a Requester Pays bucket, so every request must be signed, and every reader outside CSA's account must send `x-amz-request-payer: requester` (the bucket owner's own requests don't need it). If another account is granted read access later, it pays for its own requests and data transfer.
+- **What CSA pays for:** storage (including retained versions), its own uploads, listings and downloads, and the requests [AWS bills to the bucket owner](https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html) (for example, denied requests from within CSA's own account or organization).
 - **HTTPS only.** The policy denies every request that doesn't use TLS.
-- **Only current versions are public.** Versioning is on, so an overwritten or deleted file keeps its earlier copy, but only maintainers can read old versions. This is deliberate: if something is uploaded by mistake, deleting it must actually take it out of public view. Versioning is not immutability; there is no Object Lock, so maintainers can purge a version that should never have been there.
-- Public ACLs are blocked; access is by policy only. Unfinished multipart uploads are aborted after 7 days, so abandoned uploads don't accrue storage charges.
+- **Versioning is on,** so an overwritten or deleted file keeps its earlier copy. Versioning is not immutability; there is no Object Lock, so maintainers can purge a version that should never have been there.
+- ACLs are disabled (bucket owner enforced). Unfinished multipart uploads are aborted after 7 days, so abandoned uploads don't accrue storage charges.
+
+Reading from within CSA's account (`cino-prod`):
 
 ```bash
-aws s3 cp --request-payer requester \
+aws s3 cp --profile cino-prod \
   s3://secid-data-502869771730-us-west-2-an/data/control/gov/nist/800-53/rev5/NIST.SP.800-53r5.pdf .
 ```
 
@@ -55,26 +56,19 @@ terraform plan      # expected: "No changes" once the committed config has been 
 terraform apply
 ```
 
-**Rebuilding from scratch** (only if the bucket ever had to be re-created): stage it, so the public read policy goes out only after Requester Pays has taken effect. Terraform orders the API calls, but AWS takes several minutes to propagate Requester Pays, and nothing reports when that has finished. So wait, and then prove it with the external test below *before* relying on the bucket.
+**Rebuilding from scratch** (only if the bucket ever had to be re-created): a plain `terraform apply` is enough. The bucket policy grants nothing public, and Block Public Access is on, so there is no window in which the bucket could be open.
+
+**Checking access after any apply.**
 
 ```bash
-terraform apply -target=aws_s3_bucket_request_payment_configuration.secid_data \
-                -target=aws_s3_bucket_public_access_block.secid_data
-aws s3api get-bucket-request-payment --bucket secid-data-502869771730-us-west-2-an \
-  --expected-bucket-owner 502869771730 --profile cino-prod      # "Requester"
-# wait several minutes, then:
-terraform apply     # publishes the bucket policy and the rest
-```
-
-**Checking access after any apply.** Run all three. A 403 on its own proves little, because a missing policy also returns 403.
-
-```bash
-B=secid-data-502869771730-us-west-2-an
-# 1. Unsigned request: must be refused (403). Negative smoke test only.
+B=secid-data-502869771730-us-west-2-an; A=502869771730
+# 1. Policy status: must show "IsPublic": false.
+aws s3api get-bucket-policy-status --bucket $B --expected-bucket-owner $A --profile cino-prod
+# 2. Requester Pays: must still show "Requester".
+aws s3api get-bucket-request-payment --bucket $B --expected-bucket-owner $A --profile cino-prod
+# 3. Unsigned request: must be refused (403).
 curl -s -o /dev/null -w '%{http_code}\n' "https://$B.s3.us-west-2.amazonaws.com/"
-# 2. Signed, from ANOTHER AWS account, without the payer header: must be refused (AccessDenied).
-aws s3api list-objects-v2 --bucket $B --max-keys 1 --profile <other-account>
-# 3. Signed, from another account, with the header: must succeed, showing "RequestCharged": "requester".
+# 4. Signed, from ANOTHER AWS account, with the payer header: must be refused (AccessDenied).
 aws s3api list-objects-v2 --bucket $B --max-keys 1 --request-payer requester --profile <other-account>
 ```
 
