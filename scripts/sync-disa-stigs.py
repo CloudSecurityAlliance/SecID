@@ -154,11 +154,18 @@ DATA_REPO_URL = re.compile(r"^https://raw\.githubusercontent\.com/[^/]+/SecID-Da
 
 
 def repoint_carried(node):
-    """Point a carried-forward node's links into the data repository at its own ZIP."""
+    """Point a carried-forward node's version and rules at a download DISA still serves.
+
+    A document dropped from the compilation keeps its revision-pinned ZIP URL, but DISA
+    removes those once superseded (three of seven were already 404 on 2026-12-17). The
+    quarterly compilation it was last published in stays available, so cite that.
+    Idempotent: runs on every carried node at every sync.
+    """
     data = node.get("data", {})
-    zips = [u["url"] for u in data.get("urls", []) if u.get("type") == "bulk_data"]
-    if not zips:
+    last = data.get(GENERATED_KEY)
+    if not last:
         return
+    target = f"{BASE}/{last}"
     data["notes"] = data.get("notes", "").replace(
         "V-IDs for this release are enumerated below and resolve to structured records in "
         "SecID-Data-disa.mil; rule IDs and STIG IDs are recorded there but are not subpaths.",
@@ -167,20 +174,21 @@ def repoint_carried(node):
         "subpaths.")
     data["urls"] = [u for u in data.get("urls", []) if not DATA_REPO_URL.match(u.get("url", ""))]
     for v in data.get("versions_available", []):
-        if DATA_REPO_URL.match(v.get("url", "")):
-            v["url"] = zips[0]
+        v["url"] = target
     for c in node.get("children", []):
-        cd = c.get("data", {})
-        if DATA_REPO_URL.match(cd.get("url", "")):
-            cd.update(rule_child_data(zips[0], c["patterns"][0][1:-1]))
+        c.setdefault("data", {}).update(rule_child_data(
+            target, c["patterns"][0][1:-1],
+            f"Resolves to {last}, the quarterly compilation this document was last published "
+            f"in; its own revision-pinned ZIP is no longer reliably served."))
 
 
-def rule_child_data(url, first_vid):
+def rule_child_data(url, first_vid, extra=""):
     return {
         "note": ("DISA publishes no per-rule permalink; rules exist only inside the XCCDF, so "
                  "each V-ID resolves to its document's official download. Each rule also "
                  "carries a rule ID (SV-...r..._rule, revision-bearing), a per-benchmark STIG "
-                 "ID, and one or more CCI references; those are not subpaths."),
+                 "ID, and one or more CCI references; those are not subpaths."
+                 + (f" {extra}" if extra else "")),
         # data.url, not data.urls[]: resolvers build a subpath URL only from data.url
         # (scripts/check-url-templates.py guards this).
         "url": url,
