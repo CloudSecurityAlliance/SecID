@@ -173,6 +173,12 @@ def repoint_carried(node):
         "download, because DISA publishes no per-rule page. Rule IDs and STIG IDs are not "
         "subpaths.")
     data["urls"] = [u for u in data.get("urls", []) if not DATA_REPO_URL.match(u.get("url", ""))]
+    for u in data["urls"]:
+        if u.get("type") == "bulk_data" and u.get("url") != target:
+            u["url"] = target
+            u["note"] = (f"Quarterly compilation this document was last published in; the "
+                         f"document's own ZIP is inside it. Stable citation.")
+            u.pop("checked", None)
     for v in data.get("versions_available", []):
         v["url"] = target
     for c in node.get("children", []):
