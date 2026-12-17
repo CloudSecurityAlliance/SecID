@@ -157,6 +157,8 @@ Registry and data separate cleanly. **The SecID registry keeps holding exactly w
 resolution, disambiguation — and refers out. All content, and all metadata about acquiring that content, lives in the
 data repositories.
 
+> **Update (2026-12-17):** every `SecID-Data-*` repository is now private; access will be granted later through a separate system, so the public `raw.githubusercontent.com` serving described here is not in effect.
+
 Per the 2026-11-06 architecture decision ([DECISIONS.md](DECISIONS.md), amending `ADR-010`, `ADR-011`, and `ADR-013`), public structured data is served at zero egress via `raw.githubusercontent.com` from **28 `SecID-Data-*` repositories** across four groups (canonical table and per-repo tracking issues `#238`–`#272` in [DATA-HOSTING-RULES.md §3](docs/reference/DATA-HOSTING-RULES.md#3-canonical-list-of-separate-secid-data--repositories)):
 
 | Repository Group | Repositories (`CloudSecurityAlliance/*`) | Holds |
@@ -171,6 +173,8 @@ Per the 2026-11-06 architecture decision ([DECISIONS.md](DECISIONS.md), amending
 **Why exhaustive local extraction before committing to Git.** Removing files from Git (`git rm`) does not reclaim space in `.git/objects/pack` without rewriting history. Every domain or jurisdiction is inventoried and extracted locally first (`#244`), stripped of binary bloat (`.pdf`, `.xlsx`, `.jpeg`, `.png`), and sized before committing to its permanent `SecID-Data-*` repository.
 
 **Where the bytes go.** Structured, human-legible output — JSON, Markdown, CSV, YAML — lives in Git and is served directly via `raw.githubusercontent.com` at `$0` egress cost (shelving Cloudflare R2 direct serving).
+
+**Update (2026-12-17):** every `SecID-Data-*` repository is now private; access will be granted later through a separate system, so the public `raw.githubusercontent.com` serving described here is not in effect.
 
 ### Consolidating the existing datasets
 

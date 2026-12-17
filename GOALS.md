@@ -64,6 +64,8 @@ See [DATA-HOSTING-RULES.md §3](docs/reference/DATA-HOSTING-RULES.md#3-canonical
 
 Public structured text (`.json`, `.md`, `.csv`, `.yaml`) is served directly from GitHub via `raw.githubusercontent.com` at zero egress cost (Cloudflare R2 serving is shelved per the 2026-11-06 decision in [DECISIONS.md](DECISIONS.md)).
 
+**Update (2026-12-17):** every `SecID-Data-*` repository is now private; access will be granted later through a separate system, so the public `raw.githubusercontent.com` serving described here is not in effect.
+
 ## SecID 3.0 goals — run it yourself
 
 Everything in 2.0 assumes a hosted resolver. 3.0 removes that assumption.

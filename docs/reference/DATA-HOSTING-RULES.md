@@ -2,6 +2,12 @@
 
 How we decide what data to host, where it goes, and how to handle licensing.
 
+> **Status (2026-12-17): every `SecID-Data-*` repository is private.** Access will be granted later through a separate system. Until then:
+> - Where this document says *publish*, *host publicly* or *serve*, read it as **eligible for release** through that system.
+> - Where it says *public repository*, read it as the private data repository.
+>
+> The access tiers (Rule 0) still decide what is eligible. See [DECISIONS.md, 2026-12-17](../../DECISIONS.md).
+
 ## Purpose: easy to find, easy to consume, reliable, every version kept (2026-12-13)
 
 SecID's data work exists to make security knowledge **easy for an AI to find and consume**, in Markdown, structured JSON, or both. Holding a copy is a means, not the goal. Kurt, 2026-12-13:
@@ -214,6 +220,8 @@ Before any bulk run, the models are tested on an **answer key** of about 150 del
 
 ### 1. Zero-Egress Serving via GitHub (`raw.githubusercontent.com`)
 
+> **Superseded for now (2026-12-17):** the data repositories are private, so `raw.githubusercontent.com` links into them do not resolve for the public. This includes the existing links in `registry/control/mil/disa.json`. The section below describes the original design.
+
 SecID 2.0 serves public structured content directly from GitHub repositories under `CloudSecurityAlliance` via `raw.githubusercontent.com` (shelving Cloudflare R2 / S3 serving so transfer and storage costs stay `$0` and every dataset is trivially `git clone`-able and git-tag-versioned):
 
 - **The registry schema is unchanged (`ADR-010`):** Registry `match_nodes` point to extracted content using standard `data.url` templates (on subpath child nodes) and `data.urls[]` entries (on document-level source nodes) with `"format": "json"` (or `"markdown"`) and `"parsability": "structured"` (`content_type` is omitted on `raw.githubusercontent.com` URLs because GitHub serves raw files with HTTP `Content-Type: text/plain`). No custom `data_federation` field is used.
@@ -238,6 +246,7 @@ Because **`git rm` does not reclaim space in `.git/objects/pack`** (without hist
 ### 3. Canonical List of Separate `SecID-Data-*` Repositories
 
 > **Updates since this list was written.** The tables below are the 2026-11-06 plan and still name `CloudSecurityAlliance` as the owner.
+> - **Every data repository is private** (2026-12-17), including `SecID-Data-disa.mil`. Access will be granted later through a separate system.
 > - **Location:** data repositories live in [`CloudSecurityAlliance-DataSets`](https://github.com/CloudSecurityAlliance-DataSets) (2026-12-11 decision 1). `SecID-Data-disa.mil` moves there by transfer.
 > - **3D is dropped:** no defensive mirror forks (2026-12-11 decision 3).
 > - **`SecID-Data-nist.gov` exists** (2026-12-13) and covers every `nist.gov` host. **`nvd.nist.gov` is placed in `SecID-Data-nist.gov`, but no NVD data is copied**: SecID points at NVD and provides tools (see the Purpose section and [#549](https://github.com/CloudSecurityAlliance/SecID/issues/549)).
