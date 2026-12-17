@@ -108,7 +108,7 @@ AI agents accelerate adoption because they can consume SecID immediately without
 
 We're building this in layers:
 - **v1.0**: URL resolution + descriptions (where to find it, what it is) — **shipped**
-- **v2.0**: The content itself — gathered, structured and verified — plus the tooling that produces it. Every identifier is to be public in SecID-Links (the first lists are being prepared); the content is available only internally for now
+- **v2.0**: The content itself — gathered, structured and verified — plus the tooling that produces it. Every identifier is public in SecID-Links; the content is available only internally for now
 - **v3.0**: Run it yourself — sync, caching, comprehensive local search, private/internal deployment
 - **Future**: Relationships and overlays (connections and enrichment)
 

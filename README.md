@@ -537,8 +537,8 @@ both. See [ROADMAP.md](ROADMAP.md) for what SecID 2.0 sets out to accomplish.
 
 Three versions, three questions: **1.0** answers *where is it* — grammar, registry, URL resolution, shipped.
 [**2.0**](ROADMAP.md#secid-20-content-and-the-tools-that-produce-it) answers *what is it* — the content itself, gathered and
-structured, and the toolchain that produces and verifies it. Every identifier is to be public in
-[SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links) (the first lists are being prepared); the content is available only internally for now,
+structured, and the toolchain that produces and verifies it. Every identifier is public in
+[SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links); the content is available only internally for now,
 and we are looking at how to provide it more publicly. [**3.0**](ROADMAP.md#secid-30-run-it-yourself) answers *can I run it myself* — sync, caching,
 comprehensive local search, and private/internal deployment.
 

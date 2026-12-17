@@ -11,7 +11,7 @@ SecID's goal is to cover everything in security and the security-adjacent fields
 **Public now:**
 
 - **The registry** ([this repository](https://github.com/CloudSecurityAlliance/SecID)): every namespace SecID knows, what each source is, how its identifiers are shaped, and how to resolve them. CC0.
-- **The identifiers and their links** ([SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links)): every identifier each provider has issued, with its link or the rule that builds it. CC0. The format is set; the first lists are being prepared.
+- **The identifiers and their links** ([SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links)): every identifier each provider has issued, with its link or the rule that builds it. CC0.
 - **The resolver** at [secid.cloudsecurityalliance.org](https://secid.cloudsecurityalliance.org/): a REST API and a remote MCP server, free and unauthenticated.
 - **Software to use and run it:** client libraries and AI-readable client instructions ([SecID-Client-SDK](https://github.com/CloudSecurityAlliance/SecID-Client-SDK)) and a self-hosted resolver ([SecID-Server-API](https://github.com/CloudSecurityAlliance/SecID-Server-API)).
 
