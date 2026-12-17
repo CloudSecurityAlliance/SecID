@@ -11,6 +11,21 @@ This file is for:
 
 Anything with a clear definition-of-done belongs in an issue.
 
+## Current registry work (December 2026)
+
+Open issues for registry content the maintainers will add. Each has its scope and sources in the issue.
+
+- **Post-quantum cryptography:**
+  - [#529](https://github.com/CloudSecurityAlliance/SecID/issues/529) US documents: FIPS 203–205, SP 800-227, IR 8547, CNSA 2.0, the Quantum Computing Cybersecurity Preparedness Act (PL 117-260), OMB M-23-02, NSM-10.
+  - [#530](https://github.com/CloudSecurityAlliance/SecID/issues/530) ANSSI publications.
+  - [#531](https://github.com/CloudSecurityAlliance/SecID/issues/531) EU instruments: Recommendation 2024/1101, the NIS Cooperation Group roadmap.
+  - [#532](https://github.com/CloudSecurityAlliance/SecID/issues/532) migration guidance from the UK NCSC, Canada's Cyber Centre, BSI (TR-02102), Australia, Korea, Japan and Singapore.
+  - [#533](https://github.com/CloudSecurityAlliance/SecID/issues/533) further national agencies and financial regulators, including OSFI, MAS and Singapore's CSA.
+- **AI regulation:** [#534](https://github.com/CloudSecurityAlliance/SecID/issues/534) the New York RAISE Act, the EU Digital Omnibus, the GPAI Code of Practice, EO 14365 and Colorado SB26-189, and corrections to the Colorado AI Act, EU AI Act and California SB 53 entries.
+- **Corrections and tooling:**
+  - [#528](https://github.com/CloudSecurityAlliance/SecID/issues/528) the NIST SP 800-53 control pattern falsely matches BSI TR-02102.
+  - [#535](https://github.com/CloudSecurityAlliance/SecID/issues/535) the local MCP plugin fails to start with mcp 2.x.
+
 ## Recently shipped (May 2026)
 
 This block is a quick read-out of what landed in the most recent burst of work. For the canonical history, see git log + the GitHub issues/PRs.
