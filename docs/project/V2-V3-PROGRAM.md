@@ -21,6 +21,7 @@ outcomes live in [GOALS.md](../../GOALS.md) and [ROADMAP.md](../../ROADMAP.md).
 | Sector (`financial`, `healthcare`, etc.) is a `tags.sector` / `data.tags.sector` metadata axis, not a repository boundary | `#256` |
 | Extraction equivalence is tiered; extractions are *reproduced* or *attested* | ADR-012 |
 | Deterministic text in git served at zero egress via `raw.githubusercontent.com` (Cloudflare R2 shelved). **Not in effect:** the data repositories are private, and access will be granted later through a separate system | 2026-11-06 Decision (`#237`); 2026-12-17 Decision (`#572`) |
+| The pointers are public, the content private: every identifier per source, with its link or rule, in the public SecID-Links repository; content in the private `SecID-Data-*` repositories | 2026-12-17 Decision (`#584`) |
 | Data repositories are CC0, with per-source sub-licences | ROADMAP |
 | Type list stays frozen at ten; new categories are `subtype:` | ROADMAP, TYPES-AND-SUBTYPES |
 | `reference` is the catch-all, by design | CLASSIFY.md |
