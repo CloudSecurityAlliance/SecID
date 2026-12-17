@@ -142,15 +142,54 @@ def rule_ids(data_repo, slug, version):
         return None
 
 
-DATA_RAW = "https://raw.githubusercontent.com/CloudSecurityAlliance/SecID-Data-disa.mil/main"
+def zip_url(d):
+    return f"{BASE}/{d['file']}"
 
 
-def doc_url(d):
-    return f"{DATA_RAW}/data/control/mil/disa/{d['slug']}/{d['version']}/stig.json"
+# SecID-Data-disa.mil has been private since 2026-12-17 (#572), so registry URLs into it
+# no longer resolve for anyone. DISA publishes no per-rule permalink, so a rule resolves
+# to its document's official download instead (#582). The data repository is still read
+# locally (--data-repo) to enumerate the V-IDs.
+DATA_REPO_URL = re.compile(r"^https://raw\.githubusercontent\.com/[^/]+/SecID-Data-disa\.mil/")
 
 
-def rule_url_template(d):
-    return f"{DATA_RAW}/data/control/mil/disa/{d['slug']}/{d['version']}/rules/{{id}}.json"
+def repoint_carried(node):
+    """Point a carried-forward node's links into the data repository at its own ZIP."""
+    data = node.get("data", {})
+    zips = [u["url"] for u in data.get("urls", []) if u.get("type") == "bulk_data"]
+    if not zips:
+        return
+    data["notes"] = data.get("notes", "").replace(
+        "V-IDs for this release are enumerated below and resolve to structured records in "
+        "SecID-Data-disa.mil; rule IDs and STIG IDs are recorded there but are not subpaths.",
+        "V-IDs for this release are enumerated below; each resolves to this document's "
+        "download, because DISA publishes no per-rule page. Rule IDs and STIG IDs are not "
+        "subpaths.")
+    data["urls"] = [u for u in data.get("urls", []) if not DATA_REPO_URL.match(u.get("url", ""))]
+    for v in data.get("versions_available", []):
+        if DATA_REPO_URL.match(v.get("url", "")):
+            v["url"] = zips[0]
+    for c in node.get("children", []):
+        cd = c.get("data", {})
+        if DATA_REPO_URL.match(cd.get("url", "")):
+            cd.update(rule_child_data(zips[0], c["patterns"][0][1:-1]))
+
+
+def rule_child_data(url, first_vid):
+    return {
+        "note": ("DISA publishes no per-rule permalink; rules exist only inside the XCCDF, so "
+                 "each V-ID resolves to its document's official download. Each rule also "
+                 "carries a rule ID (SV-...r..._rule, revision-bearing), a per-benchmark STIG "
+                 "ID, and one or more CCI references; those are not subpaths."),
+        # data.url, not data.urls[]: resolvers build a subpath URL only from data.url
+        # (scripts/check-url-templates.py guards this).
+        "url": url,
+        "format": "zip",
+        "parsability": "structured",
+        # The url makes this a SecID-Service test fixture.
+        "examples": [{"input": first_vid, "url": url,
+                      "note": "First requirement in this document."}],
+    }
 
 
 def build_node(d, compilation, checked, data_repo=None):
@@ -164,15 +203,7 @@ def build_node(d, compilation, checked, data_repo=None):
     ]
     ver_entry = {"version": d["version"], "status": "current",
                  "note": f"As published in {compilation}."}
-    if vids:
-        urls.insert(0, {
-            "type": "lookup",
-            "url": doc_url(d),
-            "format": "json",
-            "parsability": "structured",
-            "note": "Extracted document metadata and rule index in SecID-Data-disa.mil.",
-        })
-        ver_entry["url"] = doc_url(d)
+    ver_entry["url"] = zip_url(d)
     node = {
         "patterns": [f"(?i)^{d['slug']}$"],
         "description": f"{label} — DISA {'Security Technical Implementation Guide' if d['kind']=='STIG' else 'Security Requirements Guide'}",
@@ -190,14 +221,15 @@ def build_node(d, compilation, checked, data_repo=None):
         },
     }
     # The note must describe what this node actually carries. Claiming enumerated V-IDs on
-    # a node with no children (EPAS: no data directory in SecID-Data-disa.mil) tells a
+    # a node with no children (EPAS: no extracted records) tells a
     # reader the rules resolve when every lookup would fall through.
     node["data"]["notes"] += (
-        "V-IDs for this release are enumerated below and resolve to structured records in "
-        "SecID-Data-disa.mil; rule IDs and STIG IDs are recorded there but are not subpaths."
+        "V-IDs for this release are enumerated below; each resolves to this document's "
+        "download, because DISA publishes no per-rule page. Rule IDs and STIG IDs are not "
+        "subpaths."
         if vids else
-        "Rule identifiers for this release are not yet enumerated: SecID-Data-disa.mil holds no "
-        "extracted records for it, so V-IDs are not resolvable subpaths.")
+        "Rule identifiers for this release are not yet enumerated (no extracted records), "
+        "so V-IDs are not resolvable subpaths.")
     if vids:
         # Enumerate every V-ID as its own anchored literal rather than "^V-\\d+$" plus
         # known_values. CLAUDE.md: "if the values can be listed, the pattern must be that
@@ -209,23 +241,7 @@ def build_node(d, compilation, checked, data_repo=None):
             "patterns": [f"^{v}$" for v in vids],
             "description": f"A single requirement within the {d['product']} {d['kind']}, by DISA Vuln ID.",
             "weight": 100,
-            "data": {
-                "note": ("DISA publishes no per-rule permalink; rules exist only inside the XCCDF. "
-                         "Structured records are served from SecID-Data-disa.mil. Each rule also carries a "
-                         "rule ID (SV-...r..._rule, revision-bearing), a per-benchmark STIG ID, and one or "
-                         "more CCI references; those are recorded there but are not subpaths."),
-                # data.url, not data.urls[]: resolvers build a subpath URL only from
-                # data.url. A template left in urls[] resolves to "found" with no URL
-                # (scripts/check-url-templates.py guards this).
-                "url": rule_url_template(d),
-                "format": "json",
-                "parsability": "structured",
-                # The url makes this a SecID-Service test fixture, so a broken template
-                # fails the deploy's test stage instead of going live.
-                "examples": [{"input": vids[0],
-                              "url": rule_url_template(d).replace("{id}", vids[0]),
-                              "note": "First requirement in this document."}],
-            },
+            "data": rule_child_data(zip_url(d), vids[0]),
         }]
     return node
 
@@ -234,8 +250,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--compilation")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--data-repo", default=str(Path.home() / "GitHub/CloudSecurityAlliance/SecID-Data-disa.mil"),
-                    help="Path to SecID-Data-disa.mil, used to enumerate rule identifiers.")
+    ap.add_argument("--data-repo", default=str(Path.home() / "GitHub/CloudSecurityAlliance-DataSets/SecID-Data-disa.mil"),
+                    help="Path to a local checkout of the private SecID-Data-disa.mil, used to "
+                         "enumerate rule identifiers.")
     args = ap.parse_args()
 
     if args.compilation:
@@ -305,7 +322,7 @@ def main():
 
     # DISA drops documents from the compilation (sunset products, renames such as
     # marklogic-server-v9 -> ml-server-v9). Existing SecIDs for them must keep resolving
-    # (docs/guides/UPDATE-NAMESPACE.md), and their records stay in SecID-Data-disa.mil, so
+    # (docs/guides/UPDATE-NAMESPACE.md), so
     # carry the old node forward, marked as no longer in the latest compilation.
     new_patterns = {n["patterns"][0] for n in generated}
     carried = []
@@ -323,6 +340,7 @@ def main():
             data["notes"] = f"{marker} {notes}"
         for v in data.get("versions_available", []):
             v["status"] = "historical"
+        repoint_carried(n)
         carried.append(n)
     carried.sort(key=lambda n: n["patterns"][0])
 
@@ -338,8 +356,9 @@ def main():
     doc["status_notes"] = (
         f"Programme entries plus {len(generated)} STIG/SRG documents generated from {name} "
         f"by scripts/sync-disa-stigs.py. V-IDs are enumerated for "
-        f"{sum(1 for n in generated if n.get('children'))} of them and resolve to structured "
-        f"records in SecID-Data-disa.mil; rule IDs and STIG IDs are not subpaths."
+        f"{sum(1 for n in generated if n.get('children'))} of them; each resolves to its "
+        f"document's official download, because DISA publishes no per-rule page. Rule IDs and "
+        f"STIG IDs are not subpaths."
         + (f" {len(carried)} documents no longer in the compilation are kept from earlier "
            f"compilations so existing references resolve." if carried else ""))
 
