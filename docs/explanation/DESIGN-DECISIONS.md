@@ -2417,7 +2417,7 @@ All SecID repositories are public.
 | SecID-Service | Public | Cloudflare Worker (API + MCP server + static website) |
 | SecID-Server-API | Public | Self-hosted resolver |
 | SecID-Client-SDK | Public | Client libraries |
-| SecID-Data-* | Public | Extracted content (SecID 2.0); private counterparts under CloudSecurityAlliance-Internal from 3.0 |
+| SecID-Data-* | Private (2026-12-17) | Extracted content (SecID 2.0); access will be granted later through a separate system |
 
 ## Operations Documentation Lives in This Repo
 

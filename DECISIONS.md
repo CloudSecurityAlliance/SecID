@@ -989,3 +989,24 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **Exclude by title or series:** an exclusion needs evidence, because a wrong one is silent.
 - **No record of exclusions:** "excluded" and "not yet processed" can't be told apart.
 - **Extract only in-scope documents:** then screening and re-screening would need the documents downloaded and processed again.
+
+## 2026-12-17: Every `SecID-Data-*` repository is private; access later through a separate system (amending the 2026-11-06, 2026-11-09 and 2026-12-11 entries; #572)
+
+**Date:** 2026-12-17
+**Status:** Decided by Kurt (2026-12-17).
+
+**Decisions:**
+1. **Every `SecID-Data-*` repository is private.** New repositories are created private, and the existing ones stay private.
+2. **`SecID-Data-disa.mil`, public since 2026-09, was made private the same day.**
+3. **Access will be granted later through a separate system,** which is not yet designed.
+4. **The data repositories are still documented in SecID,** and described as private.
+5. **The access tiers (Rule 0) still decide what is eligible for release.** Where the hosting rules say *publish* or *host publicly*, read it as *eligible for release* through that system.
+
+**Consequences:**
+- The 2026-11-06 zero-egress serving through `raw.githubusercontent.com` is not in effect.
+- The existing links from `registry/control/mil/disa.json` into `SecID-Data-disa.mil` no longer resolve for the public. Kurt chose to make the repository private straight away and leave those links in place for now.
+- Registry entries keep pointing at the publishers' own URLs.
+
+**Alternatives considered:**
+- **Keep `SecID-Data-disa.mil` public as the one exception,** so that DISA rule links keep resolving. Not chosen.
+- **Remove the DISA links from the registry in the same change.** Deferred.
