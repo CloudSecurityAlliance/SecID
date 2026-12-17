@@ -16,6 +16,25 @@ Anything with a clear definition-of-done belongs in an issue.
 - [#584](https://github.com/CloudSecurityAlliance/SecID/issues/584): every provider's identifiers in the public [SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links) repository. The format is settled (README there); the first lists, the CI collision check and the resolver change wait until there is a larger pile of examples to design against.
 - [#582](https://github.com/CloudSecurityAlliance/SecID/issues/582): what changed after the data repositories went private. The DISA links are fixed; serving private content is a design question in [SecID-Service#83](https://github.com/CloudSecurityAlliance/SecID-Service/issues/83).
 
+## Moved from GOALS.md (2026-12-17, #588)
+
+GOALS.md now states outcomes only. These dated items were listed there as near-term (to 2026-Q3) and medium-term
+(2026-Q4 to 2027-Q1) goals; they are work, so they live here.
+
+- Complete the client SDK reference implementations (Python, TypeScript, Go) and verify the AI-generation
+  instructions produce working clients in Rust, Java and C#.
+- Keep the type list consistent across SecID, SecID-Service, SecID-Server-API and SecID-Client-SDK on every type
+  addition (`scripts/validate-type-list.py` enforces it within this repository).
+- Ship Course 1 (Introduction) training materials in a deliverable form.
+- First production users beyond CSA: two or three external organizations, with their feedback captured as issues.
+- Federation in practice: at least one external organization runs a public SecID resolver registered in our entries.
+- Self-service namespace contribution ([PARTICIPATION-MODEL.md](../proposals/PARTICIPATION-MODEL.md)).
+- A conformance test suite any resolver implementation can run.
+- Relationship Data Layer V1 design (with a CCM to NIST 800-53 prototype) and Enrichment Data Layer V1 design
+  (hyperscaler remediation mapping first).
+- Land the 14 CSAF advisory entries and the format metadata fields on the live resolver (status to be checked).
+  The live deploy chain they waited on was repaired and verified on 2026-08-21.
+
 ## Current registry work (December 2026)
 
 Open issues for registry content the maintainers will add. Each has its scope and sources in the issue.

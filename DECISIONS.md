@@ -1061,7 +1061,7 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 **Context:** The top-level documents promised that resolving a SecID would return the content "where licensing permits", and described scope as what an analyst would reasonably reference. Both predate the decisions above that make the data repositories private and the identifiers public.
 
 **Decisions:**
-1. **SecID's goal is to cover everything** in security and the security-adjacent fields: every publisher, worldwide, in any language, current and historical. The commitment and the kinds of artifact are stated in [GOALS.md](GOALS.md#scope-everything), not in a separate scope document; [CLASSIFY.md](docs/guides/CLASSIFY.md#step-0-is-it-in-scope) keeps the fields and the test for single cases.
+1. **SecID's goal is to cover everything** in security and the security-adjacent fields: every publisher, worldwide, in any language, current and historical. The commitment and the kinds of artifact are stated in [GOALS.md](GOALS.md#alongside-all-four-expand-what-we-know-about-scope), not in a separate scope document; [CLASSIFY.md](docs/guides/CLASSIFY.md#step-0-is-it-in-scope) keeps the fields and the test for single cases.
 2. **What SecID offers is stated publicly in [BUSINESS-CASE.md](BUSINESS-CASE.md):** the registry, the identifiers and their links (SecID-Links), the resolver and the software are public; the content SecID gathers is available only internally for now, and how to provide it more publicly is being looked at.
 3. **SecID-Links carries identifiers and links or rules only:** no dates, statuses or counts. An identifier its provider withdraws or lets expire stays listed, unmarked. Generators therefore read SecID's private catalogue, which keeps every identifier ever seen from the provider's source, not only the provider's current catalogue; rebuilding a list from scratch means rebuilding it from that catalogue. This amends decision 8 of the entry above: an identifier that matches the regex but is not listed is flagged as not in the list, with no generation date published.
 
@@ -1069,3 +1069,23 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **A separate `SCOPE.md`.** Not chosen: scope is a goal, and a second document would drift from GOALS.md.
 - **Keep the promise to return content where licensing permits.** Rejected: it no longer describes what SecID does.
 
+
+## 2026-12-17: The goal in four levels; running SecID yourself is a product, not a goal (#588)
+
+**Date:** 2026-12-17
+**Status:** Decided by Kurt (2026-12-17). Amends the 2.0/3.0 framing in ADR-010, ADR-011 and ADR-012 and in the entry above.
+
+**Context:** GOALS.md was organised by time and version (near-term, medium-term, 2.0, 3.0, long-term) and mixed ends with means and dated tasks, so the main goal was never stated as one thing.
+
+**Decisions:**
+1. **The goal:** list and link everything security-related, and make it easy for AI to use.
+2. **Four levels, each building on the one before:** (1) link everything; (2) rules and guidance for getting a copy; (3) rules and guidance for processing it; (4) processed copies of everything, as far as possible, including working out how to make them available safely and legally. Levels 1 to 3 are public; level 4 is internal for now.
+3. **Alongside all four, expand what is known about scope:** what else should be included, and what AI or people need next.
+4. **Running SecID yourself** (sync, caching, local search, private resolvers; formerly 3.0) **is a possible product, not a goal.** Principle 11 becomes a design rule: nothing SecID builds should prevent running it yourself.
+5. **Version numbers stay as release labels:** 1.0 delivered level 1; 2.0 covers levels 2 to 4.
+6. **GOALS.md states outcomes only.** Its dated items moved to [docs/project/TODO.md](docs/project/TODO.md); federation, the relationship and enrichment layers and products are listed as means.
+
+**Alternatives considered:**
+- **Keep the version-ordered goals.** Rejected: they did not say what the goal is, and dated items went stale.
+- **Three levels, with acquisition and processing guidance together.** Not chosen: getting a copy and processing it fail differently (access versus format) and need separate guidance.
+- **Retire the version numbers.** Not chosen: they are public release labels, and renumbering would confuse more than it clarifies.
