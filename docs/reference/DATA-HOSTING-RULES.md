@@ -7,6 +7,8 @@ How we decide what data to host, where it goes, and how to handle licensing.
 > - Where it says *public repository*, read it as the private data repository.
 >
 > The access tiers (Rule 0) still decide what is eligible. See [DECISIONS.md, 2026-12-17](../../DECISIONS.md).
+>
+> **The pointers are public:** every identifier each provider has issued, with its link, is published in [SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links) (#584). The content behind them stays private.
 
 ## Purpose: easy to find, easy to consume, reliable, every version kept (2026-12-13)
 
@@ -384,26 +386,9 @@ secid:control/disa.mil/rhel-9@V2R9#V-257505
 
 ### 5. Connecting Registry to Data
 
-Registry entries link to `SecID-Data*` using standard `match_node` URL fields (no special schema extension):
+**Registry entries do not link into `SecID-Data-*` repositories** (since 2026-12-17: they are private, so such links would not resolve for anyone; #572, #582). Registry URLs point at the publisher's own pages and downloads. For example, every DISA STIG rule resolves to its document's official DISA download, because DISA publishes no per-rule page.
 
-- **Document-level node (`match_nodes[]`):** Includes a `lookup` entry in `data.urls[]` (and on `versions_available[].url`) pointing to the document JSON/Markdown in `SecID-Data*`:
-  ```json
-  {
-    "type": "lookup",
-    "url": "https://raw.githubusercontent.com/CloudSecurityAlliance/SecID-Data-disa.mil/main/data/control/mil/disa/aaa-services/V2R2/stig.json",
-    "format": "json",
-    "parsability": "structured",
-    "note": "Extracted document metadata and rule index in SecID-Data-disa.mil."
-  }
-  ```
-- **Item/subpath child node (`children[]`):** Sets `data.url` to the per-item `raw.githubusercontent.com` template:
-  ```json
-  {
-    "url": "https://raw.githubusercontent.com/CloudSecurityAlliance/SecID-Data-disa.mil/main/data/control/mil/disa/aaa-services/V2R2/rules/{id}.json",
-    "format": "json",
-    "parsability": "structured"
-  }
-  ```
+**The public link between an identifier and where it lives is [SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links)** (#584): one CSV per source listing every identifier the provider has issued, each with a direct link, a named rule (`rule:<name>`), or an empty link (known identifier, link not found yet). Sources too large or fast-changing to list (CVE, GHSA, OSV) get a rules file only. The content behind those identifiers (extracted text, structured records, summaries) stays in the private data repositories.
 
 ## Decision Flowchart
 

@@ -11,6 +11,11 @@ This file is for:
 
 Anything with a clear definition-of-done belongs in an issue.
 
+## Identifier indexes: waiting for examples (December 2026)
+
+- [#584](https://github.com/CloudSecurityAlliance/SecID/issues/584): every provider's identifiers in the public [SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links) repository. The format is settled (README there); the first lists, the CI collision check and the resolver change wait until there is a larger pile of examples to design against.
+- [#582](https://github.com/CloudSecurityAlliance/SecID/issues/582): what changed after the data repositories went private. The DISA links are fixed; serving private content is a design question in [SecID-Service#83](https://github.com/CloudSecurityAlliance/SecID-Service/issues/83).
+
 ## Current registry work (December 2026)
 
 Open issues for registry content the maintainers will add. Each has its scope and sources in the issue.

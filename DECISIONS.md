@@ -1028,3 +1028,28 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 **Alternatives considered:**
 - **Keep the bucket public with Requester Pays.** Not chosen.
 - **Turn Requester Pays off now that the bucket is private.** Not chosen: it costs nothing to keep, and it protects CSA's transfer bill if access is granted later.
+
+## 2026-12-17: The pointers are public, the content private: every identifier per source in SecID-Links (#584)
+
+**Date:** 2026-12-17
+**Status:** Decided by Kurt (2026-12-17). Nothing is generated yet; the first lists wait until there is a larger pile of examples to design against.
+
+**Context:** A regex describes what an identifier looks like, not which identifiers exist, so catalogues whose identifiers share a shape claim each other's identifiers. A registry-wide test on 2026-12-17 found 39 such collisions after removing intended overlaps (CVE IDs, version numbers): NIST 800-53's pattern claims BSI C5's `GC-01`, Japan's APPI claims GDPR's `art-32`, C5 claims CSA CCM's `IAM-01`. #528 is one case.
+
+**Decisions:**
+1. **Every source keeps its regex (shape) and also gets a list of every identifier its provider has issued (membership).** The resolver checks both.
+2. **The lists are public, in a new repository, [`CloudSecurityAlliance/SecID-Links`](https://github.com/CloudSecurityAlliance/SecID-Links)** (CC0), laid out like the registry: type, then the domain in reverse-DNS, then one set of files per source. The name avoids the `SecID-Data-` prefix, which stays private-only.
+3. **The pointers are public; the content is private.** SecID-Links holds identifiers and how to reach them, never content. Extracted content stays in the private `SecID-Data-*` repositories; which products use it, and how, is decided later.
+4. **Every item in a dataset is listed, unless the set is huge, changes constantly, or is not valuable enough as a copy.** Those get rules instead: how to match an identifier and where the provider's complete list is. CVE, GHSA and OSV are rules-only.
+5. **Each list is a CSV with columns `id,link`.** Every row states its link explicitly: `rule:<name>` (a named rule in the source's rules file), a direct `https://` link, or empty, meaning the identifier is known but its link has not been found yet. Nothing applies by default; empty links are the list of what is missing.
+6. **Rows are sorted by the UTF-8 bytes of `id`,** with Python as the reference implementation, so that regenerating a list changes only the rows that really changed.
+7. **Lists are generated from the provider's own machine-readable source, never hand-edited.**
+8. **An identifier that matches the regex but is not listed is still returned, flagged** as not in the list as of its generation date.
+
+**Alternatives considered:**
+- **Tighten each regex by hand.** Rejected: it fixes one case at a time and cannot separate identical shapes.
+- **Make the existing private `SecID-Data-Index` public.** Rejected: it holds private crawl indexes and notes, and its history would become public too.
+- **Keep the lists inside the registry repository.** Not chosen: daily churn would bloat the registry's history.
+- **A default link rule, with blank meaning "use the default".** Rejected in favour of explicit links, so that an empty link can mark a gap.
+- **Append in the order found instead of sorting.** Not chosen: a list could then not be rebuilt from scratch and compared.
+

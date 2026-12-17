@@ -157,7 +157,7 @@ Registry and data separate cleanly. **The SecID registry keeps holding exactly w
 resolution, disambiguation — and refers out. All content, and all metadata about acquiring that content, lives in the
 data repositories.
 
-> **Update (2026-12-17):** every `SecID-Data-*` repository is now private; access will be granted later through a separate system, so the public `raw.githubusercontent.com` serving described here is not in effect.
+> **Update (2026-12-17):** every `SecID-Data-*` repository is now private; access will be granted later through a separate system, so the public `raw.githubusercontent.com` serving described here is not in effect. What is public is the index of identifiers and their links, in [SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links) (#584).
 
 Per the 2026-11-06 architecture decision ([DECISIONS.md](DECISIONS.md), amending `ADR-010`, `ADR-011`, and `ADR-013`), public structured data is served at zero egress via `raw.githubusercontent.com` from **28 `SecID-Data-*` repositories** across four groups (canonical table and per-repo tracking issues `#238`–`#272` in [DATA-HOSTING-RULES.md §3](docs/reference/DATA-HOSTING-RULES.md#3-canonical-list-of-separate-secid-data--repositories)):
 
@@ -174,7 +174,7 @@ Per the 2026-11-06 architecture decision ([DECISIONS.md](DECISIONS.md), amending
 
 **Where the bytes go.** Structured, human-legible output — JSON, Markdown, CSV, YAML — lives in Git and is served directly via `raw.githubusercontent.com` at `$0` egress cost (shelving Cloudflare R2 direct serving).
 
-**Update (2026-12-17):** every `SecID-Data-*` repository is now private; access will be granted later through a separate system, so the public `raw.githubusercontent.com` serving described here is not in effect.
+**Update (2026-12-17):** every `SecID-Data-*` repository is now private; access will be granted later through a separate system, so the public `raw.githubusercontent.com` serving described here is not in effect. What is public is the index of identifiers and their links, in [SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links) (#584).
 
 ### Consolidating the existing datasets
 
