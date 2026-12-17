@@ -45,7 +45,7 @@ resource "aws_s3_bucket" "secid_data" {
     Project     = "SecID"
     ManagedBy   = "Terraform"
     Environment = "Production"
-    Purpose     = "Public Binary Gov Document Mirror - Requester Pays"
+    Purpose     = "Private Binary Gov Document Mirror - Requester Pays"
     Repository  = "https://github.com/CloudSecurityAlliance/SecID"
   }
 }
@@ -70,31 +70,23 @@ resource "aws_s3_bucket_ownership_controls" "secid_data" {
   }
 }
 
-# 3. Allow public bucket policy while blocking legacy ACLs
+# 3. Block all public access (private since 2026-12-17, #580). With all four
+# settings on, S3 refuses any bucket policy or ACL that would make the bucket public.
 resource "aws_s3_bucket_public_access_block" "secid_data" {
   bucket = aws_s3_bucket.secid_data.id
 
   block_public_acls       = true
   ignore_public_acls      = true
-  block_public_policy     = false
-  restrict_public_buckets = false
+  block_public_policy     = true
+  restrict_public_buckets = true
 }
 
-# 4. Public read policy. Principal "*" grants read to anyone, but a Requester Pays
-# bucket rejects anonymous (unsigned) requests, so in practice only signed requests
-# that send x-amz-request-payer: requester succeed, and the caller pays.
-# Turning Requester Pays off would make this policy anonymous-public with CSA
-# paying egress: change both together or not at all.
-#
-# Only current versions are readable: no s3:GetObjectVersion / s3:ListBucketVersions.
-# If something is uploaded by mistake, deleting it must take it out of public view;
-# public version access would leave it readable by versionId.
+# 4. Bucket policy: HTTPS only. There is no public read grant: the bucket has been
+# private since 2026-12-17 (#580); access will be granted later through a separate
+# system. Requester Pays stays on, so any account later granted read access pays
+# for its own requests and transfer.
 resource "aws_s3_bucket_policy" "secid_data" {
   bucket = aws_s3_bucket.secid_data.id
-  # Publish the read grant only after Requester Pays is configured, so a failure
-  # between the two cannot leave the bucket anonymous-public. depends_on orders the
-  # API calls but cannot wait out AWS's propagation delay of several minutes: a
-  # from-scratch rebuild must be staged (README, "Rebuilding from scratch").
   depends_on = [
     aws_s3_bucket_public_access_block.secid_data,
     aws_s3_bucket_request_payment_configuration.secid_data,
@@ -103,19 +95,6 @@ resource "aws_s3_bucket_policy" "secid_data" {
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
-      {
-        Sid       = "AllowPublicRequesterPaysRead"
-        Effect    = "Allow"
-        Principal = "*"
-        Action = [
-          "s3:GetObject",
-          "s3:ListBucket"
-        ]
-        Resource = [
-          aws_s3_bucket.secid_data.arn,
-          "${aws_s3_bucket.secid_data.arn}/*"
-        ]
-      },
       {
         # TLS only: documents must not be readable or replaceable in transit.
         Sid       = "DenyInsecureTransport"

@@ -637,7 +637,7 @@ Loud failure on unknown versions is chosen over a plausible-looking answer becau
 ## ADR-017: Public S3 binary mirror with Account-Regional Namespaces and Requester-Pays for public government and open legal standards
 
 **Date:** 2026-11-12
-**Status:** Accepted
+**Status:** Accepted; amended 2026-12-17: the bucket is now private, with Requester Pays kept on (see the 2026-12-17 entry on the S3 binary mirror, #580).
 **Decision method:** Kurt Seifried's direction (2026-11-12), designed with Gemini, which built the bucket and opened #281. Gemini stopped on its usage quota before review; Claude took over as governing agent on 2026-11-13 and completed it. Review: Claude (own review) and OpenAI Codex (`gpt-6-astra`, cross-vendor, fresh context) on 2026-11-13. Codex's findings (1 P1, 5 P2, 2 P3) are dispositioned in PR #281: seven fixed; one (public access to old versions) declined, with the reason recorded below. Owner pinning was then added to meet CINO-Engineering DEC-035, and Codex rounds 2 and 3 reviewed the fixes and the pinning (findings and dispositions in PR #281). Where goals conflicted, the AI decided by the CINO goal order (safety and privacy first).
 
 **Context:**
@@ -1010,3 +1010,21 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 **Alternatives considered:**
 - **Keep `SecID-Data-disa.mil` public as the one exception,** so that DISA rule links keep resolving. Not chosen.
 - **Remove the DISA links from the registry in the same change.** Deferred.
+
+## 2026-12-17: The S3 binary mirror is private; Requester Pays stays on (amending ADR-017; #580)
+
+**Date:** 2026-12-17
+**Status:** Decided by Kurt (2026-12-17).
+
+**Decisions:**
+1. **The bucket `secid-data-502869771730-us-west-2-an` is private.** The bucket policy's public read grant (`s3:GetObject` and `s3:ListBucket` to `Principal: "*"`) is removed, and all four Block Public Access settings are on.
+2. **Requester Pays stays on,** so any account granted read access later pays for its own requests and transfer.
+3. **Everything else in ADR-017 stands:** the HTTPS-only deny, versioning, ownership controls, the lifecycle rule, the object layout and what may go in the bucket.
+
+**Consequences:**
+- The bucket follows the same rule as the `SecID-Data-*` repositories (the 2026-12-17 entry above): access will be granted later through a separate system.
+- A from-scratch rebuild no longer needs staging, because no public grant exists to go out before Requester Pays takes effect.
+
+**Alternatives considered:**
+- **Keep the bucket public with Requester Pays.** Not chosen.
+- **Turn Requester Pays off now that the bucket is private.** Not chosen: it costs nothing to keep, and it protects CSA's transfer bill if access is granted later.
