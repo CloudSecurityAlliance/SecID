@@ -207,24 +207,19 @@ secid:*                                       → All types
 
 This is intuitive (everyone knows what `*` means) and solves the discovery problem without a separate API. If someone doesn't know what's available, they can explore.
 
-## 11. Local-First Is a First-Class Mode
+## 11. Nothing Prevents Running It Yourself
 
-**The hosted resolver is a convenience. The corpus is the product.**
+**The hosted resolver is a convenience, not a dependency.**
 
-SecID is designed so that anyone can sync what it publishes (the registry and
-[SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links)) and run their own resolver — for privacy, for
-speed, for offline operation, or to layer private data on top of public. The content SecID gathers is available only
-internally for now. This is not a fallback for when the service is down; it is a
-supported, documented, equal way to use SecID. (Delivered in 3.0; the design choices that make it possible are being
-made now.)
+Nothing SecID builds should prevent someone from running their own resolver over what SecID publishes (the registry
+and [SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links)) — for privacy, for speed, for offline
+operation, or to layer private data on top of public. The formats are open files in Git, resolution is defined by the
+specification, and a reference self-hosted resolver exists
+([SecID-Server-API](https://github.com/CloudSecurityAlliance/SecID-Server-API)).
 
-Two things follow. The hosted service offers *basic* resolution — exact lookup, listing, wildcard exploration, metadata
-filters — and comprehensive search over content is what running your own gets you. That boundary is honest about cost,
-and it means an organization's queries need never leave its network. And CSA's own internal resolver, serving content
-we hold under agreement, is the same software pointed at different repositories — not a separate system.
-
-Sharding by region exists partly to serve this: nobody should have to sync the world to use their own jurisdiction.
-It is a 2.0 decision made for a 3.0 reason, which is why it belongs in the principles rather than in a roadmap entry.
+A self-hosted product with sync, caching and local search is possible, but it is a product, not a goal
+(2026-12-17, #588). The principle is the design rule: no choice should make it impossible. The content SecID gathers
+is available only internally for now.
 
 ## 12. Verifiable, Not Merely Asserted
 

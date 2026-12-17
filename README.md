@@ -510,11 +510,11 @@ SecID is built across multiple repositories under the [CloudSecurityAlliance](ht
 | **[SecID-Client-SDK](https://github.com/CloudSecurityAlliance/SecID-Client-SDK)** | Client libraries + AI instructions (Python, TypeScript, Go) |
 | **[SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links)** | **Public.** Created 2026-12-17. SecID's public index: every identifier each provider has issued (CSV, `id,link`), and rules for sources too large or fast-changing to list (CVE, GHSA, OSV). Pointers only, no content: the content stays in the private `SecID-Data-*` repositories. Layout mirrors the registry. Design: #584. |
 | **[SecID-Data-disa.mil](https://github.com/CloudSecurityAlliance-DataSets/SecID-Data-disa.mil)** | **Private** (since 2026-12-17). DISA STIG/SRG content (document-releases and rules), ingested quarterly. The first SecID 2.0 data repository; it sets the standard data-repo layout (`ADR-014`). |
-| **SecID-Data-\*** | Extracted security content, **all private** (2026-12-17); access will be granted later through a separate system. Sharded into dedicated repositories for major anchor authorities (`SecID-Data-nist.gov`, `SecID-Data-cisa.gov`, `SecID-Data-fedramp.gov`, `SecID-Data-cloudsecurityalliance.org`, `SecID-Data-mitre.org`, `SecID-Data-owasp.org`), major national/supranational jurisdictions (`SecID-Data-europa.eu`, `SecID-Data-gov`, `SecID-Data-ca`, `SecID-Data-jp`, `SecID-Data-uk`, `SecID-Data-de`, `SecID-Data-au`, `SecID-Data-sg`, `SecID-Data-in`, `SecID-Data-cn`), the shared `SecID-Data` repository (`<50 MB` domains), and defensive upstream mirror forks (`SecID-Data-cvelistV5`, `SecID-Data-advisory-database`, `SecID-Data-vulnrichment`, `SecID-Data-attack-stix-data`, etc.). See [DATA-HOSTING-RULES.md §3](docs/reference/DATA-HOSTING-RULES.md#3-canonical-list-of-separate-secid-data--repositories) for the complete list of all 28 repositories and their tracking issues (`#238`–`#272`). |
+| **SecID-Data-\*** | Extracted security content, **all private** (2026-12-17); access will be granted later through a separate system. Sharded into dedicated repositories for major anchor authorities (`SecID-Data-nist.gov`, `SecID-Data-cisa.gov`, `SecID-Data-fedramp.gov`, `SecID-Data-cloudsecurityalliance.org`, `SecID-Data-mitre.org`, `SecID-Data-owasp.org`), major national/supranational jurisdictions (`SecID-Data-europa.eu`, `SecID-Data-gov`, `SecID-Data-ca`, `SecID-Data-jp`, `SecID-Data-uk`, `SecID-Data-de`, `SecID-Data-au`, `SecID-Data-sg`, `SecID-Data-in`, `SecID-Data-cn`), the shared `SecID-Data` repository (`<50 MB` domains) (defensive upstream mirror forks were dropped: upstreams on GitHub are pointed at, not forked). See [DATA-HOSTING-RULES.md §3](docs/reference/DATA-HOSTING-RULES.md#3-canonical-list-of-separate-secid-data--repositories) for the complete list of all 28 repositories and their tracking issues (`#238`–`#272`). |
 
-From 3.0, content that CSA holds under agreement but may not redistribute — ISO standards and similar — lives in
+Content that CSA holds under agreement but may not redistribute — ISO standards and similar — lives in
 identically-named private repositories under
-[CloudSecurityAlliance-Internal](https://github.com/CloudSecurityAlliance-Internal), served by an internal resolver.
+[CloudSecurityAlliance-Internal](https://github.com/CloudSecurityAlliance-Internal), for internal use.
 Visibility is an organization property rather than a naming convention, so the same shard rule and tooling apply to
 both. See [ROADMAP.md](ROADMAP.md) for what SecID 2.0 sets out to accomplish.
 
@@ -533,14 +533,14 @@ both. See [ROADMAP.md](ROADMAP.md) for what SecID 2.0 sets out to accomplish.
 
 ## Current Status
 
-**Version 1.0 — Live (April 2026). Versions 2.0 and 3.0 — in design.**
+**Version 1.0 — Live (April 2026). Version 2.0 — in design.**
 
 Three versions, three questions: **1.0** answers *where is it* — grammar, registry, URL resolution, shipped.
 [**2.0**](ROADMAP.md#secid-20-content-and-the-tools-that-produce-it) answers *what is it* — the content itself, gathered and
 structured, and the toolchain that produces and verifies it. Every identifier is public in
 [SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links); the content is available only internally for now,
-and we are looking at how to provide it more publicly. [**3.0**](ROADMAP.md#secid-30-run-it-yourself) answers *can I run it myself* — sync, caching,
-comprehensive local search, and private/internal deployment.
+and we are looking at how to provide it more publicly. Running SecID yourself (formerly 3.0) is a
+[possible product](ROADMAP.md#possible-product-run-it-yourself-formerly-secid-30), not a goal. [GOALS.md](GOALS.md) states SecID's goal as four levels: link everything; rules and guidance for getting a copy; rules and guidance for processing it; processed copies of everything, as far as possible.
 
 The identifier grammar, type list, and registry format are stable. The resolver is live at [secid.cloudsecurityalliance.org](https://secid.cloudsecurityalliance.org/). Feedback and contributions still welcome via [GitHub Issues](https://github.com/CloudSecurityAlliance/SecID/issues) — the spec is frozen for v1.0, but the registry grows continuously and post-1.0 layers are under active design.
 

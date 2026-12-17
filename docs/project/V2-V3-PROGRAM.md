@@ -5,7 +5,10 @@ Nothing here is a commitment to a date; this exists so that work already thought
 
 - **1.0** — *Where is it?* Grammar, registry, URL resolution. **Shipped.**
 - **2.0** — *What is it?* The content itself, and the tooling that produces it.
-- **3.0** — *Can I run it myself?* Sync, caching, comprehensive local search, private deployment.
+- **3.0** — *Can I run it myself?* Sync, caching, comprehensive local search, private deployment. **No longer a goal
+  (2026-12-17, #588):** a possible product. Its items below are kept as design notes, not commitments.
+
+[GOALS.md](GOALS.md) states SecID's goal as four levels: link everything; rules and guidance for getting a copy; rules and guidance for processing it; processed copies of everything, as far as possible.
 
 Detail for research items lives in [TODO.md](TODO.md); decisions live in [DECISIONS.md](../../DECISIONS.md);
 outcomes live in [GOALS.md](../../GOALS.md) and [ROADMAP.md](../../ROADMAP.md).

@@ -6,7 +6,7 @@ SecID is foundational infrastructure that makes every other piece of CSA's secur
 
 ## What SecID offers
 
-SecID's goal is to cover everything in security and the security-adjacent fields ([GOALS.md, Scope](GOALS.md#scope-everything)).
+SecID's goal is to list and link everything security-related and make it easy for AI to use, covering everything in security and the security-adjacent fields ([GOALS.md](GOALS.md#alongside-all-four-expand-what-we-know-about-scope)).
 
 **Public now:**
 

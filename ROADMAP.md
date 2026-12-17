@@ -109,7 +109,7 @@ AI agents accelerate adoption because they can consume SecID immediately without
 We're building this in layers:
 - **v1.0**: URL resolution + descriptions (where to find it, what it is) — **shipped**
 - **v2.0**: The content itself — gathered, structured and verified — plus the tooling that produces it. Every identifier is public in SecID-Links; the content is available only internally for now
-- **v3.0**: Run it yourself — sync, caching, comprehensive local search, private/internal deployment
+- **Run it yourself** (sync, caching, local search, private deployment; formerly v3.0): no longer a goal, a possible product ([below](#possible-product-run-it-yourself-formerly-secid-30))
 - **Future**: Relationships and overlays (connections and enrichment)
 
 ## SecID 2.0 and 3.0
@@ -120,10 +120,10 @@ Three versions, three questions:
 |---|---|---|
 | **1.0** | *Where is it?* — grammar, registry, URL resolution | **Shipped** |
 | **2.0** | *What is it?* — the content itself, and the tooling that produces it | In design |
-| **3.0** | *Can I run it myself?* — sync, cache, comprehensive local search, private deployment | Planned |
+| **3.0** | *Can I run it myself?* — sync, cache, comprehensive local search, private deployment | **Not a goal** (2026-12-17): a possible product |
 
-Each is useful on its own. 2.0 is worth having even if nobody ever runs a local resolver; 3.0 is what makes 2.0
-practical at scale, private, and fast.
+[GOALS.md](GOALS.md) states SecID's goal as four levels: link everything; rules and guidance for getting a copy; rules and guidance for processing it; processed copies of everything, as far as possible. Version numbers are release labels: 1.0 delivered level 1, and 2.0 covers levels 2 to 4. Running SecID
+yourself is a possible product built on those levels, not a goal of its own (2026-12-17, #588).
 
 Both documents below state **what** we want to accomplish. Neither states how to build it — the lifecycle and
 publishing model are open questions to be answered empirically (see [docs/project/TODO.md](docs/project/TODO.md)).
@@ -243,9 +243,12 @@ order of yield:
    reach.
 4. **Demand signal.** Recorded misses — someone looked for this and found nothing. Lowest volume, highest precision.
 
-## SecID 3.0: Run It Yourself
+## Possible product: run it yourself (formerly SecID 3.0)
 
-**Everything in 2.0 assumes a hosted resolver. 3.0 removes that assumption.**
+**Status (2026-12-17, #588): no longer a goal.** Running SecID yourself is a possible product built on the goals in
+[GOALS.md](GOALS.md), not a commitment. The design notes below are kept for when it is considered.
+
+**Everything in 2.0 assumes a hosted resolver. A self-hosted product would remove that assumption.**
 
 The hosted service stays what it is: cheap, fast, free, and deliberately basic — exact resolution, namespace and prefix
 listing, wildcard exploration, metadata filters. All key lookups, all things KV is good at.
@@ -271,7 +274,7 @@ Content CSA holds under agreement but may not redistribute lives in identically-
 `CloudSecurityAlliance-Internal`, served by an internal resolver. Visibility is an **organization** property, not a
 naming convention, so the same shard rule and the same tooling apply to public and private alike.
 
-That is what makes the internal tier cheap: it is not a second system. It is the local resolver from 3.0, pointed at
+That is what makes the internal tier cheap: it is not a second system. It is the local resolver, pointed at
 different repositories. Build the local resolver well and the private tier follows.
 
 ### Keeping the demand signal
