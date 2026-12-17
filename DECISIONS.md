@@ -1004,12 +1004,12 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 
 **Consequences:**
 - The 2026-11-06 zero-egress serving through `raw.githubusercontent.com` is not in effect.
-- The existing links from `registry/control/mil/disa.json` into `SecID-Data-disa.mil` no longer resolve for the public. Kurt chose to make the repository private straight away and leave those links in place for now.
+- The existing links from `registry/control/mil/disa.json` into `SecID-Data-disa.mil` no longer resolve for the public. Kurt chose to make the repository private straight away and leave those links in place for now. Later the same day (#582) Kurt chose to repoint them: each DISA rule now resolves to its document's official DISA download, and `scripts/sync-disa-stigs.py` generates it that way. The repository also moved to `CloudSecurityAlliance-DataSets`.
 - Registry entries keep pointing at the publishers' own URLs.
 
 **Alternatives considered:**
 - **Keep `SecID-Data-disa.mil` public as the one exception,** so that DISA rule links keep resolving. Not chosen.
-- **Remove the DISA links from the registry in the same change.** Deferred.
+- **Remove the DISA links from the registry in the same change.** Deferred, then done in #582 by pointing rules at the official download.
 
 ## 2026-12-17: The S3 binary mirror is private; Requester Pays stays on (amending ADR-017; #580)
 
