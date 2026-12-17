@@ -4,9 +4,38 @@ What SecID is trying to achieve and how we'll know if it worked.
 
 ## Vision / North Star
 
-SecID is the universal address book for security knowledge. Every meaningful artifact in the security ecosystem — a CVE, a CWE weakness, an ATT&CK technique, a NIST control, a regulation, a vendor advisory — has a single canonical reference that humans can read, AI agents can parse, and resolvers can convert to authoritative URLs. The fragmentation of security knowledge across dozens of databases, identifier formats, and APIs becomes navigable rather than blocking. The grammar is stable, the registry covers everything an analyst would reasonably reference, and federation lets organizations contribute their own data without a central gatekeeper.
+SecID is the universal address book for security knowledge. Every meaningful artifact in the security ecosystem — a CVE, a CWE weakness, an ATT&CK technique, a NIST control, a regulation, a vendor advisory — has a single canonical reference that humans can read, AI agents can parse, and resolvers can convert to authoritative URLs. The fragmentation of security knowledge across dozens of databases, identifier formats, and APIs becomes navigable rather than blocking. The grammar is stable, the registry aims to cover everything (see [Scope](#scope-everything)), and federation lets organizations contribute their own data without a central gatekeeper.
 
-With SecID 2.0 the handle stops being only an address. Where licensing permits, resolving a SecID returns the content itself — structured, attributed, citable at the item level. Where licensing does not permit, it returns an honest account of how to obtain the material and what it will cost. Either way the answer is complete. With SecID 3.0 that corpus becomes something anyone can sync and run themselves — for privacy, for speed, or to layer their own private data alongside the public record.
+Every identifier is public. The registry says what each source is and how its identifiers are shaped, and [SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links) lists every identifier each provider has issued, with its link or the rule that builds it. SecID also gathers and structures the content behind the identifiers. That content is available only internally for now; we are looking at how to provide it more publicly. With SecID 3.0, what is public (the registry and SecID-Links) becomes something anyone can sync and run themselves — for privacy, for speed, or to layer their own private data alongside the public record.
+
+## Scope: everything
+
+**SecID's goal is to label and point to all security knowledge, and all knowledge in the security-adjacent fields:
+every publisher, worldwide, in any language, current and historical.** An expired certificate, a withdrawn standard
+or an abandoned catalogue is still worth finding, so nothing leaves scope by ageing.
+
+The fields — security, privacy, AI risk and governance, and the adjacent fields from compliance and assurance to
+post-quantum migration — and the test for any single case are in
+[CLASSIFY.md, Step 0](docs/guides/CLASSIFY.md#step-0-is-it-in-scope). The kinds of artifact SecID sets out to cover:
+
+| Family | Kinds |
+|---|---|
+| Law and policy | Laws, regulations, directives, executive orders, government policy and guidance, regulator decisions |
+| Standards and controls | International and national standards, frameworks, benchmarks and baselines, every vendor's set of controls, cloud provider policies and rules, assessment questionnaires |
+| Threats | Tactics, techniques and procedures, threat actors, malware families, campaigns, detection-rule sets |
+| Vulnerabilities | CVE and other advisories, weaknesses, exploited-vulnerability lists, disclosure programs |
+| Products and assurance | Security certifications of products and services (cryptographic modules, Common Criteria, cloud authorizations, attestations), product security features, vendors and products |
+| People and skills | Training courses, professional certifications, skills frameworks, curricula |
+| Methods | Scoring, risk and threat-modelling methods, AI evaluations and benchmarks |
+| Incidents | Incident reports, breach notifications, AI incidents |
+| Research and reference | Papers, books, specifications, RFCs, glossaries, datasets |
+
+Three questions stay separate, so that none of them narrows the others:
+
+- **In scope?** Would a security or security-adjacent practitioner get value from finding it? Default to yes.
+- **Registerable?** Is there an issuer, and can its identifiers be listed or matched by a discriminating pattern?
+  Something can be in scope and not yet registerable; it waits for its identifier space, not for a scope decision.
+- **Held?** Whether SecID gathers the content is decided per source, and never limits what SecID points to.
 
 ## Near-term goals (now → 2026-Q3)
 
@@ -35,8 +64,12 @@ Three versions, three questions: **1.0** asks *where is it* (shipped), **2.0** a
   already provides that (clean data on GitHub, whose history keeps every version), SecID points at it. Where it
   doesn't, SecID hosts structured Markdown or JSON, never raw downloads (DATA-HOSTING-RULES.md, Purpose; Kurt,
   2026-12-13).
-- **A SecID returns the content, not just a link.** Where redistribution is permitted, resolution yields structured,
-  attributed text addressable at the subpath level — an article, a control, a term — rather than a URL to a PDF.
+- **Every identifier is public.** [SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links) lists every
+  identifier each provider has issued, each with its link or the rule that builds it; sources too large or fast-changing
+  to list (CVE, GHSA, OSV) are covered by rules. An identifier stays listed after its provider withdraws it.
+- **The content behind each identifier is gathered and structured,** addressable at the subpath level — an article, a
+  control, a term — rather than a URL to a PDF. That content is available only internally for now; we are looking at
+  how to provide it more publicly.
 - **What we cannot serve, we explain.** Licensed and restricted material carries metadata, acquisition instructions,
   and an access or purchase route. A source we may not redistribute is a documented state, never a silent gap.
 - **Acquisition is recorded knowledge.** Whether a source needs a browser, an account, or in-country access; how fast
@@ -68,7 +101,7 @@ Public structured text (`.json`, `.md`, `.csv`, `.yaml`) is served directly from
 
 ## SecID 3.0 goals — run it yourself
 
-Everything in 2.0 assumes a hosted resolver. 3.0 removes that assumption.
+Everything in 2.0 assumes a hosted resolver. 3.0 removes that assumption. What anyone can sync today is what is public: the registry and SecID-Links.
 
 - **Sync what you need, not everything.** Clone the regions you care about plus the global bodies. Nobody should have
   to sync the world to work in their own jurisdiction.
@@ -104,7 +137,8 @@ Concrete, observable signals that the project worked:
 | Compliance test suite | Used by at least one non-CSA resolver implementation |
 | Stable spec | Zero breaking changes to the v1.0 grammar after 2027-Q1 |
 | Relationship + Enrichment layers | First production consumer outside CSA itself |
-| Content served, not just linked | Every document-bearing namespace either serves structured content or states why it cannot |
+| Identifiers public | Every source that can be listed has its identifiers in SecID-Links; every other source has a rule |
+| Content gathered, not just linked | Every document-bearing source has its content gathered and structured, or a stated reason why not |
 | Jurisdictional coverage | Every country with a national cyber authority has it registered; Africa, Latin America, and the Middle East no longer under-represented |
 | Verified extraction | Contributed extractions pass conformance automatically; every stored extraction is labelled `reproduced` or `attested` |
 | Dataset consolidation | The one-off dataset repositories are retired or have a documented disposition |
@@ -141,4 +175,4 @@ Following the CINO project goals template, organized by who benefits and what th
 
 - **Stability of v1.0.** Anyone investing in SecID tooling needs confidence the grammar won't change. The spec is frozen for v1.0.
 - **Federation-ready protocol.** No single organization, including CSA, has to be the single source of truth at scale.
-- **Open licensing.** CC0 on the spec, registry, and reference implementations means no licensing friction for any consumer.
+- **Open licensing.** CC0 on the spec, registry, SecID-Links, and reference implementations means no licensing friction for any consumer.

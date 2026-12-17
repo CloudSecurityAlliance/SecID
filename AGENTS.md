@@ -23,7 +23,7 @@ Examples:
 
 The resolver is live at secid.cloudsecurityalliance.org with 2,298 namespaces across 10 types. The grammar, type list, and registry format are frozen for v1.0. Post-1.0 work continues on the Relationship Data Layer and Data Enrichment Layer (parallel research tracks).
 
-**SecID 2.0 and 3.0 are in design.** v1.0 answers *where is it*. v2.0 answers *what is it* — the content itself where licensing permits, plus the toolchain that produces and verifies it. v3.0 answers *can I run it myself* — sync, caching, comprehensive local search, and the private/internal resolver. Crucially for registry work: **neither adds anything to the registry format.** The registry keeps holding identity, resolution, and disambiguation, and refers out to separate `SecID-Data-*` repositories (ADR-010).
+**SecID 2.0 and 3.0 are in design.** v1.0 answers *where is it*. v2.0 answers *what is it* — the content itself, gathered and structured (available only internally for now), plus the toolchain that produces and verifies it. Every identifier is public in SecID-Links. v3.0 answers *can I run it myself* — sync, caching, comprehensive local search, and the private/internal resolver. Crucially for registry work: **neither adds anything to the registry format.** The registry keeps holding identity, resolution, and disambiguation, and refers out to separate `SecID-Data-*` repositories (ADR-010).
 
 See ROADMAP.md ("SecID 2.0 and 3.0") for goals, GOALS.md for outcomes, and DECISIONS.md ADR-010/011/012 for the decisions and their rejected alternatives.
 
