@@ -536,9 +536,10 @@ both. See [ROADMAP.md](ROADMAP.md) for what SecID 2.0 sets out to accomplish.
 **Version 1.0 — Live (April 2026). Versions 2.0 and 3.0 — in design.**
 
 Three versions, three questions: **1.0** answers *where is it* — grammar, registry, URL resolution, shipped.
-[**2.0**](ROADMAP.md#secid-20-content-and-the-tools-that-produce-it) answers *what is it* — the content itself where
-licensing permits, an honest account of how to obtain it where it does not, and the toolchain that produces and
-verifies both. [**3.0**](ROADMAP.md#secid-30-run-it-yourself) answers *can I run it myself* — sync, caching,
+[**2.0**](ROADMAP.md#secid-20-content-and-the-tools-that-produce-it) answers *what is it* — the content itself, gathered and
+structured, and the toolchain that produces and verifies it. Every identifier is public in
+[SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links); the content is available only internally for now,
+and we are looking at how to provide it more publicly. [**3.0**](ROADMAP.md#secid-30-run-it-yourself) answers *can I run it myself* — sync, caching,
 comprehensive local search, and private/internal deployment.
 
 The identifier grammar, type list, and registry format are stable. The resolver is live at [secid.cloudsecurityalliance.org](https://secid.cloudsecurityalliance.org/). Feedback and contributions still welcome via [GitHub Issues](https://github.com/CloudSecurityAlliance/SecID/issues) — the spec is frozen for v1.0, but the registry grows continuously and post-1.0 layers are under active design.

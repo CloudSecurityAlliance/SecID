@@ -211,8 +211,10 @@ This is intuitive (everyone knows what `*` means) and solves the discovery probl
 
 **The hosted resolver is a convenience. The corpus is the product.**
 
-SecID is designed so that anyone can sync its data and run their own resolver — for privacy, for speed, for offline
-operation, or to layer private data on top of public. This is not a fallback for when the service is down; it is a
+SecID is designed so that anyone can sync what it publishes (the registry and
+[SecID-Links](https://github.com/CloudSecurityAlliance/SecID-Links)) and run their own resolver — for privacy, for
+speed, for offline operation, or to layer private data on top of public. The content SecID gathers is available only
+internally for now. This is not a fallback for when the service is down; it is a
 supported, documented, equal way to use SecID. (Delivered in 3.0; the design choices that make it possible are being
 made now.)
 

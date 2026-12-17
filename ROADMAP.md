@@ -89,7 +89,7 @@ SecID changes this. When you have a SecID, you can:
 
 1. **Find it** - Get the URL or search instructions
 2. **Understand it** - Read a description of what it is
-3. **Read it** - Get the actual content (where licensing permits)
+3. **Read it** - Get the actual content (gathered by SecID; internal only for now)
 4. **Interpret it** - Understand what the fields mean
 5. **Use it** - Know what to do with this data
 6. **Connect it** - See related concepts, mitigations, and examples
@@ -108,7 +108,7 @@ AI agents accelerate adoption because they can consume SecID immediately without
 
 We're building this in layers:
 - **v1.0**: URL resolution + descriptions (where to find it, what it is) — **shipped**
-- **v2.0**: The content itself, where licensing permits — plus the tooling that produces and verifies it
+- **v2.0**: The content itself — gathered, structured and verified — plus the tooling that produces it. Every identifier is public in SecID-Links; the content is available only internally for now
 - **v3.0**: Run it yourself — sync, caching, comprehensive local search, private/internal deployment
 - **Future**: Relationships and overlays (connections and enrichment)
 
@@ -132,9 +132,8 @@ publishing model are open questions to be answered empirically (see [docs/projec
 
 **v1.0 hands you an address. v2.0 hands you the thing.**
 
-Where licensing permits, resolving a SecID returns the actual text — structured, attributed, citable at the item
-level. Where licensing does not permit, it returns an honest account of how to obtain the material and what that will
-take. And for a source the publisher already hosts well — CVE, ATT&CK STIX — the complete and correct answer stays
+SecID gathers the actual text — structured, attributed, citable at the item level — and records, for material it
+cannot obtain, an honest account of how to obtain it and what that will take. SecID also gathers and structures the content behind the identifiers. That content is available only internally for now; we are looking at how to provide it more publicly. And for a source the publisher already hosts well — CVE, ATT&CK STIX — the complete and correct answer stays
 "here is where it lives," with SecID shipping no copy at all.
 
 Getting there means three things: somewhere to put the content, tooling to produce it, and the content itself.
@@ -339,7 +338,7 @@ A SecID isn't just an identifier - it's a handle that gives you everything you n
 
 1. **Find it** - URL or search instructions
 2. **Understand it** - Description of what it is
-3. **Read it** - Actual content (where licensing permits)
+3. **Read it** - Actual content (gathered by SecID; internal only for now)
 4. **Interpret it** - Schema, guidance on what fields mean
 5. **Use it** - Instructions on what to do with this data
 6. **Connect it** - Related concepts, mitigations, examples
@@ -498,7 +497,7 @@ Return where to find it and what it is:
 
 ### Phase 2: Raw Content (v1.x)
 
-Add actual content where licensing permits:
+Add actual content (gathered by SecID; available only internally for now):
 
 ```json
 {
