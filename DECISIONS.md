@@ -1053,3 +1053,19 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **A default link rule, with blank meaning "use the default".** Rejected in favour of explicit links, so that an empty link can mark a gap.
 - **Append in the order found instead of sorting.** Not chosen: a list could then not be rebuilt from scratch and compared.
 
+## 2026-12-17: Scope is everything; the identifiers are public, the content internal for now (#586)
+
+**Date:** 2026-12-17
+**Status:** Decided by Kurt (2026-12-17).
+
+**Context:** The top-level documents promised that resolving a SecID would return the content "where licensing permits", and described scope as what an analyst would reasonably reference. Both predate the decisions above that make the data repositories private and the identifiers public.
+
+**Decisions:**
+1. **SecID's goal is to cover everything** in security and the security-adjacent fields: every publisher, worldwide, in any language, current and historical. The commitment and the kinds of artifact are stated in [GOALS.md](GOALS.md#scope-everything), not in a separate scope document; [CLASSIFY.md](docs/guides/CLASSIFY.md#step-0-is-it-in-scope) keeps the fields and the test for single cases.
+2. **What SecID offers is stated publicly in [BUSINESS-CASE.md](BUSINESS-CASE.md):** the registry, the identifiers and their links (SecID-Links), the resolver and the software are public; the content SecID gathers is available only internally for now, and how to provide it more publicly is being looked at.
+3. **SecID-Links carries identifiers and links or rules only:** no dates, statuses or counts. An identifier its provider withdraws or lets expire stays listed, unmarked. This amends decision 8 of the entry above: an identifier that matches the regex but is not listed is flagged as not in the list, with no generation date published.
+
+**Alternatives considered:**
+- **A separate `SCOPE.md`.** Not chosen: scope is a goal, and a second document would drift from GOALS.md.
+- **Keep the promise to return content where licensing permits.** Rejected: it no longer describes what SecID does.
+

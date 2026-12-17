@@ -472,7 +472,7 @@ Being explicit about scope helps set expectations. SecID is deliberately limited
 | **Not a vulnerability disclosure program** | CVE, vendors, and coordinated disclosure programs handle this. SecID references their work. |
 | **Not an authority on severity or truth** | CVSS scores, exploitability assessments, and validity judgments are the domain of NVD, vendors, and security researchers. SecID points to their assessments without adjudicating. |
 | **Not a replacement for CVE/CWE/ATT&CK/NIST** | These are authoritative within their domains. SecID is a coordination layer that makes them easier to reference together. |
-| **Not a universal content mirror** | Licensing, copyright, and data ownership vary. SecID 2.0 serves content where redistribution is permitted and documents how to obtain it where it is not — but it never mirrors a source the publisher already hosts authoritatively (CVE, ATT&CK), and it does not copy what it has no right to copy. |
+| **Not a universal content mirror** | Licensing, copyright, and data ownership vary. SecID 2.0 gathers content (available only internally for now) and documents how to obtain what it cannot gather — but it never mirrors a source the publisher already hosts authoritatively (CVE, ATT&CK), and it does not copy what it has no right to copy. |
 | **Not a policy engine** | "Should we patch this?" is a business decision. SecID helps you find the information; it doesn't make the call. |
 | **Not a knowledge graph (yet)** | Relationships and enrichment are future layers, deliberately deferred until we understand real usage patterns. |
 

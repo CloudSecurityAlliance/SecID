@@ -142,7 +142,7 @@ Getting there means three things: somewhere to put the content, tooling to produ
 
 | Goal | Meaning |
 |---|---|
-| **Serve content, not just links** | Where redistribution is permitted, a SecID resolves to real text — structured, attributed, addressable at the subpath level |
+| **Gather content, not just links** | The real text behind each SecID is gathered and structured, attributed and addressable at the subpath level. It is available only internally for now; we are looking at how to provide it more publicly |
 | **Say honestly what we cannot serve** | Licensed and restricted material carries metadata, acquisition instructions, and an access or purchase route — never silence |
 | **Make acquisition legible** | Access constraints, volatility, and redistribution status become recorded facts rather than tribal knowledge |
 | **Build tools that build extractors** | The deliverable is the toolchain, not a pile of one-off scripts. Most sources are extracted once and never again; the tooling is what makes the next one cheap |
