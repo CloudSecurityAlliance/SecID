@@ -1111,6 +1111,8 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 6. **Git holds definitions, tools, judgments and processed output; S3 holds raw originals, bulk exports and large intermediates,** each linked to git by hash. Unchanged from ADR-014 and the raw-store rules; stated here because the tools now live beside the data.
 7. **A document that does not fit its family profile is flagged,** for the model or a person. New evidence reopens a family's decision.
 
+**Amended 2026-12-21 (Kurt):** the tasting is done by a frontier model (Claude or Codex), because classifying documents proved too hard for the models that run locally. It needs only a small sample. It also looks the kind of document up on the web (its Wikipedia article and the publisher's own page) and writes a **"what it is" description**: what the documents are, who issues them, what force they have, and how they differ from neighbouring families. Every data set needs that description anyway. It goes in the family's `SOURCE.md`, whose YAML header also carries a machine-readable **`caveats:`** list: known gaps and gotchas, each with what, effect, workaround and tracking issue. First instance: SecID-Data-gov `families/executive-orders/SOURCE.md` (whether each order is still in force is not known). Bulk per-document model runs stay out of scope; software assigns the SecIDs.
+
 **Alternatives considered:**
 - **One generic pipeline for every document.** Rejected: it re-derives per document what one family profile states once, at lower accuracy, and leaves the 95% bar out of reach for structured fields.
 - **Family definitions in the shared tools repository.** Rejected: a family belongs to its source, changes with it, and should be read beside that source's `SCOPE.md` and data.
