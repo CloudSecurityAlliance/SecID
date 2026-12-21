@@ -20038,6 +20038,38 @@
         },
         {
           "patterns": [
+            "^SA-(?:03\\(02\\)\\((?:a\\)\\[(?:01\\]|02\\]|03\\])|b\\))|17(?:a\\.\\[(?:01\\]|02\\])|b\\.\\[(?:01\\]|02\\])|c\\.\\[(?:01\\]|02\\])))$"
+          ],
+          "description": "Assessment objective in the form of NIST's spreadsheet, Rev. 5 (e.g. SA-03(02)(a)[01])",
+          "weight": 100,
+          "data": {
+            "type": "assessment_objective",
+            "lookup_table": {
+              "SA-03(02)(a)[01]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=456",
+              "SA-03(02)(a)[02]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=456",
+              "SA-03(02)(a)[03]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=456",
+              "SA-03(02)(b)": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=456",
+              "SA-17a.[01]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=521",
+              "SA-17a.[02]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=521",
+              "SA-17b.[01]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=521",
+              "SA-17b.[02]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=521",
+              "SA-17c.[01]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=521",
+              "SA-17c.[02]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=521"
+            },
+            "examples": [
+              {
+                "input": "SA-03(02)(a)[01]",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=456"
+              },
+              {
+                "input": "SA-17c.[02]",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=521"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
             "^(?:AC-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|02(?:a\\.|d\\.(?:03)?|f\\.|h\\.|i\\.|k\\.|l\\.)|03\\((?:03\\)\\((?:a\\)|b\\))|15\\)\\((?:a\\)|b\\)))|04\\((?:08\\)\\(a\\)|29\\)\\(b\\))|06\\(01\\)\\(a\\)|08c\\.|14b\\.|16(?:a\\.|b\\.|c\\.|f\\.)|17(?:a\\.|\\(04\\)\\(a\\))|18a\\.|19(?:a\\.|\\(04\\)\\(b\\)(?:\\(04\\))?)|20a\\.|22d\\.)|AT-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|02(?:a\\.(?:01|02)?|c\\.)|03(?:a\\.(?:01|02)?|b\\.)|04a\\.)|AU-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|02c\\.|07(?:a\\.|b\\.)|13b\\.|14(?:a\\.|b\\.))|CA-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|02(?:b\\.(?:03)?|d\\.)|03b\\.|06c\\.|07(?:b\\.|g\\.)|09b\\.)|CM-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|02(?:a\\.|b\\.)|03(?:b\\.|f\\.|g\\.)|05\\(05\\)\\((?:a\\)|b\\))|06(?:c\\.|d\\.)|07(?:b\\.|\\((?:01\\)\\(b\\)|08\\)\\(b\\)))|08(?:a\\.|\\(03\\)\\((?:a\\)|b\\)))|09(?:a\\.|b\\.|c\\.|e\\.)|12(?:a\\.|b\\.|c\\.))|CP-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|02(?:a\\.(?:02|03|07)?|b\\.|e\\.|f\\.|g\\.|h\\.)|03(?:a\\.|b\\.)|04a\\.|06a\\.|07b\\.|08\\((?:01\\)\\(a\\)|04\\)\\((?:a\\)|c\\)))|09d\\.)|IA-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|03\\(03\\)\\(a\\)|05(?:h\\.|\\(02\\)\\((?:a\\)|b\\)))|08\\(02\\)\\(b\\)|12c\\.)|IR-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|02(?:a\\.|b\\.)|03\\(03\\)\\((?:a\\)|b\\)|c\\))|04(?:a\\.|c\\.|d\\.)|08(?:a\\.|b\\.|d\\.|e\\.))|MA-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|02(?:a\\.|b\\.|\\(02\\)\\((?:a\\)|b\\)))|03a\\.|04(?:a\\.|b\\.|e\\.|\\((?:01\\)\\((?:a\\)|b\\))|03\\)\\((?:a\\)|b\\))|04\\)\\(b\\)))|05(?:a\\.|\\((?:01\\)\\(a\\)|04\\)\\(b\\))))|MP-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|04a\\.|05(?:a\\.|d\\.)|06a\\.|08(?:a\\.|b\\.))|PE-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|02a\\.|03(?:a\\.|d\\.|e\\.|g\\.)|06(?:b\\.|c\\.)|13\\(02\\)\\(a\\)|16a\\.)|PL-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|02(?:a\\.(?:01|02|03|04|05|06|07|08|09|10|11|12|13|14|15)?|b\\.|d\\.|e\\.)|04a\\.|08(?:a\\.(?:03|04)?|c\\.|\\(01\\)\\((?:a\\)|b\\))))|PM-(?:01(?:a\\.(?:01|02)?|b\\.|c\\.)|03(?:a\\.|b\\.|c\\.)|04(?:a\\.(?:01|02|03)?|b\\.)|09a\\.|10a\\.|11(?:a\\.|b\\.)|14(?:a\\.(?:01|02)?|b\\.)|15(?:a\\.|b\\.|c\\.)|17(?:a\\.|b\\.)|18(?:a\\.(?:01|02|03|04)?|b\\.)|20(?:a\\.|b\\.|\\(01\\)\\((?:a\\)|b\\)|c\\)))|21a\\.(?:01|02)|22(?:a\\.|b\\.|c\\.|d\\.)|25(?:a\\.|b\\.|c\\.|d\\.)|26(?:a\\.|c\\.)|27a\\.02|28a\\.(?:01|02|03)?|29(?:a\\.|b\\.)|30a\\.|31(?:b\\.|d\\.|e\\.|f\\.))|PS-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|03b\\.|06c\\.)|PT-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|03(?:b\\.|d\\.)|05a\\.|06a\\.|07\\(01\\)\\((?:a\\)|c\\))|08(?:b\\.|e\\.))|RA-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|03a\\.|05a\\.|08b\\.|10a\\.)|SA-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|02(?:a\\.|b\\.|c\\.)|03(?:a\\.|b\\.|c\\.|d\\.|\\(02\\)a\\.)|04(?:a\\.|c\\.|d\\.|e\\.|f\\.|h\\.)|05(?:a\\.(?:01|02|03)?|b\\.(?:01|02|03)?|c\\.)|09(?:a\\.|b\\.)|10(?:b\\.|d\\.|e\\.)|11(?:a\\.|c\\.|\\((?:02\\)\\((?:a\\)|b\\)|c\\)|d\\))|03\\)\\(a\\)|05\\)\\(a\\)))|15(?:a\\.(?:01|02|03)?|b\\.|\\(03\\)\\(b\\))|17\\((?:a\\)|b\\)|c\\)|01\\)\\((?:a\\)|b\\))|02\\)\\(a\\)|03\\)\\(a\\)|04\\)\\(a\\))|24(?:a\\.|b\\.))|SC-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|07(?:a\\.|\\((?:04\\)\\((?:c\\)|e\\))|09\\)\\(a\\)|24\\)\\((?:b\\)|d\\))))|18(?:a\\.|b\\.)|20(?:a\\.|b\\.)|43b\\.|51b\\.)|SI-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|02(?:a\\.|b\\.|c\\.|\\(07\\)c\\.)|03(?:a\\.|c\\.(?:01|02)?|\\((?:06\\)\\(b\\)|10\\)\\(b\\)))|04(?:a\\.(?:02)?|c\\.|d\\.|\\((?:04\\)\\((?:a\\)|b\\))|13\\)\\((?:a\\)|b\\)|c\\))))|06(?:a\\.|b\\.|c\\.)|07(?:a\\.|b\\.)|08a\\.|18a\\.)|SR-(?:01(?:a\\.(?:01(?:\\(a\\))?)?|c\\.(?:01|02)?)|02(?:a\\.|c\\.)|03a\\.|11a\\.))$"
           ],
           "description": "Group of assessment objectives, Rev. 5 (e.g. AC-01a.)",
@@ -36012,6 +36044,40 @@
                   {
                     "input": "SR-11(02)[02]",
                     "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=693",
+                    "version": "rev5"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^SA-(?:03\\(02\\)\\((?:a\\)\\[(?:01\\]|02\\]|03\\])|b\\))|17(?:a\\.\\[(?:01\\]|02\\])|b\\.\\[(?:01\\]|02\\])|c\\.\\[(?:01\\]|02\\])))$"
+              ],
+              "description": "Assessment objective in the form of NIST's spreadsheet, Rev. 5 (e.g. SA-03(02)(a)[01])",
+              "weight": 100,
+              "data": {
+                "type": "assessment_objective",
+                "lookup_table": {
+                  "SA-03(02)(a)[01]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=456",
+                  "SA-03(02)(a)[02]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=456",
+                  "SA-03(02)(a)[03]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=456",
+                  "SA-03(02)(b)": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=456",
+                  "SA-17a.[01]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=521",
+                  "SA-17a.[02]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=521",
+                  "SA-17b.[01]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=521",
+                  "SA-17b.[02]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=521",
+                  "SA-17c.[01]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=521",
+                  "SA-17c.[02]": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=521"
+                },
+                "examples": [
+                  {
+                    "input": "SA-03(02)(a)[01]",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=456",
+                    "version": "rev5"
+                  },
+                  {
+                    "input": "SA-17c.[02]",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=521",
                     "version": "rev5"
                   }
                 ]
