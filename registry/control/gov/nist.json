@@ -8611,7 +8611,7 @@
           "SP 800-63A-4"
         ],
         "description": "Requirements for proofing the identity of applicants and enrolling them, at each identity assurance level (IAL).",
-        "notes": "The requirements in these guidelines have no numbers of their own, so the ids are the assurance levels and the numbered sections. Each edition has its own chapters: the same section number can be about something else in another edition, so cite sections with a version. The first edition (2017, last updated in 2020) went with SP 800-63-3 and has no edition number; its ids have no version here.\n\nThe publication as a document is secid:reference/nist.gov/sp#800-63A-4.",
+        "notes": "The requirements in these guidelines have no numbers of their own, so the ids are the assurance levels and the numbered sections. Each edition has its own chapters: the same section number can be about something else in another edition, so cite sections with a version. Version 3 is the edition of 2017, last updated in 2020. Its cover says only SP 800-63A; NIST publishes it as part of the SP 800-63-3 suite, and the next edition is numbered 4.\n\nThe publication as a document is secid:reference/nist.gov/sp#800-63A-4.",
         "version_required": false,
         "unversioned_behavior": "current_with_history",
         "versions_available": [
@@ -8620,6 +8620,12 @@
             "release_date": "2025-07-31",
             "status": "current",
             "note": "IAL 1 to 3."
+          },
+          {
+            "version": "3",
+            "release_date": "2020-03-02",
+            "status": "withdrawn",
+            "note": "Part of the SP 800-63-3 suite."
           }
         ],
         "urls": [
@@ -8964,7 +8970,7 @@
           "patterns": [
             "^(?:4\\.(?:4\\.(?:1(?:\\.(?:1|2|3|4|5|6|7|8))?|2)|5(?:\\.(?:1|2|3|4|5|6|7|8))?|6|7)|5\\.(?:2\\.(?:1|2)|3\\.(?:1|2|3(?:\\.(?:1|2))?|4(?:\\.1)?))|8\\.(?:3|4|5|6)|9(?:\\.(?:1|2|3|4))?|10(?:\\.(?:1|2|3))?)$"
           ],
-          "description": "Section, the 2017 edition (e.g. 4.4.1)",
+          "description": "Section, SP 800-63A (2017) (e.g. 4.4.1)",
           "weight": 100,
           "data": {
             "type": "section",
@@ -9414,6 +9420,215 @@
               }
             }
           ]
+        },
+        {
+          "patterns": [
+            "^3$"
+          ],
+          "description": "SP 800-63A SP 800-63A (2017)",
+          "weight": 100,
+          "data": {
+            "type": "version",
+            "official_name": "NIST SP 800-63A SP 800-63A (2017)",
+            "note": "Part of the SP 800-63-3 suite.",
+            "urls": [
+              {
+                "type": "docs",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf",
+                "format": "pdf"
+              }
+            ]
+          },
+          "children": [
+            {
+              "patterns": [
+                "^IAL(?:1|2|3)$"
+              ],
+              "description": "Assurance level, SP 800-63A (2017) (e.g. IAL1)",
+              "weight": 100,
+              "data": {
+                "type": "assurance_level",
+                "lookup_table": {
+                  "IAL1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=18",
+                  "IAL2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=18",
+                  "IAL3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=21"
+                },
+                "known_values": {
+                  "IAL1": "Identity Assurance Level 1",
+                  "IAL2": "Identity Assurance Level 2",
+                  "IAL3": "Identity Assurance Level 3"
+                },
+                "examples": [
+                  {
+                    "input": "IAL1",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=18",
+                    "version": "3"
+                  },
+                  {
+                    "input": "IAL3",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=21",
+                    "version": "3"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^(?:1|2(?:\\.(?:1|2))?|3|4(?:\\.(?:1|2|3|4(?:\\.(?:1(?:\\.(?:1|2|3|4|5|6|7|8))?|2))?|5(?:\\.(?:1|2|3|4|5|6|7|8))?|6|7))?|5(?:\\.(?:1|2(?:\\.(?:1|2))?|3(?:\\.(?:1|2|3(?:\\.(?:1|2))?|4(?:\\.1)?))?|4))?|6|7(?:\\.1)?|8(?:\\.(?:1(?:\\.1)?|2|3|4|5|6))?|9(?:\\.(?:1|2|3|4))?|10(?:\\.(?:1|2|3))?)$"
+              ],
+              "description": "Section, SP 800-63A (2017) (e.g. 1)",
+              "weight": 100,
+              "data": {
+                "type": "section",
+                "lookup_table": {
+                  "1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=11",
+                  "2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=12",
+                  "2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=12",
+                  "2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=13",
+                  "3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=14",
+                  "4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=15",
+                  "4.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=15",
+                  "4.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=16",
+                  "4.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=18",
+                  "4.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=18",
+                  "4.4.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=19",
+                  "4.4.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=19",
+                  "4.4.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=19",
+                  "4.4.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=19",
+                  "4.4.1.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=19",
+                  "4.4.1.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=19",
+                  "4.4.1.6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=20",
+                  "4.4.1.7": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=20",
+                  "4.4.1.8": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=21",
+                  "4.4.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=21",
+                  "4.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=21",
+                  "4.5.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=21",
+                  "4.5.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=21",
+                  "4.5.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=21",
+                  "4.5.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=22",
+                  "4.5.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=22",
+                  "4.5.6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=22",
+                  "4.5.7": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=22",
+                  "4.5.8": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=22",
+                  "4.6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=23",
+                  "4.7": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=23",
+                  "5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=25",
+                  "5.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=25",
+                  "5.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=25",
+                  "5.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=25",
+                  "5.2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=27",
+                  "5.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=29",
+                  "5.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=29",
+                  "5.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=30",
+                  "5.3.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=31",
+                  "5.3.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=31",
+                  "5.3.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=31",
+                  "5.3.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=32",
+                  "5.3.4.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=32",
+                  "5.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=32",
+                  "6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=33",
+                  "7": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=34",
+                  "7.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=34",
+                  "8": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=36",
+                  "8.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=36",
+                  "8.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=36",
+                  "8.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=37",
+                  "8.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=37",
+                  "8.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=38",
+                  "8.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=38",
+                  "8.6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=38",
+                  "9": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=40",
+                  "9.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=41",
+                  "9.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=41",
+                  "9.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=43",
+                  "9.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=45",
+                  "10": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=46",
+                  "10.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=46",
+                  "10.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=47",
+                  "10.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=47"
+                },
+                "known_values": {
+                  "1": "Purpose",
+                  "2": "Introduction",
+                  "2.1": "Expected Outcomes of Identity Proofing",
+                  "2.2": "Identity Assurance Levels",
+                  "3": "Definitions and Abbreviations",
+                  "4": "Identity Assurance Level Requirements",
+                  "4.1": "Process Flow",
+                  "4.2": "General Requirements",
+                  "4.3": "Identity Assurance Level 1",
+                  "4.4": "Identity Assurance Level 2",
+                  "4.4.1": "IAL2 Conventional Proofing Requirements",
+                  "4.4.1.1": "Resolution Requirements",
+                  "4.4.1.2": "Evidence Collection Requirements",
+                  "4.4.1.3": "Validation Requirements",
+                  "4.4.1.4": "Verification Requirements",
+                  "4.4.1.5": "Presence Requirements",
+                  "4.4.1.6": "Address Confirmation",
+                  "4.4.1.7": "Biometric Collection",
+                  "4.4.1.8": "Security Controls",
+                  "4.4.2": "IAL2 Trusted Referee Proofing Requirements",
+                  "4.5": "Identity Assurance Level 3",
+                  "4.5.1": "Resolution Requirements",
+                  "4.5.2": "Evidence Collection Requirements",
+                  "4.5.3": "Validation Requirements",
+                  "4.5.4": "Verification Requirements",
+                  "4.5.5": "Presence Requirements",
+                  "4.5.6": "Address Confirmation",
+                  "4.5.7": "Biometric Collection",
+                  "4.5.8": "Security Controls",
+                  "4.6": "Enrollment Code",
+                  "4.7": "Summary of Requirements",
+                  "5": "Identity Resolution, Validation, and Verification",
+                  "5.1": "Identity Resolution",
+                  "5.2": "Identity Evidence Collection and Validation",
+                  "5.2.1": "Identity Evidence Quality Requirements",
+                  "5.2.2": "Validating Identity Evidence",
+                  "5.3": "Identity Verification",
+                  "5.3.1": "Identity Verification Methods",
+                  "5.3.2": "Knowledge-Based Verification Requirements",
+                  "5.3.3": "In-Person Proofing Requirements",
+                  "5.3.3.1": "General Requirements",
+                  "5.3.3.2": "Requirements for Supervised Remote In-Person Proofing",
+                  "5.3.4": "Trusted Referee Requirements",
+                  "5.3.4.1": "Additional Requirements for Minors",
+                  "5.4": "Binding Requirements",
+                  "6": "Derived Credentials",
+                  "7": "Threats and Security Considerations",
+                  "7.1": "Threat Mitigation Strategies",
+                  "8": "Privacy Considerations",
+                  "8.1": "Collection and Data Minimization",
+                  "8.1.1": "Social Security Numbers",
+                  "8.2": "Notice and Consent",
+                  "8.3": "Processing Limitation",
+                  "8.4": "Redress",
+                  "8.5": "Privacy Risk Assessment",
+                  "8.6": "Agency Specific Privacy Compliance",
+                  "9": "Usability Considerations",
+                  "9.1": "General User Experience Considerations During Enrollment and Identity Proofing",
+                  "9.2": "Pre-Enrollment Preparation",
+                  "9.3": "Enrollment Proofing Session",
+                  "9.4": "Post-Enrollment",
+                  "10": "References",
+                  "10.1": "General References",
+                  "10.2": "Standards",
+                  "10.3": "NIST Special Publications"
+                },
+                "examples": [
+                  {
+                    "input": "1",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=11",
+                    "version": "3"
+                  },
+                  {
+                    "input": "10.3",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf#page=47",
+                    "version": "3"
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -9432,7 +9647,7 @@
           "SP 800-63B-4"
         ],
         "description": "Requirements for authenticating users and managing passwords, passkeys and other authenticators, at each authentication assurance level (AAL).",
-        "notes": "The requirements in these guidelines have no numbers of their own, so the ids are the assurance levels and the numbered sections. Each edition has its own chapters: the same section number can be about something else in another edition, so cite sections with a version. The first edition (2017, last updated in 2020) went with SP 800-63-3 and has no edition number; its ids have no version here.\n\nThe publication as a document is secid:reference/nist.gov/sp#800-63B-4.",
+        "notes": "The requirements in these guidelines have no numbers of their own, so the ids are the assurance levels and the numbered sections. Each edition has its own chapters: the same section number can be about something else in another edition, so cite sections with a version. Version 3 is the edition of 2017, last updated in 2020. Its cover says only SP 800-63B; NIST publishes it as part of the SP 800-63-3 suite, and the next edition is numbered 4.\n\nThe publication as a document is secid:reference/nist.gov/sp#800-63B-4.",
         "version_required": false,
         "unversioned_behavior": "current_with_history",
         "versions_available": [
@@ -9441,6 +9656,12 @@
             "release_date": "2025-07-31",
             "status": "current",
             "note": "AAL 1 to 3."
+          },
+          {
+            "version": "3",
+            "release_date": "2020-03-02",
+            "status": "withdrawn",
+            "note": "Part of the SP 800-63-3 suite."
           }
         ],
         "urls": [
@@ -9741,7 +9962,7 @@
           "patterns": [
             "^(?:4\\.(?:1\\.5|2\\.(?:4|5)|3\\.(?:1|2|3|4|5))|5\\.(?:1\\.(?:1\\.(?:1|2)|2\\.(?:1|2)|3(?:\\.(?:1|2|3))?|4(?:\\.(?:1|2))?|5(?:\\.(?:1|2))?|6(?:\\.(?:1|2))?|7(?:\\.(?:1|2))?|8(?:\\.(?:1|2))?|9(?:\\.(?:1|2))?)|2\\.(?:1|2|3|4|5|6|7|8|9|10))|6\\.1\\.(?:1|2(?:\\.(?:1|2|3))?|3|4)|7\\.(?:1\\.(?:1|2|3)|2\\.1)|8\\.(?:3|4)|9(?:\\.(?:1|2|3|4))?|10(?:\\.(?:1|2(?:\\.(?:1|2|3|4|5|6|7|8|9))?|3|4))?|11(?:\\.(?:1|2|3|4))?)$"
           ],
-          "description": "Section, the 2017 edition (e.g. 4.1.5)",
+          "description": "Section, SP 800-63B (2017) (e.g. 4.1.5)",
           "weight": 100,
           "data": {
             "type": "section",
@@ -10223,6 +10444,349 @@
               }
             }
           ]
+        },
+        {
+          "patterns": [
+            "^3$"
+          ],
+          "description": "SP 800-63B SP 800-63B (2017)",
+          "weight": 100,
+          "data": {
+            "type": "version",
+            "official_name": "NIST SP 800-63B SP 800-63B (2017)",
+            "note": "Part of the SP 800-63-3 suite.",
+            "urls": [
+              {
+                "type": "docs",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf",
+                "format": "pdf"
+              }
+            ]
+          },
+          "children": [
+            {
+              "patterns": [
+                "^AAL(?:1|2|3)$"
+              ],
+              "description": "Assurance level, SP 800-63B (2017) (e.g. AAL1)",
+              "weight": 100,
+              "data": {
+                "type": "assurance_level",
+                "lookup_table": {
+                  "AAL1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=16",
+                  "AAL2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=17",
+                  "AAL3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=19"
+                },
+                "known_values": {
+                  "AAL1": "Authenticator Assurance Level 1",
+                  "AAL2": "Authenticator Assurance Level 2",
+                  "AAL3": "Authenticator Assurance Level 3"
+                },
+                "examples": [
+                  {
+                    "input": "AAL1",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=16",
+                    "version": "3"
+                  },
+                  {
+                    "input": "AAL3",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=19",
+                    "version": "3"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^(?:1|2|3|4(?:\\.(?:1(?:\\.(?:1|2|3|4|5))?|2(?:\\.(?:1|2|3|4|5))?|3(?:\\.(?:1|2|3|4|5))?|4|5))?|5(?:\\.(?:1(?:\\.(?:1(?:\\.(?:1|2))?|2(?:\\.(?:1|2))?|3(?:\\.(?:1|2|3))?|4(?:\\.(?:1|2))?|5(?:\\.(?:1|2))?|6(?:\\.(?:1|2))?|7(?:\\.(?:1|2))?|8(?:\\.(?:1|2))?|9(?:\\.(?:1|2))?))?|2(?:\\.(?:1|2|3|4|5|6|7|8|9|10))?))?|6(?:\\.(?:1(?:\\.(?:1|2(?:\\.(?:1|2|3))?|3|4))?|2|3|4))?|7(?:\\.(?:1(?:\\.(?:1|2|3))?|2(?:\\.1)?))?|8(?:\\.(?:1|2|3|4))?|9(?:\\.(?:1|2|3|4))?|10(?:\\.(?:1|2(?:\\.(?:1|2|3|4|5|6|7|8|9))?|3|4))?|11(?:\\.(?:1|2|3|4))?)$"
+              ],
+              "description": "Section, SP 800-63B (2017) (e.g. 1)",
+              "weight": 100,
+              "data": {
+                "type": "section",
+                "lookup_table": {
+                  "1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=12",
+                  "2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=13",
+                  "3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=15",
+                  "4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=16",
+                  "4.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=16",
+                  "4.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=16",
+                  "4.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=17",
+                  "4.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=17",
+                  "4.1.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=17",
+                  "4.1.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=17",
+                  "4.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=17",
+                  "4.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=18",
+                  "4.2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=18",
+                  "4.2.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=19",
+                  "4.2.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=19",
+                  "4.2.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=19",
+                  "4.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=19",
+                  "4.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=20",
+                  "4.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=20",
+                  "4.3.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=21",
+                  "4.3.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=21",
+                  "4.3.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=21",
+                  "4.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=21",
+                  "4.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=22",
+                  "5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+                  "5.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+                  "5.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+                  "5.1.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+                  "5.1.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=24",
+                  "5.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=26",
+                  "5.1.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=27",
+                  "5.1.2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=27",
+                  "5.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=27",
+                  "5.1.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=28",
+                  "5.1.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=29",
+                  "5.1.3.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=30",
+                  "5.1.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=30",
+                  "5.1.4.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=30",
+                  "5.1.4.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=31",
+                  "5.1.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=31",
+                  "5.1.5.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=31",
+                  "5.1.5.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=32",
+                  "5.1.6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=33",
+                  "5.1.6.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=33",
+                  "5.1.6.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=33",
+                  "5.1.7": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=33",
+                  "5.1.7.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=34",
+                  "5.1.7.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=34",
+                  "5.1.8": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=34",
+                  "5.1.8.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=35",
+                  "5.1.8.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=35",
+                  "5.1.9": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=35",
+                  "5.1.9.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=35",
+                  "5.1.9.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=36",
+                  "5.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=36",
+                  "5.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=36",
+                  "5.2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=36",
+                  "5.2.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=37",
+                  "5.2.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=39",
+                  "5.2.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=39",
+                  "5.2.6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=40",
+                  "5.2.7": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=40",
+                  "5.2.8": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=41",
+                  "5.2.9": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=41",
+                  "5.2.10": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=41",
+                  "6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=43",
+                  "6.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=43",
+                  "6.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=44",
+                  "6.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=45",
+                  "6.1.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=45",
+                  "6.1.2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=45",
+                  "6.1.2.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=45",
+                  "6.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=46",
+                  "6.1.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=46",
+                  "6.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=46",
+                  "6.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=47",
+                  "6.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=47",
+                  "7": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=48",
+                  "7.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=48",
+                  "7.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=49",
+                  "7.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=49",
+                  "7.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=49",
+                  "7.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=50",
+                  "7.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=50",
+                  "8": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=52",
+                  "8.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=52",
+                  "8.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=56",
+                  "8.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=58",
+                  "8.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=58",
+                  "9": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=59",
+                  "9.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=59",
+                  "9.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=59",
+                  "9.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=59",
+                  "9.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=60",
+                  "10": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=61",
+                  "10.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=62",
+                  "10.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=64",
+                  "10.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=64",
+                  "10.2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=65",
+                  "10.2.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=65",
+                  "10.2.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=65",
+                  "10.2.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=66",
+                  "10.2.6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=67",
+                  "10.2.7": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=67",
+                  "10.2.8": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=67",
+                  "10.2.9": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=68",
+                  "10.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=68",
+                  "10.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=70",
+                  "11": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=73",
+                  "11.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=73",
+                  "11.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=74",
+                  "11.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=75",
+                  "11.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=76"
+                },
+                "known_values": {
+                  "1": "Purpose",
+                  "2": "Introduction",
+                  "3": "Definitions and Abbreviations",
+                  "4": "Authenticator Assurance Levels",
+                  "4.1": "Authenticator Assurance Level 1",
+                  "4.1.1": "Permitted Authenticator Types",
+                  "4.1.2": "Authenticator and Verifier Requirements",
+                  "4.1.3": "Reauthentication",
+                  "4.1.4": "Security Controls",
+                  "4.1.5": "Records Retention Policy",
+                  "4.2": "Authenticator Assurance Level 2",
+                  "4.2.1": "Permitted Authenticator Types",
+                  "4.2.2": "Authenticator and Verifier Requirements",
+                  "4.2.3": "Reauthentication",
+                  "4.2.4": "Security Controls",
+                  "4.2.5": "Records Retention Policy",
+                  "4.3": "Authenticator Assurance Level 3",
+                  "4.3.1": "Permitted Authenticator Types",
+                  "4.3.2": "Authenticator and Verifier Requirements",
+                  "4.3.3": "Reauthentication",
+                  "4.3.4": "Security Controls",
+                  "4.3.5": "Records Retention Policy",
+                  "4.4": "Privacy Requirements",
+                  "4.5": "Summary of Requirements",
+                  "5": "Authenticator and Verifier Requirements",
+                  "5.1": "Requirements by Authenticator Type",
+                  "5.1.1": "Memorized Secrets",
+                  "5.1.1.1": "Memorized Secret Authenticators",
+                  "5.1.1.2": "Memorized Secret Verifiers",
+                  "5.1.2": "Look-Up Secrets",
+                  "5.1.2.1": "Look-Up Secret Authenticators",
+                  "5.1.2.2": "Look-Up Secret Verifiers",
+                  "5.1.3": "Out-of-Band Devices",
+                  "5.1.3.1": "Out-of-Band Authenticators",
+                  "5.1.3.2": "Out-of-Band Verifiers",
+                  "5.1.3.3": "Authentication using the Public Switched Telephone Network",
+                  "5.1.4": "Single-Factor OTP Device",
+                  "5.1.4.1": "Single-Factor OTP Authenticators",
+                  "5.1.4.2": "Single-Factor OTP Verifiers",
+                  "5.1.5": "Multi-Factor OTP Devices",
+                  "5.1.5.1": "Multi-Factor OTP Authenticators",
+                  "5.1.5.2": "Multi-Factor OTP Verifiers",
+                  "5.1.6": "Single-Factor Cryptographic Software",
+                  "5.1.6.1": "Single-Factor Cryptographic Software Authenticators",
+                  "5.1.6.2": "Single-Factor Cryptographic Software Verifiers",
+                  "5.1.7": "Single-Factor Cryptographic Devices",
+                  "5.1.7.1": "Single-Factor Cryptographic Device Authenticators",
+                  "5.1.7.2": "Single-Factor Cryptographic Device Verifiers",
+                  "5.1.8": "Multi-Factor Cryptographic Software",
+                  "5.1.8.1": "Multi-Factor Cryptographic Software Authenticators",
+                  "5.1.8.2": "Multi-Factor Cryptographic Software Verifiers",
+                  "5.1.9": "Multi-Factor Cryptographic Devices",
+                  "5.1.9.1": "Multi-Factor Cryptographic Device Authenticators",
+                  "5.1.9.2": "Multi-Factor Cryptographic Device Verifiers",
+                  "5.2": "General Authenticator Requirements",
+                  "5.2.1": "Physical Authenticators",
+                  "5.2.2": "Rate Limiting (Throttling)",
+                  "5.2.3": "Use of Biometrics",
+                  "5.2.4": "Attestation",
+                  "5.2.5": "Verifier Impersonation Resistance",
+                  "5.2.6": "Verifier-CSP Communications",
+                  "5.2.7": "Verifier-Compromise Resistance",
+                  "5.2.8": "Replay Resistance",
+                  "5.2.9": "Authentication Intent",
+                  "5.2.10": "Restricted Authenticators",
+                  "6": "Authenticator Lifecycle Management",
+                  "6.1": "Authenticator Binding",
+                  "6.1.1": "Binding at Enrollment",
+                  "6.1.2": "Post-Enrollment Binding",
+                  "6.1.2.1": "Binding of an Additional Authenticator at Existing AAL",
+                  "6.1.2.2": "Adding an Additional Factor to a Single-Factor Account",
+                  "6.1.2.3": "Replacement of a Lost Authentication Factor",
+                  "6.1.3": "Binding to a Subscriber-provided Authenticator",
+                  "6.1.4": "Renewal",
+                  "6.2": "Loss, Theft, Damage, and Unauthorized Duplication",
+                  "6.3": "Expiration",
+                  "6.4": "Revocation and Termination",
+                  "7": "Session Management",
+                  "7.1": "Session Bindings",
+                  "7.1.1": "Browser Cookies",
+                  "7.1.2": "Access Tokens",
+                  "7.1.3": "Device Identification",
+                  "7.2": "Reauthentication",
+                  "7.2.1": "Reauthentication from a Federation or Assertion",
+                  "8": "Threats and Security Considerations",
+                  "8.1": "Authenticator Threats",
+                  "8.2": "Threat Mitigation Strategies",
+                  "8.3": "Authenticator Recovery",
+                  "8.4": "Session Attacks",
+                  "9": "Privacy Considerations",
+                  "9.1": "Privacy Risk Assessment",
+                  "9.2": "Privacy Controls",
+                  "9.3": "Processing Limitation",
+                  "9.4": "Agency-Specific Privacy Compliance",
+                  "10": "Usability Considerations",
+                  "10.1": "Usability Considerations Common to Authenticators",
+                  "10.2": "Usability Considerations by Authenticator Type",
+                  "10.2.1": "Memorized Secrets",
+                  "10.2.2": "Look-Up Secrets",
+                  "10.2.3": "Out-of-Band",
+                  "10.2.4": "Single-Factor OTP Device",
+                  "10.2.5": "Multi-Factor OTP Device",
+                  "10.2.6": "Single-Factor Cryptographic Software",
+                  "10.2.7": "Single-Factor Cryptographic Device",
+                  "10.2.8": "Multi-Factor Cryptographic Software",
+                  "10.2.9": "Multi-Factor Cryptographic Device",
+                  "10.3": "Summary of Usability Considerations",
+                  "10.4": "Biometrics Usability Considerations",
+                  "11": "References",
+                  "11.1": "General References",
+                  "11.2": "Standards",
+                  "11.3": "NIST Special Publications",
+                  "11.4": "Federal Information Processing Standards"
+                },
+                "examples": [
+                  {
+                    "input": "1",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=12",
+                    "version": "3"
+                  },
+                  {
+                    "input": "11.4",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=76",
+                    "version": "3"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^A(?:\\.(?:1|2|3|4|5))?$"
+              ],
+              "description": "Appendix or section of one, SP 800-63B (2017) (e.g. A)",
+              "weight": 100,
+              "data": {
+                "type": "appendix",
+                "lookup_table": {
+                  "A": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=78",
+                  "A.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=78",
+                  "A.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=78",
+                  "A.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=79",
+                  "A.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+                  "A.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80"
+                },
+                "known_values": {
+                  "A": "Strength of Memorized Secrets",
+                  "A.1": "Introduction",
+                  "A.2": "Length",
+                  "A.3": "Complexity",
+                  "A.4": "Randomly-Chosen Secrets",
+                  "A.5": "Summary"
+                },
+                "examples": [
+                  {
+                    "input": "A",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=78",
+                    "version": "3"
+                  },
+                  {
+                    "input": "A.5",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf#page=80",
+                    "version": "3"
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -10241,7 +10805,7 @@
           "SP 800-63C-4"
         ],
         "description": "Requirements for identity federation, assertions and wallets, at each federation assurance level (FAL).",
-        "notes": "The requirements in these guidelines have no numbers of their own, so the ids are the assurance levels and the numbered sections. Each edition has its own chapters: the same section number can be about something else in another edition, so cite sections with a version. The first edition (2017, last updated in 2020) went with SP 800-63-3 and has no edition number; its ids have no version here.\n\nThe publication as a document is secid:reference/nist.gov/sp#800-63C-4.",
+        "notes": "The requirements in these guidelines have no numbers of their own, so the ids are the assurance levels and the numbered sections. Each edition has its own chapters: the same section number can be about something else in another edition, so cite sections with a version. Version 3 is the edition of 2017, last updated in 2020. Its cover says only SP 800-63C; NIST publishes it as part of the SP 800-63-3 suite, and the next edition is numbered 4.\n\nThe publication as a document is secid:reference/nist.gov/sp#800-63C-4.",
         "version_required": false,
         "unversioned_behavior": "current_with_history",
         "versions_available": [
@@ -10250,6 +10814,12 @@
             "release_date": "2025-07-31",
             "status": "current",
             "note": "FAL 1 to 3."
+          },
+          {
+            "version": "3",
+            "release_date": "2020-03-02",
+            "status": "withdrawn",
+            "note": "Part of the SP 800-63-3 suite."
           }
         ],
         "urls": [
@@ -10624,7 +11194,7 @@
           "patterns": [
             "^(?:5\\.1\\.(?:2|3|4)|6\\.(?:1\\.(?:1|2)|2\\.(?:1|2|3|4)|3(?:\\.(?:1|2))?)|10(?:\\.(?:1|2(?:\\.(?:1|2|3))?))?|11(?:\\.(?:1|2|3))?|12(?:\\.(?:1|2|3|4))?)$"
           ],
-          "description": "Section, the 2017 edition (e.g. 5.1.2)",
+          "description": "Section, SP 800-63C (2017) (e.g. 5.1.2)",
           "weight": 100,
           "data": {
             "type": "section",
@@ -11067,6 +11637,161 @@
                     "input": "C",
                     "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63C-4.pdf#page=150",
                     "version": "4"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "patterns": [
+            "^3$"
+          ],
+          "description": "SP 800-63C SP 800-63C (2017)",
+          "weight": 100,
+          "data": {
+            "type": "version",
+            "official_name": "NIST SP 800-63C SP 800-63C (2017)",
+            "note": "Part of the SP 800-63-3 suite.",
+            "urls": [
+              {
+                "type": "docs",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf",
+                "format": "pdf"
+              }
+            ]
+          },
+          "children": [
+            {
+              "patterns": [
+                "^(?:1|2|3|4(?:\\.(?:1|2))?|5(?:\\.(?:1(?:\\.(?:1|2|3|4))?|2|3))?|6(?:\\.(?:1(?:\\.(?:1|2))?|2(?:\\.(?:1|2|3|4))?|3(?:\\.(?:1|2))?))?|7(?:\\.(?:1|2|3))?|8(?:\\.(?:1|2))?|9(?:\\.(?:1|2|3|4|5))?|10(?:\\.(?:1|2(?:\\.(?:1|2|3))?))?|11(?:\\.(?:1|2|3))?|12(?:\\.(?:1|2|3|4))?)$"
+              ],
+              "description": "Section, SP 800-63C (2017) (e.g. 1)",
+              "weight": 100,
+              "data": {
+                "type": "section",
+                "lookup_table": {
+                  "1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=11",
+                  "2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=12",
+                  "3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=14",
+                  "4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=15",
+                  "4.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=16",
+                  "4.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=16",
+                  "5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=18",
+                  "5.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=19",
+                  "5.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=19",
+                  "5.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=20",
+                  "5.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=21",
+                  "5.1.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=22",
+                  "5.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=23",
+                  "5.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=24",
+                  "6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=25",
+                  "6.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=26",
+                  "6.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=26",
+                  "6.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=26",
+                  "6.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=27",
+                  "6.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=27",
+                  "6.2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=28",
+                  "6.2.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=28",
+                  "6.2.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=28",
+                  "6.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=28",
+                  "6.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=28",
+                  "6.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=29",
+                  "7": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=30",
+                  "7.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=30",
+                  "7.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=32",
+                  "7.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=33",
+                  "8": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=34",
+                  "8.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=34",
+                  "8.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=35",
+                  "9": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=37",
+                  "9.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=37",
+                  "9.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=38",
+                  "9.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=38",
+                  "9.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=39",
+                  "9.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=39",
+                  "10": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=41",
+                  "10.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=41",
+                  "10.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=42",
+                  "10.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=43",
+                  "10.2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=44",
+                  "10.2.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=45",
+                  "11": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=46",
+                  "11.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=46",
+                  "11.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=46",
+                  "11.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=47",
+                  "12": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=49",
+                  "12.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=49",
+                  "12.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=49",
+                  "12.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=50",
+                  "12.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=50"
+                },
+                "known_values": {
+                  "1": "Purpose",
+                  "2": "Introduction",
+                  "3": "Definitions and Abbreviations",
+                  "4": "Federation Assurance Levels",
+                  "4.1": "Key Management",
+                  "4.2": "Runtime Decisions",
+                  "5": "Federation",
+                  "5.1": "Federation Models",
+                  "5.1.1": "Manual Registration",
+                  "5.1.2": "Dynamic Registration",
+                  "5.1.3": "Federation Authorities",
+                  "5.1.4": "Proxied Federation",
+                  "5.2": "Privacy Requirements",
+                  "5.3": "Reauthentication and Session Requirements in Federated Environments",
+                  "6": "Assertions",
+                  "6.1": "Assertion Binding",
+                  "6.1.1": "Bearer Assertions",
+                  "6.1.2": "Holder-of-Key Assertions",
+                  "6.2": "Assertion Protection",
+                  "6.2.1": "Assertion Identifier",
+                  "6.2.2": "Signed Assertion",
+                  "6.2.3": "Encrypted Assertion",
+                  "6.2.4": "Audience Restriction",
+                  "6.3": "Pairwise Pseudonymous Identifiers",
+                  "6.3.1": "General Requirements",
+                  "6.3.2": "Pairwise Pseudonymous Identifier Generation",
+                  "7": "Assertion Presentation",
+                  "7.1": "Back-Channel Presentation",
+                  "7.2": "Front-Channel Presentation",
+                  "7.3": "Protecting Information",
+                  "8": "Security",
+                  "8.1": "Federation Threats",
+                  "8.2": "Federation Threat Mitigation Strategies",
+                  "9": "Privacy Considerations",
+                  "9.1": "Minimizing Tracking and Profiling",
+                  "9.2": "Notice and Consent",
+                  "9.3": "Data Minimization",
+                  "9.4": "Agency-Specific Privacy Compliance",
+                  "9.5": "Blinding in Proxied Federation",
+                  "10": "Usability Considerations",
+                  "10.1": "General Usability Considerations",
+                  "10.2": "Specific Usability Considerations",
+                  "10.2.1": "User Perspectives on Online Identity",
+                  "10.2.2": "User Perspectives of Trust and Benefits",
+                  "10.2.3": "User Models and Beliefs",
+                  "11": "Examples",
+                  "11.1": "Specific Assertion Markup Language (SAML)",
+                  "11.2": "Kerberos Tickets",
+                  "11.3": "OpenID Connect",
+                  "12": "References",
+                  "12.1": "General References",
+                  "12.2": "Standards",
+                  "12.3": "NIST Special Publication",
+                  "12.4": "Federal Information Processing Standards"
+                },
+                "examples": [
+                  {
+                    "input": "1",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=11",
+                    "version": "3"
+                  },
+                  {
+                    "input": "12.4",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=50",
+                    "version": "3"
                   }
                 ]
               }

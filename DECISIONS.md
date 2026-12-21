@@ -1211,7 +1211,7 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 3. **One branch per revision, each with the ids that revision has.** Revisions can renumber, so an id is only checked against its own revision.
 4. **An id without a version leads to the latest revision that has it.** `800-171#3.1.1` leads to Rev. 2, because Rev. 3 writes `03.01.01` and changed the requirements.
 5. **Every id is listed,** so one that does not exist is never confirmed.
-6. **An edition that is part of the number is a version of the framework** (added for SP 800-63, #607): `secid:control/nist.gov/800-63@4#IAL2`. The document keeps the number as printed, `sp#800-63-4` (ADR-018). A framework needs one name across its editions, so that `800-63#IAL2` works and an old edition can point to the new one. `800-63-4#IAL2` should lead to the same place (CloudSecurityAlliance/SecID-Service#92).
+6. **An edition that is part of the number is a version of the framework** (added for SP 800-63, #607): `secid:control/nist.gov/800-63@4#IAL2`. The document keeps the number as printed, `sp#800-63-4` (ADR-018). A framework needs one name across its editions, so that `800-63#IAL2` works and an old edition can point to the new one. `800-63-4#IAL2` should lead to the same place (CloudSecurityAlliance/SecID-Service#92). The 2017 volumes 63A, 63B and 63C print no edition; they are `@3`, because NIST publishes them as part of the SP 800-63-3 suite and numbers the next edition 4. What to call other first editions is open (#601).
 7. **Where the requirements have no numbers, the ids are what the publication does name:** its levels and its numbered sections. We do not number requirements ourselves.
 
 **Alternatives considered:**
