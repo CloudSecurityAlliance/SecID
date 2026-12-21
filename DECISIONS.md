@@ -1103,7 +1103,7 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 1. **A family is a kind of document from one source:** certification reports from one scheme, one numbered publication series, press releases. It is the unit of decision and of processing.
 2. **Taste first.** Before processing a family, an AI reads a small sample (5–10 documents across size and date, plus outliers) and writes a tasting note: what the documents are and how many, how important they are (security relevance, authoritative or derivative, unique or duplicated, practitioner demand), and whether and how to spend effort on them.
 3. **Three effort tiers:**
-   - **catalog only:** listed in the screening ledger as ignorable, with the reason, at family level;
+   - **catalog only:** the decision and its reason are recorded once, at family level, and every known document in the family still keeps its own screening-ledger row pointing to that decision (status `excluded-by-sample`, `not-downloaded` or `excluded-set`, as applies), so it stays distinguishable from a document never seen;
    - **light:** every document gets the generic deterministic card and a model summary and scope decision;
    - **full:** a family processor extracts identifiers, fields and structured contents deterministically, maps them to SecIDs, and leaves the model only what is unique to each document.
 4. **A tasting characterises; it does not exclude.** Putting a family in the catalog-only tier needs a sample large enough to exclude, under the existing sampling rule (a random sample of n finding nothing puts the in-scope share below about 3/n). A tasting can include on sight.
