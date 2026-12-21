@@ -1174,3 +1174,24 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **The shortest form (`@r5`).** For: short, and it appears in NIST's ids. Against: less recognizable, and not what is live. Kept as an accepted form.
 
 **Consequences:** The resolver does not read item versions in general yet (CloudSecurityAlliance/SecID-Service#85). Until it does, the registry lists each `@` form as an item, so these SecIDs work now and will keep the same meaning later. Published FIPS SecIDs do not change.
+
+---
+
+## ADR-019: Always return something useful, point to newer versions, and no strict mode (SecID-Service#85, SecID-Service#86)
+
+**Date:** 2026-12-21
+**Status:** Decided by Kurt (2026-12-21): return something whenever possible, including a different or a newer version; no strict mode unless a really good reason comes up. The details are the AI's. Builds on PRINCIPLES.md, "helpful over correct" and the four response outcomes.
+
+**Context:** A search for `secid:control/140@1` (FIPS 140-1) returned FIPS 140-3 as `found`, with no sign that the version was different. The fix could have been to return nothing, to return the other version with a warning, or to offer a separate strict mode.
+
+**Decisions:**
+1. **Return something whenever possible.** A different version helps, as long as the answer says it is different. It is `related`, never `found`, and tells the caller to check that it is the version they need.
+2. **Point to newer versions.** Someone who asks for an old version may not know that it was updated. The version asked for comes first, and newer ones follow, labeled.
+3. **Label every result** with its version and whether it is the latest, as data and not only in the message. Drafts are labeled as drafts.
+4. **One search behavior.** No strict or exact mode.
+
+**Alternatives considered:**
+- **Return nothing for an unknown version.** For: no one can mistake the answer. Against: the caller is left with nothing, although we know the document and its other versions.
+- **A strict mode next to the default.** For: a tool that needs an exact match would not have to filter. Against: it has to be discovered, documented and tested, and whoever uses it misses that a newer version exists. The labels already let a tool filter. Adding it later breaks nothing.
+
+**Consequences:** The caller is responsible for checking the version, and the answer has to make that easy. SecID-Service#86 covers searches that do not name a source. SecID-Service#85 covers newer versions, labels and named sources, and is not built yet.
