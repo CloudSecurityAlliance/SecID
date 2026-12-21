@@ -18519,7 +18519,7 @@
         "common_name": "AI 100",
         "alternate_names": null,
         "description": "NIST Artificial Intelligence series publications such as AI 100-4. Complements the AI RMF (AI 100-1) and AI 600-1 GenAI Profile (both registered under control/gov/nist when structured catalog-like).",
-        "notes": "",
+        "notes": "Older form. secid:reference/nist.gov/ai#100-4 leads to the document itself, and has every NIST AI publication, edition and draft.",
         "urls": [
           {
             "type": "website",
@@ -18530,6 +18530,594 @@
           "ai-100-4"
         ]
       }
+    },
+    {
+      "patterns": [
+        "(?i)^ai$"
+      ],
+      "description": "NIST AI publications",
+      "weight": 100,
+      "data": {
+        "official_name": "NIST Trustworthy and Responsible AI",
+        "common_name": "NIST AI",
+        "alternate_names": [
+          "NIST AI series",
+          "NIST AI reports"
+        ],
+        "description": "NIST's numbered AI publications: AI 100, 200, 600, 700 and 800. This names the documents. What some of them define has its own source: secid:control/nist.gov/ai-rmf (AI 100-1), secid:control/nist.gov/ai-600-1 and secid:weakness/nist.gov/ai-100-2.",
+        "notes": "From NIST's AI Resource Center, its DOI records and its publication server on 2026-12-21, drafts included. An edition is a version: AI 100-2 E2025 is 100-2@e2025. A number without an edition links to the latest one. The first edition of AI 100-5 (July 2024) has no SecID of its own yet. A draft carries NIST's mark for its stage: ipd is the initial public draft, 2pd the second. A number with a final publication never links to a draft; 800-1 and 800-2 only have drafts and link to the latest. The translations of AI 100-1 have the language at the end, as in NIST's own ids: 100-1.jpn. Some numbers, such as 100-6, are reserved but have no publication. item_versions lists the editions, newest first, with their status.",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://airc.nist.gov/technical-reports/",
+            "note": "NIST's list; not complete"
+          }
+        ],
+        "examples": [
+          "100-1",
+          "100-2@e2025",
+          "600-1",
+          "800-1@2pd",
+          "100-1.jpn"
+        ]
+      },
+      "children": [
+        {
+          "patterns": [
+            "^(?:AI |AI-|NIST AI |NIST\\.AI\\.)?(?:100-1|100-1\\.ara|100-1\\.jpn|100-2|100-2@e2025|100-2e2025|100-2 e2025|100-2E2025|100-2 E2025|100-2@E2025|100-2@e2023|100-2e2023|100-2 e2023|100-2E2023|100-2 E2023|100-2@E2023|100-2@e2023-ipd|100-2e2023\\.ipd|100-2e2023 ipd|100-2e2023-ipd|100-2 e2023\\.ipd|100-2 e2023 ipd|100-2 e2023-ipd|100-2E2023\\.ipd|100-2E2023 ipd|100-2E2023-ipd|100-2 E2023\\.ipd|100-2 E2023 ipd|100-2 E2023-ipd|100-2@E2023\\.ipd|100-2@E2023 ipd|100-2@E2023-ipd|100-3|100-4|100-4@ipd|100-4\\.ipd|100-4 ipd|100-4-ipd|100-5|100-5@e2025|100-5e2025|100-5 e2025|100-5E2025|100-5 E2025|100-5@E2025|100-5@ipd|100-5\\.ipd|100-5 ipd|100-5-ipd|100-8|200-1|200-3|600-1|600-1@ipd|600-1\\.ipd|600-1 ipd|600-1-ipd|700-1|700-2|800-1|800-1@2pd|800-1\\.2pd|800-1 2pd|800-1-2pd|800-1@ipd|800-1\\.ipd|800-1 ipd|800-1-ipd|800-2|800-2@ipd|800-2\\.ipd|800-2 ipd|800-2-ipd|800-3|800-4)$"
+          ],
+          "description": "NIST AI publication or draft, by number as NIST writes it",
+          "weight": 100,
+          "data": {
+            "lookup_table": {
+              "100-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+              "AI 100-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+              "AI-100-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+              "NIST AI 100-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+              "NIST.AI.100-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+              "100-1.ara": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.ara.pdf",
+              "AI 100-1.ara": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.ara.pdf",
+              "AI-100-1.ara": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.ara.pdf",
+              "NIST AI 100-1.ara": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.ara.pdf",
+              "NIST.AI.100-1.ara": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.ara.pdf",
+              "100-1.jpn": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.jpn.pdf",
+              "AI 100-1.jpn": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.jpn.pdf",
+              "AI-100-1.jpn": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.jpn.pdf",
+              "NIST AI 100-1.jpn": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.jpn.pdf",
+              "NIST.AI.100-1.jpn": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.jpn.pdf",
+              "100-2": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "AI 100-2": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "AI-100-2": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "NIST AI 100-2": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "NIST.AI.100-2": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "100-2@e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "AI 100-2@e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "AI-100-2@e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "NIST AI 100-2@e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "NIST.AI.100-2@e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "100-2e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "AI 100-2e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "AI-100-2e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "NIST AI 100-2e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "NIST.AI.100-2e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "100-2 e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "AI 100-2 e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "AI-100-2 e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "NIST AI 100-2 e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "NIST.AI.100-2 e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "100-2E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "AI 100-2E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "AI-100-2E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "NIST AI 100-2E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "NIST.AI.100-2E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "100-2 E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "AI 100-2 E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "AI-100-2 E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "NIST AI 100-2 E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "NIST.AI.100-2 E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "100-2@E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "AI 100-2@E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "AI-100-2@E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "NIST AI 100-2@E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "NIST.AI.100-2@E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+              "100-2@e2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "AI 100-2@e2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "AI-100-2@e2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "NIST AI 100-2@e2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "NIST.AI.100-2@e2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "100-2e2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "AI 100-2e2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "AI-100-2e2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "NIST AI 100-2e2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "NIST.AI.100-2e2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "100-2 e2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "AI 100-2 e2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "AI-100-2 e2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "NIST AI 100-2 e2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "NIST.AI.100-2 e2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "100-2E2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "AI 100-2E2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "AI-100-2E2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "NIST AI 100-2E2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "NIST.AI.100-2E2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "100-2 E2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "AI 100-2 E2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "AI-100-2 E2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "NIST AI 100-2 E2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "NIST.AI.100-2 E2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "100-2@E2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "AI 100-2@E2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "AI-100-2@E2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "NIST AI 100-2@E2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "NIST.AI.100-2@E2023": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf",
+              "100-2@e2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI 100-2@e2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI-100-2@e2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST AI 100-2@e2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST.AI.100-2@e2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "100-2e2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI 100-2e2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI-100-2e2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST AI 100-2e2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST.AI.100-2e2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "100-2e2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI 100-2e2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI-100-2e2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST AI 100-2e2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST.AI.100-2e2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "100-2e2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI 100-2e2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI-100-2e2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST AI 100-2e2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST.AI.100-2e2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "100-2 e2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI 100-2 e2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI-100-2 e2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST AI 100-2 e2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST.AI.100-2 e2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "100-2 e2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI 100-2 e2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI-100-2 e2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST AI 100-2 e2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST.AI.100-2 e2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "100-2 e2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI 100-2 e2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI-100-2 e2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST AI 100-2 e2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST.AI.100-2 e2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "100-2E2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI 100-2E2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI-100-2E2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST AI 100-2E2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST.AI.100-2E2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "100-2E2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI 100-2E2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI-100-2E2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST AI 100-2E2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST.AI.100-2E2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "100-2E2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI 100-2E2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI-100-2E2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST AI 100-2E2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST.AI.100-2E2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "100-2 E2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI 100-2 E2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI-100-2 E2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST AI 100-2 E2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST.AI.100-2 E2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "100-2 E2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI 100-2 E2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI-100-2 E2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST AI 100-2 E2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST.AI.100-2 E2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "100-2 E2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI 100-2 E2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI-100-2 E2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST AI 100-2 E2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST.AI.100-2 E2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "100-2@E2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI 100-2@E2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI-100-2@E2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST AI 100-2@E2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST.AI.100-2@E2023.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "100-2@E2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI 100-2@E2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI-100-2@E2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST AI 100-2@E2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST.AI.100-2@E2023 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "100-2@E2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI 100-2@E2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "AI-100-2@E2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST AI 100-2@E2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "NIST.AI.100-2@E2023-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.ipd.pdf",
+              "100-3": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-3.pdf",
+              "AI 100-3": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-3.pdf",
+              "AI-100-3": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-3.pdf",
+              "NIST AI 100-3": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-3.pdf",
+              "NIST.AI.100-3": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-3.pdf",
+              "100-4": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf",
+              "AI 100-4": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf",
+              "AI-100-4": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf",
+              "NIST AI 100-4": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf",
+              "NIST.AI.100-4": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf",
+              "100-4@ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "AI 100-4@ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "AI-100-4@ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "NIST AI 100-4@ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "NIST.AI.100-4@ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "100-4.ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "AI 100-4.ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "AI-100-4.ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "NIST AI 100-4.ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "NIST.AI.100-4.ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "100-4 ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "AI 100-4 ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "AI-100-4 ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "NIST AI 100-4 ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "NIST.AI.100-4 ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "100-4-ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "AI 100-4-ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "AI-100-4-ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "NIST AI 100-4-ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "NIST.AI.100-4-ipd": "https://airc.nist.gov/docs/NIST.AI.100-4.SyntheticContent.ipd.pdf",
+              "100-5": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "AI 100-5": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "AI-100-5": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "NIST AI 100-5": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "NIST.AI.100-5": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "100-5@e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "AI 100-5@e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "AI-100-5@e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "NIST AI 100-5@e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "NIST.AI.100-5@e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "100-5e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "AI 100-5e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "AI-100-5e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "NIST AI 100-5e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "NIST.AI.100-5e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "100-5 e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "AI 100-5 e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "AI-100-5 e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "NIST AI 100-5 e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "NIST.AI.100-5 e2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "100-5E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "AI 100-5E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "AI-100-5E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "NIST AI 100-5E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "NIST.AI.100-5E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "100-5 E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "AI 100-5 E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "AI-100-5 E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "NIST AI 100-5 E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "NIST.AI.100-5 E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "100-5@E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "AI 100-5@E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "AI-100-5@E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "NIST AI 100-5@E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "NIST.AI.100-5@E2025": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-5e2025.pdf",
+              "100-5@ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "AI 100-5@ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "AI-100-5@ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "NIST AI 100-5@ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "NIST.AI.100-5@ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "100-5.ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "AI 100-5.ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "AI-100-5.ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "NIST AI 100-5.ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "NIST.AI.100-5.ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "100-5 ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "AI 100-5 ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "AI-100-5 ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "NIST AI 100-5 ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "NIST.AI.100-5 ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "100-5-ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "AI 100-5-ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "AI-100-5-ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "NIST AI 100-5-ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "NIST.AI.100-5-ipd": "https://airc.nist.gov/docs/NIST.AI.100-5.Global-Plan.ipd.pdf",
+              "100-8": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-8.pdf",
+              "AI 100-8": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-8.pdf",
+              "AI-100-8": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-8.pdf",
+              "NIST AI 100-8": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-8.pdf",
+              "NIST.AI.100-8": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-8.pdf",
+              "200-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.200-1.pdf",
+              "AI 200-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.200-1.pdf",
+              "AI-200-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.200-1.pdf",
+              "NIST AI 200-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.200-1.pdf",
+              "NIST.AI.200-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.200-1.pdf",
+              "200-3": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.200-3.pdf",
+              "AI 200-3": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.200-3.pdf",
+              "AI-200-3": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.200-3.pdf",
+              "NIST AI 200-3": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.200-3.pdf",
+              "NIST.AI.200-3": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.200-3.pdf",
+              "600-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+              "AI 600-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+              "AI-600-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+              "NIST AI 600-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+              "NIST.AI.600-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+              "600-1@ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "AI 600-1@ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "AI-600-1@ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "NIST AI 600-1@ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "NIST.AI.600-1@ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "600-1.ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "AI 600-1.ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "AI-600-1.ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "NIST AI 600-1.ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "NIST.AI.600-1.ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "600-1 ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "AI 600-1 ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "AI-600-1 ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "NIST AI 600-1 ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "NIST.AI.600-1 ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "600-1-ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "AI 600-1-ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "AI-600-1-ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "NIST AI 600-1-ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "NIST.AI.600-1-ipd": "https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf",
+              "700-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.700-1.pdf",
+              "AI 700-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.700-1.pdf",
+              "AI-700-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.700-1.pdf",
+              "NIST AI 700-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.700-1.pdf",
+              "NIST.AI.700-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.700-1.pdf",
+              "700-2": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.700-2.pdf",
+              "AI 700-2": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.700-2.pdf",
+              "AI-700-2": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.700-2.pdf",
+              "NIST AI 700-2": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.700-2.pdf",
+              "NIST.AI.700-2": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.700-2.pdf",
+              "800-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "AI 800-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "AI-800-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "NIST AI 800-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "NIST.AI.800-1": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "800-1@2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "AI 800-1@2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "AI-800-1@2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "NIST AI 800-1@2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "NIST.AI.800-1@2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "800-1.2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "AI 800-1.2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "AI-800-1.2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "NIST AI 800-1.2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "NIST.AI.800-1.2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "800-1 2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "AI 800-1 2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "AI-800-1 2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "NIST AI 800-1 2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "NIST.AI.800-1 2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "800-1-2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "AI 800-1-2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "AI-800-1-2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "NIST AI 800-1-2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "NIST.AI.800-1-2pd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf",
+              "800-1@ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "AI 800-1@ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "AI-800-1@ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "NIST AI 800-1@ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "NIST.AI.800-1@ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "800-1.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "AI 800-1.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "AI-800-1.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "NIST AI 800-1.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "NIST.AI.800-1.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "800-1 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "AI 800-1 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "AI-800-1 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "NIST AI 800-1 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "NIST.AI.800-1 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "800-1-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "AI 800-1-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "AI-800-1-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "NIST AI 800-1-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "NIST.AI.800-1-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd.pdf",
+              "800-2": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "AI 800-2": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "AI-800-2": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "NIST AI 800-2": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "NIST.AI.800-2": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "800-2@ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "AI 800-2@ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "AI-800-2@ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "NIST AI 800-2@ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "NIST.AI.800-2@ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "800-2.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "AI 800-2.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "AI-800-2.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "NIST AI 800-2.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "NIST.AI.800-2.ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "800-2 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "AI 800-2 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "AI-800-2 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "NIST AI 800-2 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "NIST.AI.800-2 ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "800-2-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "AI 800-2-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "AI-800-2-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "NIST AI 800-2-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "NIST.AI.800-2-ipd": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf",
+              "800-3": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-3.pdf",
+              "AI 800-3": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-3.pdf",
+              "AI-800-3": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-3.pdf",
+              "NIST AI 800-3": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-3.pdf",
+              "NIST.AI.800-3": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-3.pdf",
+              "800-4": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-4.pdf",
+              "AI 800-4": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-4.pdf",
+              "AI-800-4": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-4.pdf",
+              "NIST AI 800-4": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-4.pdf",
+              "NIST.AI.800-4": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-4.pdf"
+            },
+            "item_versions": {
+              "100-1": [
+                {
+                  "id": "100-1",
+                  "release_date": "2023-01",
+                  "status": "current"
+                }
+              ],
+              "100-2": [
+                {
+                  "id": "100-2@e2025",
+                  "version": "e2025",
+                  "release_date": "2025-03",
+                  "status": "current"
+                },
+                {
+                  "id": "100-2@e2023",
+                  "version": "e2023",
+                  "release_date": "2024-01",
+                  "status": "superseded"
+                },
+                {
+                  "id": "100-2@e2023-ipd",
+                  "version": "e2023-ipd",
+                  "release_date": "2023-03",
+                  "status": "draft-obsolete"
+                }
+              ],
+              "100-3": [
+                {
+                  "id": "100-3",
+                  "release_date": "2023-03",
+                  "status": "current"
+                }
+              ],
+              "100-4": [
+                {
+                  "id": "100-4",
+                  "release_date": "2024-11",
+                  "status": "current"
+                },
+                {
+                  "id": "100-4@ipd",
+                  "version": "ipd",
+                  "release_date": "2024-04",
+                  "status": "draft-obsolete"
+                }
+              ],
+              "100-5": [
+                {
+                  "id": "100-5@e2025",
+                  "version": "e2025",
+                  "release_date": "2025-04",
+                  "status": "current"
+                },
+                {
+                  "id": "100-5@ipd",
+                  "version": "ipd",
+                  "release_date": "2024-04",
+                  "status": "draft-obsolete"
+                }
+              ],
+              "100-8": [
+                {
+                  "id": "100-8",
+                  "release_date": "2026-05",
+                  "status": "current"
+                }
+              ],
+              "200-1": [
+                {
+                  "id": "200-1",
+                  "release_date": "2024-03",
+                  "status": "current"
+                }
+              ],
+              "200-3": [
+                {
+                  "id": "200-3",
+                  "release_date": "2026-09",
+                  "status": "current"
+                }
+              ],
+              "600-1": [
+                {
+                  "id": "600-1",
+                  "release_date": "2024-07",
+                  "status": "current"
+                },
+                {
+                  "id": "600-1@ipd",
+                  "version": "ipd",
+                  "release_date": "2024-04",
+                  "status": "draft-obsolete"
+                }
+              ],
+              "700-1": [
+                {
+                  "id": "700-1",
+                  "release_date": "2025-06",
+                  "status": "current"
+                }
+              ],
+              "700-2": [
+                {
+                  "id": "700-2",
+                  "release_date": "2025-11",
+                  "status": "current"
+                }
+              ],
+              "800-1": [
+                {
+                  "id": "800-1@2pd",
+                  "version": "2pd",
+                  "release_date": "2025-01",
+                  "status": "draft"
+                },
+                {
+                  "id": "800-1@ipd",
+                  "version": "ipd",
+                  "release_date": "2024-07",
+                  "status": "draft-obsolete"
+                }
+              ],
+              "800-2": [
+                {
+                  "id": "800-2@ipd",
+                  "version": "ipd",
+                  "release_date": "2026-01",
+                  "status": "draft"
+                }
+              ],
+              "800-3": [
+                {
+                  "id": "800-3",
+                  "release_date": "2026-02",
+                  "status": "current"
+                }
+              ],
+              "800-4": [
+                {
+                  "id": "800-4",
+                  "release_date": "2026-03",
+                  "status": "current"
+                }
+              ]
+            },
+            "examples": [
+              {
+                "input": "100-1",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+              },
+              {
+                "input": "100-2@e2025",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf"
+              },
+              {
+                "input": "600-1",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+              },
+              {
+                "input": "800-1@2pd",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-1.ipd2.pdf"
+              },
+              {
+                "input": "100-1.jpn",
+                "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.jpn.pdf"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "patterns": [
@@ -28196,7 +28784,7 @@
         "official_name": "NIST Special Publications",
         "common_name": "SP",
         "alternate_names": null,
-        "description": "The Special Publications NIST lists on its security site, csrc.nist.gov: SP 800, SP 1800 and a few others. This names the documents. Controls and methods defined in them have their own sources, for example secid:control/nist.gov/800-53@rev5#AC-2.",
+        "description": "The Special Publications NIST lists on its security site, csrc.nist.gov: SP 800, SP 1800 and a few others, and SP 2400-101. This names the documents. Controls and methods defined in them have their own sources, for example secid:control/nist.gov/800-53@rev5#AC-2.",
         "notes": "From the lists on csrc.nist.gov on 2026-12-21, final, withdrawn and draft. A revision is a version of the publication, written as NIST prints it without the space or dot: Rev. 5 is @rev5 (800-53@rev5, 800-57pt1@rev5), Version 2 is @ver2. Where NIST makes the edition part of the number, it stays there (800-63-4). The printed form (SP 800-53 Rev. 5) and NIST's own id (800-53r5) also work. A number or part without a revision links to its latest edition, or to the first part when that edition is in parts. NIST's updates of one edition (upd1) share its SecID, which links to the latest update. A draft carries NIST's mark for its stage: ipd is the initial public draft, 2pd the second, fpd the final one, iprd the initial preliminary draft, iwd the initial working draft (800-82@rev4-ipd, 800-63-4@2pd, 8547@ipd). A number that has a final publication never links to a draft; one that only has drafts links to its latest draft. item_versions lists the editions, newest first, with their status; the first edition of a publication that was revised has no SecID of its own yet and is not in the list.",
         "urls": [
           {
@@ -28215,7 +28803,7 @@
       "children": [
         {
           "patterns": [
-            "^(?:(?:SP |SP-|NIST SP )?(?:500-20|500-172|500-299|500-299@ipd|500-299\\.ipd|500-299 ipd|500-299-ipd|800-1|800-2|800-3|800-4|800-5|800-6|800-7|800-8|800-9|800-10|800-11|800-12|800-12@rev1|800-12r1|800-12 Rev\\. 1|800-12@rev1-ipd|800-12r1\\.ipd|800-12 Rev\\. 1 ipd|800-12r1 ipd|800-12r1-ipd|800-12@r1-ipd|800-12@rev1\\.ipd|800-13|800-14|800-15|800-16|800-16@rev1|800-16r1|800-16 Rev\\. 1|800-16@rev1-2pd|800-16r1\\.2pd|800-16 Rev\\. 1 2pd|800-16r1 2pd|800-16r1-2pd|800-16@r1-2pd|800-16@rev1\\.2pd|800-16@rev1-3pd|800-16r1\\.3pd|800-16 Rev\\. 1 3pd|800-16r1 3pd|800-16r1-3pd|800-16@r1-3pd|800-16@rev1\\.3pd|800-16@rev1-ipd|800-16r1\\.ipd|800-16 Rev\\. 1 ipd|800-16r1 ipd|800-16r1-ipd|800-16@r1-ipd|800-16@rev1\\.ipd|800-17|800-18|800-18@rev1|800-18r1|800-18 Rev\\. 1|800-18@rev2|800-18r2|800-18 Rev\\. 2|800-18@rev2-ipd|800-18r2\\.ipd|800-18 Rev\\. 2 ipd|800-18r2 ipd|800-18r2-ipd|800-18@r2-ipd|800-18@rev2\\.ipd|800-19|800-20|800-21|800-21@e2|800-21e2|800-21 E2|800-22|800-22@rev1|800-22r1|800-22 Rev\\. 1|800-23|800-24|800-25|800-26|800-26@rev1|800-26r1|800-26 Rev\\. 1|800-26@rev1-ipd|800-26r1\\.ipd|800-26 Rev\\. 1 ipd|800-26r1 ipd|800-26r1-ipd|800-26@r1-ipd|800-26@rev1\\.ipd|800-27|800-27@reva|800-27ra|800-27 Rev\\. A|800-28|800-28@ver2|800-28ver2|800-28 Version 2|800-29|800-30|800-30@rev1|800-30r1|800-30 Rev\\. 1|800-31|800-32|800-33|800-34|800-34@rev1|800-34r1|800-34 Rev\\. 1|800-35|800-36|800-37|800-37@rev1|800-37r1|800-37 Rev\\. 1|800-37@rev2|800-37r2|800-37 Rev\\. 2|800-37@rev2-fpd|800-37r2\\.fpd|800-37 Rev\\. 2 fpd|800-37r2 fpd|800-37r2-fpd|800-37@r2-fpd|800-37@rev2\\.fpd|800-37@rev2-ipd|800-37r2\\.ipd|800-37 Rev\\. 2 ipd|800-37r2 ipd|800-37r2-ipd|800-37@r2-ipd|800-37@rev2\\.ipd|800-37@rev2-iprd|800-37r2\\.iprd|800-37 Rev\\. 2 iprd|800-37r2 iprd|800-37r2-iprd|800-37@r2-iprd|800-37@rev2\\.iprd|800-38A|800-38A-add|800-38A@rev1|800-38Ar1|800-38A Rev\\. 1|800-38A@rev1-ipd|800-38Ar1\\.ipd|800-38A Rev\\. 1 ipd|800-38Ar1 ipd|800-38Ar1-ipd|800-38A@r1-ipd|800-38A@rev1\\.ipd|800-38B|800-38C|800-38D|800-38D@rev1|800-38Dr1|800-38D Rev\\. 1|800-38D@rev1-2prd|800-38Dr1\\.2prd|800-38D Rev\\. 1 2prd|800-38Dr1 2prd|800-38Dr1-2prd|800-38D@r1-2prd|800-38D@rev1\\.2prd|800-38D@rev1-iprd|800-38Dr1\\.iprd|800-38D Rev\\. 1 iprd|800-38Dr1 iprd|800-38Dr1-iprd|800-38D@r1-iprd|800-38D@rev1\\.iprd|800-38E|800-38E@rev1|800-38Er1|800-38E Rev\\. 1|800-38E@rev1-ipd|800-38Er1\\.ipd|800-38E Rev\\. 1 ipd|800-38Er1 ipd|800-38Er1-ipd|800-38E@r1-ipd|800-38E@rev1\\.ipd|800-38F|800-38F@rev1|800-38Fr1|800-38F Rev\\. 1|800-38F@rev1-iprd|800-38Fr1\\.iprd|800-38F Rev\\. 1 iprd|800-38Fr1 iprd|800-38Fr1-iprd|800-38F@r1-iprd|800-38F@rev1\\.iprd|800-38G|800-38G@rev1|800-38Gr1|800-38G Rev\\. 1|800-38G@rev1-2pd|800-38Gr1\\.2pd|800-38G Rev\\. 1 2pd|800-38Gr1 2pd|800-38Gr1-2pd|800-38G@r1-2pd|800-38G@rev1\\.2pd|800-38G@rev1-ipd|800-38Gr1\\.ipd|800-38G Rev\\. 1 ipd|800-38Gr1 ipd|800-38Gr1-ipd|800-38G@r1-ipd|800-38G@rev1\\.ipd|800-39|800-40|800-40@rev3|800-40r3|800-40 Rev\\. 3|800-40@rev4|800-40r4|800-40 Rev\\. 4|800-40@rev4-ipd|800-40r4\\.ipd|800-40 Rev\\. 4 ipd|800-40r4 ipd|800-40r4-ipd|800-40@r4-ipd|800-40@rev4\\.ipd|800-40@ver2|800-40ver2|800-40 Version 2|800-41|800-41@rev1|800-41r1|800-41 Rev\\. 1|800-42|800-43|800-44|800-44@ver2|800-44ver2|800-44 Version 2|800-45|800-45@ver2|800-45ver2|800-45 Version 2|800-46|800-46@rev1|800-46r1|800-46 Rev\\. 1|800-46@rev2|800-46r2|800-46 Rev\\. 2|800-46@rev2-ipd|800-46r2\\.ipd|800-46 Rev\\. 2 ipd|800-46r2 ipd|800-46r2-ipd|800-46@r2-ipd|800-46@rev2\\.ipd|800-46@rev3|800-46r3|800-46 Rev\\. 3|800-46@rev3-iprd|800-46r3\\.iprd|800-46 Rev\\. 3 iprd|800-46r3 iprd|800-46r3-iprd|800-46@r3-iprd|800-46@rev3\\.iprd|800-47|800-47@rev1|800-47r1|800-47 Rev\\. 1|800-47@rev1-ipd|800-47r1\\.ipd|800-47 Rev\\. 1 ipd|800-47r1 ipd|800-47r1-ipd|800-47@r1-ipd|800-47@rev1\\.ipd|800-48|800-48@rev1|800-48r1|800-48 Rev\\. 1|800-49|800-50|800-50@rev1|800-50r1|800-50 Rev\\. 1|800-50@rev1-ipd|800-50r1\\.ipd|800-50 Rev\\. 1 ipd|800-50r1 ipd|800-50r1-ipd|800-50@r1-ipd|800-50@rev1\\.ipd|800-50@rev1-iprd|800-50r1\\.iprd|800-50 Rev\\. 1 iprd|800-50r1 iprd|800-50r1-iprd|800-50@r1-iprd|800-50@rev1\\.iprd|800-51|800-51@rev1|800-51r1|800-51 Rev\\. 1|800-52|800-52@rev1|800-52r1|800-52 Rev\\. 1|800-52@rev2|800-52r2|800-52 Rev\\. 2|800-52@rev2-2pd|800-52r2\\.2pd|800-52 Rev\\. 2 2pd|800-52r2 2pd|800-52r2-2pd|800-52@r2-2pd|800-52@rev2\\.2pd|800-52@rev2-ipd|800-52r2\\.ipd|800-52 Rev\\. 2 ipd|800-52r2 ipd|800-52r2-ipd|800-52@r2-ipd|800-52@rev2\\.ipd|800-53|800-53@rev1|800-53r1|800-53 Rev\\. 1|800-53@rev2|800-53r2|800-53 Rev\\. 2|800-53@rev3|800-53r3|800-53 Rev\\. 3|800-53@rev4|800-53r4|800-53 Rev\\. 4|800-53@rev5|800-53r5|800-53 Rev\\. 5|800-53@rev5-fpd|800-53r5\\.fpd|800-53 Rev\\. 5 fpd|800-53r5 fpd|800-53r5-fpd|800-53@r5-fpd|800-53@rev5\\.fpd|800-53@rev5-ipd|800-53r5\\.ipd|800-53 Rev\\. 5 ipd|800-53r5 ipd|800-53r5-ipd|800-53@r5-ipd|800-53@rev5\\.ipd|800-53@rev5-iprd|800-53r5\\.iprd|800-53 Rev\\. 5 iprd|800-53r5 iprd|800-53r5-iprd|800-53@r5-iprd|800-53@rev5\\.iprd|800-53A|800-53A@rev1|800-53Ar1|800-53A Rev\\. 1|800-53A@rev4|800-53Ar4|800-53A Rev\\. 4|800-53A@rev5|800-53Ar5|800-53A Rev\\. 5|800-53A@rev5-ipd|800-53Ar5\\.ipd|800-53A Rev\\. 5 ipd|800-53Ar5 ipd|800-53Ar5-ipd|800-53A@r5-ipd|800-53A@rev5\\.ipd|800-53B|800-53B@ipd|800-53B\\.ipd|800-53B ipd|800-53B-ipd|800-54|800-55|800-55@rev1|800-55r1|800-55 Rev\\. 1|800-55@rev2|800-55r2|800-55 Rev\\. 2|800-55@rev2-iprd|800-55r2\\.iprd|800-55 Rev\\. 2 iprd|800-55r2 iprd|800-55r2-iprd|800-55@r2-iprd|800-55@rev2\\.iprd|800-55@rev2-iwd|800-55r2\\.iwd|800-55 Rev\\. 2 iwd|800-55r2 iwd|800-55r2-iwd|800-55@r2-iwd|800-55@rev2\\.iwd|800-55v1|800-55 Vol\\. 1|800-55v1@ipd|800-55v1\\.ipd|800-55 Vol\\. 1 ipd|800-55v1 ipd|800-55v1-ipd|800-55v2|800-55 Vol\\. 2|800-55v2@ipd|800-55v2\\.ipd|800-55 Vol\\. 2 ipd|800-55v2 ipd|800-55v2-ipd|800-56A|800-56A@rev1|800-56Ar1|800-56A Rev\\. 1|800-56A@rev2|800-56Ar2|800-56A Rev\\. 2|800-56A@rev3|800-56Ar3|800-56A Rev\\. 3|800-56A@rev3-ipd|800-56Ar3\\.ipd|800-56A Rev\\. 3 ipd|800-56Ar3 ipd|800-56Ar3-ipd|800-56A@r3-ipd|800-56A@rev3\\.ipd|800-56B|800-56B@rev1|800-56Br1|800-56B Rev\\. 1|800-56B@rev2|800-56Br2|800-56B Rev\\. 2|800-56B@rev2-ipd|800-56Br2\\.ipd|800-56B Rev\\. 2 ipd|800-56Br2 ipd|800-56Br2-ipd|800-56B@r2-ipd|800-56B@rev2\\.ipd|800-56C|800-56C@rev1|800-56Cr1|800-56C Rev\\. 1|800-56C@rev1-ipd|800-56Cr1\\.ipd|800-56C Rev\\. 1 ipd|800-56Cr1 ipd|800-56Cr1-ipd|800-56C@r1-ipd|800-56C@rev1\\.ipd|800-56C@rev2|800-56Cr2|800-56C Rev\\. 2|800-56C@rev2-ipd|800-56Cr2\\.ipd|800-56C Rev\\. 2 ipd|800-56Cr2 ipd|800-56Cr2-ipd|800-56C@r2-ipd|800-56C@rev2\\.ipd|800-57|800-57pt1|800-57 Part 1|800-57pt1@rev1|800-57pt1r1|800-57 Part 1 Rev\\. 1|800-57pt1@rev2|800-57pt1r2|800-57 Part 1 Rev\\. 2|800-57pt1@rev3|800-57pt1r3|800-57 Part 1 Rev\\. 3|800-57pt1@rev4|800-57pt1r4|800-57 Part 1 Rev\\. 4|800-57pt1@rev5|800-57pt1r5|800-57 Part 1 Rev\\. 5|800-57pt1@rev5-ipd|800-57pt1r5\\.ipd|800-57 Part 1 Rev\\. 5 ipd|800-57pt1r5 ipd|800-57pt1r5-ipd|800-57pt1@r5-ipd|800-57pt1@rev5\\.ipd|800-57pt1@rev6|800-57pt1r6|800-57 Rev\\. 6|800-57pt1@rev6-ipd|800-57pt1r6\\.ipd|800-57 Rev\\. 6 ipd|800-57pt1r6 ipd|800-57pt1r6-ipd|800-57pt1@r6-ipd|800-57pt1@rev6\\.ipd|800-57pt2|800-57 Part 2|800-57pt2@rev1|800-57pt2r1|800-57 Part 2 Rev\\. 1|800-57pt2@rev1-2pd|800-57pt2r1\\.2pd|800-57 Part 2 Rev\\. 1 2pd|800-57pt2r1 2pd|800-57pt2r1-2pd|800-57pt2@r1-2pd|800-57pt2@rev1\\.2pd|800-57pt2@rev1-ipd|800-57pt2r1\\.ipd|800-57 Part 2 Rev\\. 1 ipd|800-57pt2r1 ipd|800-57pt2r1-ipd|800-57pt2@r1-ipd|800-57pt2@rev1\\.ipd|800-57pt3|800-57 Part 3|800-57pt3@rev1|800-57pt3r1|800-57 Part 3 Rev\\. 1|800-58|800-59|800-60|800-60@rev2|800-60r2|800-60 Rev\\. 2|800-60@rev2-iwd|800-60r2\\.iwd|800-60 Rev\\. 2 iwd|800-60r2 iwd|800-60r2-iwd|800-60@r2-iwd|800-60@rev2\\.iwd|800-60v1|800-60 Vol\\. 1|800-60v1@rev1|800-60v1r1|800-60 Vol\\. 1 Rev\\. 1|800-60v2|800-60 Vol\\. 2|800-60v2@rev1|800-60v2r1|800-60 Vol\\. 2 Rev\\. 1|800-61|800-61@rev1|800-61r1|800-61 Rev\\. 1|800-61@rev2|800-61r2|800-61 Rev\\. 2|800-61@rev3|800-61r3|800-61 Rev\\. 3|800-61@rev3-ipd|800-61r3\\.ipd|800-61 Rev\\. 3 ipd|800-61r3 ipd|800-61r3-ipd|800-61@r3-ipd|800-61@rev3\\.ipd|800-63|800-63-1|800-63-2|800-63-3|800-63-3@2pd|800-63-3\\.2pd|800-63-3 2pd|800-63-3-2pd|800-63-3@2prd|800-63-3\\.2prd|800-63-3 2prd|800-63-3-2prd|800-63-3@ipd|800-63-3\\.ipd|800-63-3 ipd|800-63-3-ipd|800-63-3@iprd|800-63-3\\.iprd|800-63-3 iprd|800-63-3-iprd|800-63-4|800-63-4@2pd|800-63-4\\.2pd|800-63-4 2pd|800-63-4-2pd|800-63-4@ipd|800-63-4\\.ipd|800-63-4 ipd|800-63-4-ipd|800-63-4@iprd|800-63-4\\.iprd|800-63-4 iprd|800-63-4-iprd|800-63A|800-63A-4|800-63A-4@2pd|800-63A-4\\.2pd|800-63A-4 2pd|800-63A-4-2pd|800-63A-4@ipd|800-63A-4\\.ipd|800-63A-4 ipd|800-63A-4-ipd|800-63B|800-63B-4|800-63B-4@2pd|800-63B-4\\.2pd|800-63B-4 2pd|800-63B-4-2pd|800-63B-4@ipd|800-63B-4\\.ipd|800-63B-4 ipd|800-63B-4-ipd|800-63Bsup1|800-63C|800-63C-4|800-63C-4@2pd|800-63C-4\\.2pd|800-63C-4 2pd|800-63C-4-2pd|800-63C-4@ipd|800-63C-4\\.ipd|800-63C-4 ipd|800-63C-4-ipd|800-64|800-64@rev1|800-64r1|800-64 Rev\\. 1|800-64@rev2|800-64r2|800-64 Rev\\. 2|800-65|800-65@rev1|800-65r1|800-65 Rev\\. 1|800-65@rev1-ipd|800-65r1\\.ipd|800-65 Rev\\. 1 ipd|800-65r1 ipd|800-65r1-ipd|800-65@r1-ipd|800-65@rev1\\.ipd|800-66|800-66@rev1|800-66r1|800-66 Rev\\. 1|800-66@rev2|800-66r2|800-66 Rev\\. 2|800-66@rev2-ipd|800-66r2\\.ipd|800-66 Rev\\. 2 ipd|800-66r2 ipd|800-66r2-ipd|800-66@r2-ipd|800-66@rev2\\.ipd|800-66@rev2-iprd|800-66r2\\.iprd|800-66 Rev\\. 2 iprd|800-66r2 iprd|800-66r2-iprd|800-66@r2-iprd|800-66@rev2\\.iprd|800-67|800-67@rev1|800-67r1|800-67 Rev\\. 1|800-67@rev2|800-67r2|800-67 Rev\\. 2|800-67@rev2-ipd|800-67r2\\.ipd|800-67 Rev\\. 2 ipd|800-67r2 ipd|800-67r2-ipd|800-67@r2-ipd|800-67@rev2\\.ipd|800-68|800-68@rev1|800-68r1|800-68 Rev\\. 1|800-69|800-70|800-70@rev1|800-70r1|800-70 Rev\\. 1|800-70@rev2|800-70r2|800-70 Rev\\. 2|800-70@rev3|800-70r3|800-70 Rev\\. 3|800-70@rev4|800-70r4|800-70 Rev\\. 4|800-70@rev4-ipd|800-70r4\\.ipd|800-70 Rev\\. 4 ipd|800-70r4 ipd|800-70r4-ipd|800-70@r4-ipd|800-70@rev4\\.ipd|800-70@rev5|800-70r5|800-70 Rev\\. 5|800-70@rev5-ipd|800-70r5\\.ipd|800-70 Rev\\. 5 ipd|800-70r5 ipd|800-70r5-ipd|800-70@r5-ipd|800-70@rev5\\.ipd|800-71|800-71@ipd|800-71\\.ipd|800-71 ipd|800-71-ipd|800-72|800-73|800-73-1|800-73-2|800-73-3|800-73-4|800-73-5|800-73-6|800-73pt1|800-73 Part 1|800-73pt1-5|800-73pt1-5@ipd|800-73pt1-5\\.ipd|800-73pt1-5 ipd|800-73pt1-5-ipd|800-73pt1-6|800-73pt1-6@iwd|800-73pt1-6\\.iwd|800-73pt1-6 iwd|800-73pt1-6-iwd|800-73pt2|800-73 Part 2|800-73pt2-5|800-73pt2-5@ipd|800-73pt2-5\\.ipd|800-73pt2-5 ipd|800-73pt2-5-ipd|800-73pt2-6|800-73pt2-6@iwd|800-73pt2-6\\.iwd|800-73pt2-6 iwd|800-73pt2-6-iwd|800-73pt3|800-73 Part 3|800-73pt3-5|800-73pt3-5@ipd|800-73pt3-5\\.ipd|800-73pt3-5 ipd|800-73pt3-5-ipd|800-76|800-76-1|800-76-2|800-77|800-77@rev1|800-77r1|800-77 Rev\\. 1|800-77@rev1-ipd|800-77r1\\.ipd|800-77 Rev\\. 1 ipd|800-77r1 ipd|800-77r1-ipd|800-77@r1-ipd|800-77@rev1\\.ipd|800-78|800-78-1|800-78-2|800-78-3|800-78-4|800-78-5|800-78-5@ipd|800-78-5\\.ipd|800-78-5 ipd|800-78-5-ipd|800-78-6|800-78-6@iwd|800-78-6\\.iwd|800-78-6 iwd|800-78-6-iwd|800-79|800-79-1|800-79-2|800-79@rev3|800-79r3|800-79 Rev\\. 3|800-79@rev3-ipd|800-79r3\\.ipd|800-79 Rev\\. 3 ipd|800-79r3 ipd|800-79r3-ipd|800-79@r3-ipd|800-79@rev3\\.ipd|800-80|800-80@ipd|800-80\\.ipd|800-80 ipd|800-80-ipd|800-81|800-81-2|800-81@rev1|800-81r1|800-81 Rev\\. 1|800-81@rev3|800-81r3|800-81 Rev\\. 3|800-81@rev3-ipd|800-81r3\\.ipd|800-81 Rev\\. 3 ipd|800-81r3 ipd|800-81r3-ipd|800-81@r3-ipd|800-81@rev3\\.ipd|800-82|800-82@ipd|800-82\\.ipd|800-82 ipd|800-82-ipd|800-82@rev1|800-82r1|800-82 Rev\\. 1|800-82@rev2|800-82r2|800-82 Rev\\. 2|800-82@rev3|800-82r3|800-82 Rev\\. 3|800-82@rev3-ipd|800-82r3\\.ipd|800-82 Rev\\. 3 ipd|800-82r3 ipd|800-82r3-ipd|800-82@r3-ipd|800-82@rev3\\.ipd|800-82@rev3-iprd|800-82r3\\.iprd|800-82 Rev\\. 3 iprd|800-82r3 iprd|800-82r3-iprd|800-82@r3-iprd|800-82@rev3\\.iprd|800-82@rev4|800-82r4|800-82 Rev\\. 4|800-82@rev4-ipd|800-82r4\\.ipd|800-82 Rev\\. 4 ipd|800-82r4 ipd|800-82r4-ipd|800-82@r4-ipd|800-82@rev4\\.ipd|800-82@rev4-iprd|800-82r4\\.iprd|800-82 Rev\\. 4 iprd|800-82r4 iprd|800-82r4-iprd|800-82@r4-iprd|800-82@rev4\\.iprd|800-83|800-83@rev1|800-83r1|800-83 Rev\\. 1|800-84|800-85|800-85A|800-85A-1|800-85A-2|800-85A-4|800-85B|800-85B-1|800-85B-1@ipd|800-85B-1\\.ipd|800-85B-1 ipd|800-85B-1-ipd|800-85B-4|800-85B-4@ipd|800-85B-4\\.ipd|800-85B-4 ipd|800-85B-4-ipd|800-86|800-87|800-87@rev1|800-87r1|800-87 Rev\\. 1|800-87@rev2|800-87r2|800-87 Rev\\. 2|800-88|800-88@rev1|800-88r1|800-88 Rev\\. 1|800-88@rev2|800-88r2|800-88 Rev\\. 2|800-88@rev2-ipd|800-88r2\\.ipd|800-88 Rev\\. 2 ipd|800-88r2 ipd|800-88r2-ipd|800-88@r2-ipd|800-88@rev2\\.ipd|800-89|800-90|800-90@rev1|800-90r1|800-90 Rev\\. 1|800-90A|800-90A@rev1|800-90Ar1|800-90A Rev\\. 1|800-90A@rev2|800-90Ar2|800-90A Rev\\. 2|800-90A@rev2-iprd|800-90Ar2\\.iprd|800-90A Rev\\. 2 iprd|800-90Ar2 iprd|800-90Ar2-iprd|800-90A@r2-iprd|800-90A@rev2\\.iprd|800-90B|800-90B@2pd|800-90B\\.2pd|800-90B 2pd|800-90B-2pd|800-90B@ipd|800-90B\\.ipd|800-90B ipd|800-90B-ipd|800-90C|800-90C@2pd|800-90C\\.2pd|800-90C 2pd|800-90C-2pd|800-90C@3pd|800-90C\\.3pd|800-90C 3pd|800-90C-3pd|800-90C@4pd|800-90C\\.4pd|800-90C 4pd|800-90C-4pd|800-90C@ipd|800-90C\\.ipd|800-90C ipd|800-90C-ipd|800-92|800-92@rev1|800-92r1|800-92 Rev\\. 1|800-92@rev1-ipd|800-92r1\\.ipd|800-92 Rev\\. 1 ipd|800-92r1 ipd|800-92r1-ipd|800-92@r1-ipd|800-92@rev1\\.ipd|800-94|800-94@rev1|800-94r1|800-94 Rev\\. 1|800-94@rev1-ipd|800-94r1\\.ipd|800-94 Rev\\. 1 ipd|800-94r1 ipd|800-94r1-ipd|800-94@r1-ipd|800-94@rev1\\.ipd|800-95|800-96|800-97|800-98|800-100|800-100@rev1|800-100r1|800-100 Rev\\. 1|800-100@rev1-ipd|800-100r1\\.ipd|800-100 Rev\\. 1 ipd|800-100r1 ipd|800-100r1-ipd|800-100@r1-ipd|800-100@rev1\\.ipd|800-100@rev1-iprd|800-100r1\\.iprd|800-100 Rev\\. 1 iprd|800-100r1 iprd|800-100r1-iprd|800-100@r1-iprd|800-100@rev1\\.iprd|800-101|800-101@rev1|800-101r1|800-101 Rev\\. 1|800-102|800-103|800-103@ipd|800-103\\.ipd|800-103 ipd|800-103-ipd|800-104|800-106|800-107|800-107@rev1|800-107r1|800-107 Rev\\. 1|800-108|800-108@rev1|800-108r1|800-108 Rev\\. 1|800-108@rev1-ipd|800-108r1\\.ipd|800-108 Rev\\. 1 ipd|800-108r1 ipd|800-108r1-ipd|800-108@r1-ipd|800-108@rev1\\.ipd|800-108@rev2|800-108r2|800-108 Rev\\. 2|800-108@rev2-iprd|800-108r2\\.iprd|800-108 Rev\\. 2 iprd|800-108r2 iprd|800-108r2-iprd|800-108@r2-iprd|800-108@rev2\\.iprd|800-110|800-110@ipd|800-110\\.ipd|800-110 ipd|800-110-ipd|800-111|800-113|800-114|800-114@rev1|800-114r1|800-114 Rev\\. 1|800-114@rev1-ipd|800-114r1\\.ipd|800-114 Rev\\. 1 ipd|800-114r1 ipd|800-114r1-ipd|800-114@r1-ipd|800-114@rev1\\.ipd|800-115|800-116|800-116@rev1|800-116r1|800-116 Rev\\. 1|800-116@rev1-ipd|800-116r1\\.ipd|800-116 Rev\\. 1 ipd|800-116r1 ipd|800-116r1-ipd|800-116@r1-ipd|800-116@rev1\\.ipd|800-117|800-117@rev1|800-117r1|800-117 Rev\\. 1|800-117@rev1-ipd|800-117r1\\.ipd|800-117 Rev\\. 1 ipd|800-117r1 ipd|800-117r1-ipd|800-117@r1-ipd|800-117@rev1\\.ipd|800-118|800-118@ipd|800-118\\.ipd|800-118 ipd|800-118-ipd|800-119|800-120|800-121|800-121@rev1|800-121r1|800-121 Rev\\. 1|800-121@rev2|800-121r2|800-121 Rev\\. 2|800-121@rev2-ipd|800-121r2\\.ipd|800-121 Rev\\. 2 ipd|800-121r2 ipd|800-121r2-ipd|800-121@r2-ipd|800-121@rev2\\.ipd|800-122|800-123|800-124|800-124@rev1|800-124r1|800-124 Rev\\. 1|800-124@rev2|800-124r2|800-124 Rev\\. 2|800-124@rev2-ipd|800-124r2\\.ipd|800-124 Rev\\. 2 ipd|800-124r2 ipd|800-124r2-ipd|800-124@r2-ipd|800-124@rev2\\.ipd|800-125|800-125A|800-125A@2pd|800-125A\\.2pd|800-125A 2pd|800-125A-2pd|800-125A@ipd|800-125A\\.ipd|800-125A ipd|800-125A-ipd|800-125A@rev1|800-125Ar1|800-125A Rev\\. 1|800-125A@rev1-ipd|800-125Ar1\\.ipd|800-125A Rev\\. 1 ipd|800-125Ar1 ipd|800-125Ar1-ipd|800-125A@r1-ipd|800-125A@rev1\\.ipd|800-125B|800-126|800-126@rev1|800-126r1|800-126 Rev\\. 1|800-126@rev2|800-126r2|800-126 Rev\\. 2|800-126@rev3|800-126r3|800-126 Rev\\. 3|800-126@rev3-ipd|800-126r3\\.ipd|800-126 Rev\\. 3 ipd|800-126r3 ipd|800-126r3-ipd|800-126@r3-ipd|800-126@rev3\\.ipd|800-126@rev4|800-126r4|800-126 Rev\\. 4|800-126@rev4-ipd|800-126r4\\.ipd|800-126 Rev\\. 4 ipd|800-126r4 ipd|800-126r4-ipd|800-126@r4-ipd|800-126@rev4\\.ipd|800-126A|800-126A@ipd|800-126A\\.ipd|800-126A ipd|800-126A-ipd|800-126A@rev4|800-126Ar4|800-126A Rev\\. 4|800-126A@rev4-ipd|800-126Ar4\\.ipd|800-126A Rev\\. 4 ipd|800-126Ar4 ipd|800-126Ar4-ipd|800-126A@r4-ipd|800-126A@rev4\\.ipd|800-127|800-128|800-130|800-131|800-131@ipd|800-131\\.ipd|800-131 ipd|800-131-ipd|800-131A|800-131A@rev1|800-131Ar1|800-131A Rev\\. 1|800-131A@rev2|800-131Ar2|800-131A Rev\\. 2|800-131A@rev2-ipd|800-131Ar2\\.ipd|800-131A Rev\\. 2 ipd|800-131Ar2 ipd|800-131Ar2-ipd|800-131A@r2-ipd|800-131A@rev2\\.ipd|800-131A@rev3|800-131Ar3|800-131A Rev\\. 3|800-131A@rev3-ipd|800-131Ar3\\.ipd|800-131A Rev\\. 3 ipd|800-131Ar3 ipd|800-131Ar3-ipd|800-131A@r3-ipd|800-131A@rev3\\.ipd|800-131B|800-131B@ipd|800-131B\\.ipd|800-131B ipd|800-131B-ipd|800-131C|800-131C@ipd|800-131C\\.ipd|800-131C ipd|800-131C-ipd|800-132|800-133|800-133@rev1|800-133r1|800-133 Rev\\. 1|800-133@rev1-ipd|800-133r1\\.ipd|800-133 Rev\\. 1 ipd|800-133r1 ipd|800-133r1-ipd|800-133@r1-ipd|800-133@rev1\\.ipd|800-133@rev2|800-133r2|800-133 Rev\\. 2|800-133@rev2-ipd|800-133r2\\.ipd|800-133 Rev\\. 2 ipd|800-133r2 ipd|800-133r2-ipd|800-133@r2-ipd|800-133@rev2\\.ipd|800-133@rev3|800-133r3|800-133 Rev\\. 3|800-133@rev3-ipd|800-133r3\\.ipd|800-133 Rev\\. 3 ipd|800-133r3 ipd|800-133r3-ipd|800-133@r3-ipd|800-133@rev3\\.ipd|800-135|800-135@rev1|800-135r1|800-135 Rev\\. 1|800-137|800-137A|800-137A@ipd|800-137A\\.ipd|800-137A ipd|800-137A-ipd|800-140|800-140@ipd|800-140\\.ipd|800-140 ipd|800-140-ipd|800-140A|800-140A@ipd|800-140A\\.ipd|800-140A ipd|800-140A-ipd|800-140B|800-140B@ipd|800-140B\\.ipd|800-140B ipd|800-140B-ipd|800-140B@rev1|800-140Br1|800-140B Rev\\. 1|800-140B@rev1-2pd|800-140Br1\\.2pd|800-140B Rev\\. 1 2pd|800-140Br1 2pd|800-140Br1-2pd|800-140B@r1-2pd|800-140B@rev1\\.2pd|800-140B@rev1-ipd|800-140Br1\\.ipd|800-140B Rev\\. 1 ipd|800-140Br1 ipd|800-140Br1-ipd|800-140B@r1-ipd|800-140B@rev1\\.ipd|800-140C|800-140C@ipd|800-140C\\.ipd|800-140C ipd|800-140C-ipd|800-140C@rev1|800-140Cr1|800-140C Rev\\. 1|800-140C@rev1-2pd|800-140Cr1\\.2pd|800-140C Rev\\. 1 2pd|800-140Cr1 2pd|800-140Cr1-2pd|800-140C@r1-2pd|800-140C@rev1\\.2pd|800-140C@rev1-ipd|800-140Cr1\\.ipd|800-140C Rev\\. 1 ipd|800-140Cr1 ipd|800-140Cr1-ipd|800-140C@r1-ipd|800-140C@rev1\\.ipd|800-140C@rev2|800-140Cr2|800-140C Rev\\. 2|800-140D|800-140D@ipd|800-140D\\.ipd|800-140D ipd|800-140D-ipd|800-140D@rev1|800-140Dr1|800-140D Rev\\. 1|800-140D@rev1-2pd|800-140Dr1\\.2pd|800-140D Rev\\. 1 2pd|800-140Dr1 2pd|800-140Dr1-2pd|800-140D@r1-2pd|800-140D@rev1\\.2pd|800-140D@rev1-ipd|800-140Dr1\\.ipd|800-140D Rev\\. 1 ipd|800-140Dr1 ipd|800-140Dr1-ipd|800-140D@r1-ipd|800-140D@rev1\\.ipd|800-140D@rev2|800-140Dr2|800-140D Rev\\. 2|800-140E|800-140E@ipd|800-140E\\.ipd|800-140E ipd|800-140E-ipd|800-140F|800-140F@ipd|800-140F\\.ipd|800-140F ipd|800-140F-ipd|800-140F@rev1|800-140Fr1|800-140F Rev\\. 1|800-140F@rev1-ipd|800-140Fr1\\.ipd|800-140F Rev\\. 1 ipd|800-140Fr1 ipd|800-140Fr1-ipd|800-140F@r1-ipd|800-140F@rev1\\.ipd|800-142|800-144|800-145|800-146|800-147|800-147B|800-150|800-150@ipd|800-150\\.ipd|800-150 ipd|800-150-ipd|800-152|800-153|800-154|800-154@ipd|800-154\\.ipd|800-154 ipd|800-154-ipd|800-155|800-155@ipd|800-155\\.ipd|800-155 ipd|800-155-ipd|800-156|800-157|800-157@rev1|800-157r1|800-157 Rev\\. 1|800-157@rev1-fpd|800-157r1\\.fpd|800-157 Rev\\. 1 fpd|800-157r1 fpd|800-157r1-fpd|800-157@r1-fpd|800-157@rev1\\.fpd|800-157@rev1-ipd|800-157r1\\.ipd|800-157 Rev\\. 1 ipd|800-157r1 ipd|800-157r1-ipd|800-157@r1-ipd|800-157@rev1\\.ipd|800-160|800-160@2pd|800-160\\.2pd|800-160 2pd|800-160-2pd|800-160@fpd|800-160\\.fpd|800-160 fpd|800-160-fpd|800-160@ipd|800-160\\.ipd|800-160 ipd|800-160-ipd|800-160v1|800-160 Vol\\. 1|800-160v1@rev1|800-160v1r1|800-160 Vol\\. 1 Rev\\. 1|800-160v1@rev1-fpd|800-160v1r1\\.fpd|800-160 Vol\\. 1 Rev\\. 1 fpd|800-160v1r1 fpd|800-160v1r1-fpd|800-160v1@r1-fpd|800-160v1@rev1\\.fpd|800-160v1@rev1-ipd|800-160v1r1\\.ipd|800-160 Vol\\. 1 Rev\\. 1 ipd|800-160v1r1 ipd|800-160v1r1-ipd|800-160v1@r1-ipd|800-160v1@rev1\\.ipd|800-160v2|800-160 Vol\\. 2|800-160v2@fpd|800-160v2\\.fpd|800-160 Vol\\. 2 fpd|800-160v2 fpd|800-160v2-fpd|800-160v2@ipd|800-160v2\\.ipd|800-160 Vol\\. 2 ipd|800-160v2 ipd|800-160v2-ipd|800-160v2@rev1|800-160v2r1|800-160 Vol\\. 2 Rev\\. 1|800-160v2@rev1-ipd|800-160v2r1\\.ipd|800-160 Vol\\. 2 Rev\\. 1 ipd|800-160v2r1 ipd|800-160v2r1-ipd|800-160v2@r1-ipd|800-160v2@rev1\\.ipd|800-161|800-161@rev1|800-161r1|800-161 Rev\\. 1|800-161@rev1-2pd|800-161r1\\.2pd|800-161 Rev\\. 1 2pd|800-161r1 2pd|800-161r1-2pd|800-161@r1-2pd|800-161@rev1\\.2pd|800-161@rev1-ipd|800-161r1\\.ipd|800-161 Rev\\. 1 ipd|800-161r1 ipd|800-161r1-ipd|800-161@r1-ipd|800-161@rev1\\.ipd|800-161@rev1-iprd|800-161r1\\.iprd|800-161 Rev\\. 1 iprd|800-161r1 iprd|800-161r1-iprd|800-161@r1-iprd|800-161@rev1\\.iprd|800-162|800-163|800-163@rev1|800-163r1|800-163 Rev\\. 1|800-163@rev1-ipd|800-163r1\\.ipd|800-163 Rev\\. 1 ipd|800-163r1 ipd|800-163r1-ipd|800-163@r1-ipd|800-163@rev1\\.ipd|800-164|800-164@ipd|800-164\\.ipd|800-164 ipd|800-164-ipd|800-165|800-166|800-167|800-168|800-170|800-171|800-171@rev1|800-171r1|800-171 Rev\\. 1|800-171@rev1-ipd|800-171r1\\.ipd|800-171 Rev\\. 1 ipd|800-171r1 ipd|800-171r1-ipd|800-171@r1-ipd|800-171@rev1\\.ipd|800-171@rev2|800-171r2|800-171 Rev\\. 2|800-171@rev2-ipd|800-171r2\\.ipd|800-171 Rev\\. 2 ipd|800-171r2 ipd|800-171r2-ipd|800-171@r2-ipd|800-171@rev2\\.ipd|800-171@rev3|800-171r3|800-171 Rev\\. 3|800-171@rev3-fpd|800-171r3\\.fpd|800-171 Rev\\. 3 fpd|800-171r3 fpd|800-171r3-fpd|800-171@r3-fpd|800-171@rev3\\.fpd|800-171@rev3-ipd|800-171r3\\.ipd|800-171 Rev\\. 3 ipd|800-171r3 ipd|800-171r3-ipd|800-171@r3-ipd|800-171@rev3\\.ipd|800-171@rev3-iprd|800-171r3\\.iprd|800-171 Rev\\. 3 iprd|800-171r3 iprd|800-171r3-iprd|800-171@r3-iprd|800-171@rev3\\.iprd|800-171A|800-171A@fpd|800-171A\\.fpd|800-171A fpd|800-171A-fpd|800-171A@ipd|800-171A\\.ipd|800-171A ipd|800-171A-ipd|800-171A@rev3|800-171Ar3|800-171A Rev\\. 3|800-171A@rev3-ipd|800-171Ar3\\.ipd|800-171A Rev\\. 3 ipd|800-171Ar3 ipd|800-171Ar3-ipd|800-171A@r3-ipd|800-171A@rev3\\.ipd|800-171B|800-171B@ipd|800-171B\\.ipd|800-171B ipd|800-171B-ipd|800-172|800-172@fpd|800-172\\.fpd|800-172 fpd|800-172-fpd|800-172@rev3|800-172r3|800-172 Rev\\. 3|800-172@rev3-fpd|800-172r3\\.fpd|800-172 Rev\\. 3 fpd|800-172r3 fpd|800-172r3-fpd|800-172@r3-fpd|800-172@rev3\\.fpd|800-172@rev3-ipd|800-172r3\\.ipd|800-172 Rev\\. 3 ipd|800-172r3 ipd|800-172r3-ipd|800-172@r3-ipd|800-172@rev3\\.ipd|800-172A|800-172A@ipd|800-172A\\.ipd|800-172A ipd|800-172A-ipd|800-172A@rev3|800-172Ar3|800-172A Rev\\. 3|800-172A@rev3-ipd|800-172Ar3\\.ipd|800-172A Rev\\. 3 ipd|800-172Ar3 ipd|800-172Ar3-ipd|800-172A@r3-ipd|800-172A@rev3\\.ipd|800-175A|800-175A@ipd|800-175A\\.ipd|800-175A ipd|800-175A-ipd|800-175B|800-175B@ipd|800-175B\\.ipd|800-175B ipd|800-175B-ipd|800-175B@rev1|800-175Br1|800-175B Rev\\. 1|800-175B@rev1-ipd|800-175Br1\\.ipd|800-175B Rev\\. 1 ipd|800-175Br1 ipd|800-175Br1-ipd|800-175B@r1-ipd|800-175B@rev1\\.ipd|800-176|800-177|800-177@ipd|800-177\\.ipd|800-177 ipd|800-177-ipd|800-177@rev1|800-177r1|800-177 Rev\\. 1|800-177@rev1-2pd|800-177r1\\.2pd|800-177 Rev\\. 1 2pd|800-177r1 2pd|800-177r1-2pd|800-177@r1-2pd|800-177@rev1\\.2pd|800-177@rev1-ipd|800-177r1\\.ipd|800-177 Rev\\. 1 ipd|800-177r1 ipd|800-177r1-ipd|800-177@r1-ipd|800-177@rev1\\.ipd|800-178|800-178@ipd|800-178\\.ipd|800-178 ipd|800-178-ipd|800-179|800-179@ipd|800-179\\.ipd|800-179 ipd|800-179-ipd|800-179@rev1|800-179r1|800-179 Rev\\. 1|800-179@rev1-ipd|800-179r1\\.ipd|800-179 Rev\\. 1 ipd|800-179r1 ipd|800-179r1-ipd|800-179@r1-ipd|800-179@rev1\\.ipd|800-180|800-180@ipd|800-180\\.ipd|800-180 ipd|800-180-ipd|800-181|800-181@ipd|800-181\\.ipd|800-181 ipd|800-181-ipd|800-181@rev1|800-181r1|800-181 Rev\\. 1|800-181@rev1-ipd|800-181r1\\.ipd|800-181 Rev\\. 1 ipd|800-181r1 ipd|800-181r1-ipd|800-181@r1-ipd|800-181@rev1\\.ipd|800-182|800-183|800-184|800-184@ipd|800-184\\.ipd|800-184 ipd|800-184-ipd|800-185|800-185@ipd|800-185\\.ipd|800-185 ipd|800-185-ipd|800-185@rev1|800-185r1|800-185 Rev\\. 1|800-185@rev1-ipd|800-185r1\\.ipd|800-185 Rev\\. 1 ipd|800-185r1 ipd|800-185r1-ipd|800-185@r1-ipd|800-185@rev1\\.ipd|800-186|800-186@ipd|800-186\\.ipd|800-186 ipd|800-186-ipd|800-187|800-187@ipd|800-187\\.ipd|800-187 ipd|800-187-ipd|800-188|800-188@2pd|800-188\\.2pd|800-188 2pd|800-188-2pd|800-188@3pd|800-188\\.3pd|800-188 3pd|800-188-3pd|800-188@ipd|800-188\\.ipd|800-188 ipd|800-188-ipd|800-189|800-189@2pd|800-189\\.2pd|800-189 2pd|800-189-2pd|800-189@ipd|800-189\\.ipd|800-189 ipd|800-189-ipd|800-189@rev1|800-189r1|800-189 Rev\\. 1|800-189@rev1-ipd|800-189r1\\.ipd|800-189 Rev\\. 1 ipd|800-189r1 ipd|800-189r1-ipd|800-189@r1-ipd|800-189@rev1\\.ipd|800-190|800-190@2pd|800-190\\.2pd|800-190 2pd|800-190-2pd|800-190@ipd|800-190\\.ipd|800-190 ipd|800-190-ipd|800-191|800-191@ipd|800-191\\.ipd|800-191 ipd|800-191-ipd|800-192|800-193|800-193@ipd|800-193\\.ipd|800-193 ipd|800-193-ipd|800-195|800-197|800-197@iprd|800-197\\.iprd|800-197 iprd|800-197-iprd|800-197A|800-197A@iprd|800-197A\\.iprd|800-197A iprd|800-197A-iprd|800-201|800-201@ipd|800-201\\.ipd|800-201 ipd|800-201-ipd|800-202|800-202@ipd|800-202\\.ipd|800-202 ipd|800-202-ipd|800-203|800-204|800-204@ipd|800-204\\.ipd|800-204 ipd|800-204-ipd|800-204A|800-204A@ipd|800-204A\\.ipd|800-204A ipd|800-204A-ipd|800-204B|800-204B@ipd|800-204B\\.ipd|800-204B ipd|800-204B-ipd|800-204C|800-204C@ipd|800-204C\\.ipd|800-204C ipd|800-204C-ipd|800-204D|800-204D@ipd|800-204D\\.ipd|800-204D ipd|800-204D-ipd|800-205|800-205@ipd|800-205\\.ipd|800-205 ipd|800-205-ipd|800-206|800-207|800-207@2pd|800-207\\.2pd|800-207 2pd|800-207-2pd|800-207@ipd|800-207\\.ipd|800-207 ipd|800-207-ipd|800-207A|800-207A@ipd|800-207A\\.ipd|800-207A ipd|800-207A-ipd|800-208|800-208@ipd|800-208\\.ipd|800-208 ipd|800-208-ipd|800-209|800-209@ipd|800-209\\.ipd|800-209 ipd|800-209-ipd|800-209@rev1|800-209r1|800-209 Rev\\. 1|800-209@rev1-ipd|800-209r1\\.ipd|800-209 Rev\\. 1 ipd|800-209r1 ipd|800-209r1-ipd|800-209@r1-ipd|800-209@rev1\\.ipd|800-210|800-210@ipd|800-210\\.ipd|800-210 ipd|800-210-ipd|800-211|800-213|800-213@ipd|800-213\\.ipd|800-213 ipd|800-213-ipd|800-213@rev1|800-213r1|800-213 Rev\\. 1|800-213@rev1-ipd|800-213r1\\.ipd|800-213 Rev\\. 1 ipd|800-213r1 ipd|800-213r1-ipd|800-213@r1-ipd|800-213@rev1\\.ipd|800-213A|800-213A@rev1|800-213Ar1|800-213A Rev\\. 1|800-213A@rev1-iprd|800-213Ar1\\.iprd|800-213A Rev\\. 1 iprd|800-213Ar1 iprd|800-213Ar1-iprd|800-213A@r1-iprd|800-213A@rev1\\.iprd|800-214|800-215|800-215@ipd|800-215\\.ipd|800-215 ipd|800-215-ipd|800-216|800-216@ipd|800-216\\.ipd|800-216 ipd|800-216-ipd|800-217|800-217@fpd|800-217\\.fpd|800-217 fpd|800-217-fpd|800-217@ipd|800-217\\.ipd|800-217 ipd|800-217-ipd|800-218|800-218@ipd|800-218\\.ipd|800-218 ipd|800-218-ipd|800-218@rev1|800-218r1|800-218 Rev\\. 1|800-218@rev1-ipd|800-218r1\\.ipd|800-218 Rev\\. 1 ipd|800-218r1 ipd|800-218r1-ipd|800-218@r1-ipd|800-218@rev1\\.ipd|800-218A|800-218A@ipd|800-218A\\.ipd|800-218A ipd|800-218A-ipd|800-219|800-219@ipd|800-219\\.ipd|800-219 ipd|800-219-ipd|800-219@rev1|800-219r1|800-219 Rev\\. 1|800-219@rev1-ipd|800-219r1\\.ipd|800-219 Rev\\. 1 ipd|800-219r1 ipd|800-219r1-ipd|800-219@r1-ipd|800-219@rev1\\.ipd|800-219@rev2|800-219r2|800-219 Rev\\. 2|800-219@rev2-ipd|800-219r2\\.ipd|800-219 Rev\\. 2 ipd|800-219r2 ipd|800-219r2-ipd|800-219@r2-ipd|800-219@rev2\\.ipd|800-220|800-221|800-221@ipd|800-221\\.ipd|800-221 ipd|800-221-ipd|800-221@rev1|800-221r1|800-221 Rev\\. 1|800-221@rev1-ipd|800-221r1\\.ipd|800-221 Rev\\. 1 ipd|800-221r1 ipd|800-221r1-ipd|800-221@r1-ipd|800-221@rev1\\.ipd|800-221A|800-221A@ipd|800-221A\\.ipd|800-221A ipd|800-221A-ipd|800-223|800-223@ipd|800-223\\.ipd|800-223 ipd|800-223-ipd|800-224|800-224@ipd|800-224\\.ipd|800-224 ipd|800-224-ipd|800-225|800-226|800-226@ipd|800-226\\.ipd|800-226 ipd|800-226-ipd|800-227|800-227@ipd|800-227\\.ipd|800-227 ipd|800-227-ipd|800-228|800-228@ipd|800-228\\.ipd|800-228 ipd|800-228-ipd|800-228A|800-228A@ipd|800-228A\\.ipd|800-228A ipd|800-228A-ipd|800-229|800-230|800-230@ipd|800-230\\.ipd|800-230 ipd|800-230-ipd|800-231|800-232|800-232@ipd|800-232\\.ipd|800-232 ipd|800-232-ipd|800-233|800-233@ipd|800-233\\.ipd|800-233 ipd|800-233-ipd|800-234|800-234@ipd|800-234\\.ipd|800-234 ipd|800-234-ipd|800-236|800-238|800-239|800-239@ipd|800-239\\.ipd|800-239 ipd|800-239-ipd|1302|1302@ipd|1302\\.ipd|1302 ipd|1302-ipd|1303|1303@ipd|1303\\.ipd|1303 ipd|1303-ipd|1305|1305@ipd|1305\\.ipd|1305 ipd|1305-ipd|1308|1308@2pd|1308\\.2pd|1308 2pd|1308-2pd|1308@ipd|1308\\.ipd|1308 ipd|1308-ipd|1326|1326@ipd|1326\\.ipd|1326 ipd|1326-ipd|1334|1334@ipd|1334\\.ipd|1334 ipd|1334-ipd|1347|1347@ipd|1347\\.ipd|1347 ipd|1347-ipd|1500-4|1500-4@rev1|1500-4r1|1500-4 Rev\\. 1|1800-1|1800-1@ipd|1800-1\\.ipd|1800-1 ipd|1800-1-ipd|1800-2|1800-2@ipd|1800-2\\.ipd|1800-2 ipd|1800-2-ipd|1800-3|1800-3@2pd|1800-3\\.2pd|1800-3 2pd|1800-3-2pd|1800-3@ipd|1800-3\\.ipd|1800-3 ipd|1800-3-ipd|1800-4|1800-4@ipd|1800-4\\.ipd|1800-4 ipd|1800-4-ipd|1800-5|1800-5@ipd|1800-5\\.ipd|1800-5 ipd|1800-5-ipd|1800-6|1800-6@ipd|1800-6\\.ipd|1800-6 ipd|1800-6-ipd|1800-7|1800-7@ipd|1800-7\\.ipd|1800-7 ipd|1800-7-ipd|1800-8|1800-8@ipd|1800-8\\.ipd|1800-8 ipd|1800-8-ipd|1800-9|1800-9@ipd|1800-9\\.ipd|1800-9 ipd|1800-9-ipd|1800-10|1800-10@ipd|1800-10\\.ipd|1800-10 ipd|1800-10-ipd|1800-11|1800-11@ipd|1800-11\\.ipd|1800-11 ipd|1800-11-ipd|1800-12|1800-12@2pd|1800-12\\.2pd|1800-12 2pd|1800-12-2pd|1800-12@ipd|1800-12\\.ipd|1800-12 ipd|1800-12-ipd|1800-13|1800-13@2pd|1800-13\\.2pd|1800-13 2pd|1800-13-2pd|1800-13@ipd|1800-13\\.ipd|1800-13 ipd|1800-13-ipd|1800-14|1800-14@ipd|1800-14\\.ipd|1800-14 ipd|1800-14-ipd|1800-15|1800-15@2prd|1800-15\\.2prd|1800-15 2prd|1800-15-2prd|1800-15@ipd|1800-15\\.ipd|1800-15 ipd|1800-15-ipd|1800-15@iprd|1800-15\\.iprd|1800-15 iprd|1800-15-iprd|1800-16|1800-16@ipd|1800-16\\.ipd|1800-16 ipd|1800-16-ipd|1800-16@iprd|1800-16\\.iprd|1800-16 iprd|1800-16-iprd|1800-17|1800-17@ipd|1800-17\\.ipd|1800-17 ipd|1800-17-ipd|1800-18|1800-18@ipd|1800-18\\.ipd|1800-18 ipd|1800-18-ipd|1800-19|1800-19@ipd|1800-19\\.ipd|1800-19 ipd|1800-19-ipd|1800-19@iprd|1800-19\\.iprd|1800-19 iprd|1800-19-iprd|1800-21|1800-21@ipd|1800-21\\.ipd|1800-21 ipd|1800-21-ipd|1800-22|1800-22@2pd|1800-22\\.2pd|1800-22 2pd|1800-22-2pd|1800-22@ipd|1800-22\\.ipd|1800-22 ipd|1800-22-ipd|1800-23|1800-23@ipd|1800-23\\.ipd|1800-23 ipd|1800-23-ipd|1800-24|1800-24@ipd|1800-24\\.ipd|1800-24 ipd|1800-24-ipd|1800-25|1800-25@ipd|1800-25\\.ipd|1800-25 ipd|1800-25-ipd|1800-26|1800-26@ipd|1800-26\\.ipd|1800-26 ipd|1800-26-ipd|1800-27|1800-27@ipd|1800-27\\.ipd|1800-27 ipd|1800-27-ipd|1800-28|1800-28@ipd|1800-28\\.ipd|1800-28 ipd|1800-28-ipd|1800-29|1800-29@ipd|1800-29\\.ipd|1800-29 ipd|1800-29-ipd|1800-30|1800-30@2pd|1800-30\\.2pd|1800-30 2pd|1800-30-2pd|1800-30@ipd|1800-30\\.ipd|1800-30 ipd|1800-30-ipd|1800-31|1800-31@ipd|1800-31\\.ipd|1800-31 ipd|1800-31-ipd|1800-31@iprd|1800-31\\.iprd|1800-31 iprd|1800-31-iprd|1800-32|1800-32@ipd|1800-32\\.ipd|1800-32 ipd|1800-32-ipd|1800-32@iprd|1800-32\\.iprd|1800-32 iprd|1800-32-iprd|1800-33|1800-33@ipd|1800-33\\.ipd|1800-33 ipd|1800-33-ipd|1800-33@iprd|1800-33\\.iprd|1800-33 iprd|1800-33-iprd|1800-34|1800-34@ipd|1800-34\\.ipd|1800-34 ipd|1800-34-ipd|1800-34@iprd|1800-34\\.iprd|1800-34 iprd|1800-34-iprd|1800-35|1800-35@2prd|1800-35\\.2prd|1800-35 2prd|1800-35-2prd|1800-35@2prd-1|1800-35\\.2prd-\\(1\\)|1800-35 2prd-1|1800-35 2prd-\\(1\\)|1800-35-2prd-\\(1\\)|1800-35@3prd|1800-35\\.3prd|1800-35 3prd|1800-35-3prd|1800-35@4prd|1800-35\\.4prd|1800-35 4prd|1800-35-4prd|1800-35@ipd|1800-35\\.ipd|1800-35 ipd|1800-35-ipd|1800-35@iprd|1800-35\\.iprd|1800-35 iprd|1800-35-iprd|1800-36|1800-36@2prd|1800-36\\.2prd|1800-36 2prd|1800-36-2prd|1800-36@ipd|1800-36\\.ipd|1800-36 ipd|1800-36-ipd|1800-36@iprd|1800-36\\.iprd|1800-36 iprd|1800-36-iprd|1800-36@iprd-1|1800-36\\.iprd-\\(1\\)|1800-36 iprd-1|1800-36 iprd-\\(1\\)|1800-36-iprd-\\(1\\)|1800-37|1800-37@2prd|1800-37\\.2prd|1800-37 2prd|1800-37-2prd|1800-37@iprd|1800-37\\.iprd|1800-37 iprd|1800-37-iprd|1800-38|1800-38@iprd|1800-38\\.iprd|1800-38 iprd|1800-38-iprd|1800-38@iprd-1|1800-38\\.iprd-\\(1\\)|1800-38 iprd-1|1800-38 iprd-\\(1\\)|1800-38-iprd-\\(1\\)|1800-39|1800-39@ipd|1800-39\\.ipd|1800-39 ipd|1800-39-ipd|1800-39@iprd|1800-39\\.iprd|1800-39 iprd|1800-39-iprd|1800-40|1800-40@ipd|1800-40\\.ipd|1800-40 ipd|1800-40-ipd|1800-40@iprd|1800-40\\.iprd|1800-40 iprd|1800-40-iprd|1800-41|1800-41@ipd|1800-41\\.ipd|1800-41 ipd|1800-41-ipd|1800-42|1800-42@2pd|1800-42\\.2pd|1800-42 2pd|1800-42-2pd|1800-42@ipd|1800-42\\.ipd|1800-42 ipd|1800-42-ipd|1800-43|1800-43@ipd|1800-43\\.ipd|1800-43 ipd|1800-43-ipd|1800-44|1800-44@iprd|1800-44\\.iprd|1800-44 iprd|1800-44-iprd|1800-45|500-20e1977|800-22r1a|800-38a-add|800-38b|800-38c|800-38d|800-38e|800-53a|800-53ar1|800-56a|800-56b|800-56br1|800-56c|800-57p1r2006|800-57p1r2007|800-57p1r3|800-57p2|800-57p3|800-60ver2v2|800-63v1\\.0\\.1|800-63a|800-63b|800-63c|800-85a-1|800-85a-2|800-85b|800-87ver1|800-87ver1e2006|800-90a|800-131a)|800-12@Rev\\. 1|800-12@Rev\\.1|800-12@r1|800-16@Rev\\. 1|800-16@Rev\\.1|800-16@r1|800-18@Rev\\. 1|800-18@Rev\\.1|800-18@r1|800-18@Rev\\. 2|800-18@Rev\\.2|800-18@r2|800-21@E2|800-22@Rev\\. 1|800-22@Rev\\.1|800-22@r1|800-26@Rev\\. 1|800-26@Rev\\.1|800-26@r1|800-27@Rev\\. A|800-27@Rev\\.A|800-27@ra|800-27@revA|800-28@Version 2|800-28@Version2|800-30@Rev\\. 1|800-30@Rev\\.1|800-30@r1|800-34@Rev\\. 1|800-34@Rev\\.1|800-34@r1|800-37@Rev\\. 1|800-37@Rev\\.1|800-37@r1|800-37@Rev\\. 2|800-37@Rev\\.2|800-37@r2|800-38A@Rev\\. 1|800-38A@Rev\\.1|800-38A@r1|800-38D@Rev\\. 1|800-38D@Rev\\.1|800-38D@r1|800-38E@Rev\\. 1|800-38E@Rev\\.1|800-38E@r1|800-38F@Rev\\. 1|800-38F@Rev\\.1|800-38F@r1|800-38G@Rev\\. 1|800-38G@Rev\\.1|800-38G@r1|800-40@Rev\\. 3|800-40@Rev\\.3|800-40@r3|800-40@Rev\\. 4|800-40@Rev\\.4|800-40@r4|800-40@Version 2|800-40@Version2|800-41@Rev\\. 1|800-41@Rev\\.1|800-41@r1|800-44@Version 2|800-44@Version2|800-45@Version 2|800-45@Version2|800-46@Rev\\. 1|800-46@Rev\\.1|800-46@r1|800-46@Rev\\. 2|800-46@Rev\\.2|800-46@r2|800-46@Rev\\. 3|800-46@Rev\\.3|800-46@r3|800-47@Rev\\. 1|800-47@Rev\\.1|800-47@r1|800-48@Rev\\. 1|800-48@Rev\\.1|800-48@r1|800-50@Rev\\. 1|800-50@Rev\\.1|800-50@r1|800-51@Rev\\. 1|800-51@Rev\\.1|800-51@r1|800-52@Rev\\. 1|800-52@Rev\\.1|800-52@r1|800-52@Rev\\. 2|800-52@Rev\\.2|800-52@r2|800-53@Rev\\. 1|800-53@Rev\\.1|800-53@r1|800-53@Rev\\. 2|800-53@Rev\\.2|800-53@r2|800-53@Rev\\. 3|800-53@Rev\\.3|800-53@r3|800-53@Rev\\. 4|800-53@Rev\\.4|800-53@r4|800-53@Rev\\. 5|800-53@Rev\\.5|800-53@r5|800-53A@Rev\\. 1|800-53A@Rev\\.1|800-53A@r1|800-53A@Rev\\. 4|800-53A@Rev\\.4|800-53A@r4|800-53A@Rev\\. 5|800-53A@Rev\\.5|800-53A@r5|800-55@Rev\\. 1|800-55@Rev\\.1|800-55@r1|800-55@Rev\\. 2|800-55@Rev\\.2|800-55@r2|800-56A@Rev\\. 1|800-56A@Rev\\.1|800-56A@r1|800-56A@Rev\\. 2|800-56A@Rev\\.2|800-56A@r2|800-56A@Rev\\. 3|800-56A@Rev\\.3|800-56A@r3|800-56B@Rev\\. 1|800-56B@Rev\\.1|800-56B@r1|800-56B@Rev\\. 2|800-56B@Rev\\.2|800-56B@r2|800-56C@Rev\\. 1|800-56C@Rev\\.1|800-56C@r1|800-56C@Rev\\. 2|800-56C@Rev\\.2|800-56C@r2|800-57pt1@Rev\\. 1|800-57pt1@Rev\\.1|800-57pt1@r1|800-57pt1@Rev\\. 2|800-57pt1@Rev\\.2|800-57pt1@r2|800-57pt1@Rev\\. 3|800-57pt1@Rev\\.3|800-57pt1@r3|800-57pt1@Rev\\. 4|800-57pt1@Rev\\.4|800-57pt1@r4|800-57pt1@Rev\\. 5|800-57pt1@Rev\\.5|800-57pt1@r5|800-57pt1@Rev\\. 6|800-57pt1@Rev\\.6|800-57pt1@r6|800-57pt2@Rev\\. 1|800-57pt2@Rev\\.1|800-57pt2@r1|800-57pt3@Rev\\. 1|800-57pt3@Rev\\.1|800-57pt3@r1|800-60@Rev\\. 2|800-60@Rev\\.2|800-60@r2|800-60v1@Rev\\. 1|800-60v1@Rev\\.1|800-60v1@r1|800-60v2@Rev\\. 1|800-60v2@Rev\\.1|800-60v2@r1|800-61@Rev\\. 1|800-61@Rev\\.1|800-61@r1|800-61@Rev\\. 2|800-61@Rev\\.2|800-61@r2|800-61@Rev\\. 3|800-61@Rev\\.3|800-61@r3|800-64@Rev\\. 1|800-64@Rev\\.1|800-64@r1|800-64@Rev\\. 2|800-64@Rev\\.2|800-64@r2|800-65@Rev\\. 1|800-65@Rev\\.1|800-65@r1|800-66@Rev\\. 1|800-66@Rev\\.1|800-66@r1|800-66@Rev\\. 2|800-66@Rev\\.2|800-66@r2|800-67@Rev\\. 1|800-67@Rev\\.1|800-67@r1|800-67@Rev\\. 2|800-67@Rev\\.2|800-67@r2|800-68@Rev\\. 1|800-68@Rev\\.1|800-68@r1|800-70@Rev\\. 1|800-70@Rev\\.1|800-70@r1|800-70@Rev\\. 2|800-70@Rev\\.2|800-70@r2|800-70@Rev\\. 3|800-70@Rev\\.3|800-70@r3|800-70@Rev\\. 4|800-70@Rev\\.4|800-70@r4|800-70@Rev\\. 5|800-70@Rev\\.5|800-70@r5|800-77@Rev\\. 1|800-77@Rev\\.1|800-77@r1|800-79@Rev\\. 3|800-79@Rev\\.3|800-79@r3|800-81@Rev\\. 1|800-81@Rev\\.1|800-81@r1|800-81@Rev\\. 3|800-81@Rev\\.3|800-81@r3|800-82@Rev\\. 1|800-82@Rev\\.1|800-82@r1|800-82@Rev\\. 2|800-82@Rev\\.2|800-82@r2|800-82@Rev\\. 3|800-82@Rev\\.3|800-82@r3|800-82@Rev\\. 4|800-82@Rev\\.4|800-82@r4|800-83@Rev\\. 1|800-83@Rev\\.1|800-83@r1|800-87@Rev\\. 1|800-87@Rev\\.1|800-87@r1|800-87@Rev\\. 2|800-87@Rev\\.2|800-87@r2|800-88@Rev\\. 1|800-88@Rev\\.1|800-88@r1|800-88@Rev\\. 2|800-88@Rev\\.2|800-88@r2|800-90@Rev\\. 1|800-90@Rev\\.1|800-90@r1|800-90A@Rev\\. 1|800-90A@Rev\\.1|800-90A@r1|800-90A@Rev\\. 2|800-90A@Rev\\.2|800-90A@r2|800-92@Rev\\. 1|800-92@Rev\\.1|800-92@r1|800-94@Rev\\. 1|800-94@Rev\\.1|800-94@r1|800-100@Rev\\. 1|800-100@Rev\\.1|800-100@r1|800-101@Rev\\. 1|800-101@Rev\\.1|800-101@r1|800-107@Rev\\. 1|800-107@Rev\\.1|800-107@r1|800-108@Rev\\. 1|800-108@Rev\\.1|800-108@r1|800-108@Rev\\. 2|800-108@Rev\\.2|800-108@r2|800-114@Rev\\. 1|800-114@Rev\\.1|800-114@r1|800-116@Rev\\. 1|800-116@Rev\\.1|800-116@r1|800-117@Rev\\. 1|800-117@Rev\\.1|800-117@r1|800-121@Rev\\. 1|800-121@Rev\\.1|800-121@r1|800-121@Rev\\. 2|800-121@Rev\\.2|800-121@r2|800-124@Rev\\. 1|800-124@Rev\\.1|800-124@r1|800-124@Rev\\. 2|800-124@Rev\\.2|800-124@r2|800-125A@Rev\\. 1|800-125A@Rev\\.1|800-125A@r1|800-126@Rev\\. 1|800-126@Rev\\.1|800-126@r1|800-126@Rev\\. 2|800-126@Rev\\.2|800-126@r2|800-126@Rev\\. 3|800-126@Rev\\.3|800-126@r3|800-126@Rev\\. 4|800-126@Rev\\.4|800-126@r4|800-126A@Rev\\. 4|800-126A@Rev\\.4|800-126A@r4|800-131A@Rev\\. 1|800-131A@Rev\\.1|800-131A@r1|800-131A@Rev\\. 2|800-131A@Rev\\.2|800-131A@r2|800-131A@Rev\\. 3|800-131A@Rev\\.3|800-131A@r3|800-133@Rev\\. 1|800-133@Rev\\.1|800-133@r1|800-133@Rev\\. 2|800-133@Rev\\.2|800-133@r2|800-133@Rev\\. 3|800-133@Rev\\.3|800-133@r3|800-135@Rev\\. 1|800-135@Rev\\.1|800-135@r1|800-140B@Rev\\. 1|800-140B@Rev\\.1|800-140B@r1|800-140C@Rev\\. 1|800-140C@Rev\\.1|800-140C@r1|800-140C@Rev\\. 2|800-140C@Rev\\.2|800-140C@r2|800-140D@Rev\\. 1|800-140D@Rev\\.1|800-140D@r1|800-140D@Rev\\. 2|800-140D@Rev\\.2|800-140D@r2|800-140F@Rev\\. 1|800-140F@Rev\\.1|800-140F@r1|800-157@Rev\\. 1|800-157@Rev\\.1|800-157@r1|800-160v1@Rev\\. 1|800-160v1@Rev\\.1|800-160v1@r1|800-160v2@Rev\\. 1|800-160v2@Rev\\.1|800-160v2@r1|800-161@Rev\\. 1|800-161@Rev\\.1|800-161@r1|800-163@Rev\\. 1|800-163@Rev\\.1|800-163@r1|800-171@Rev\\. 1|800-171@Rev\\.1|800-171@r1|800-171@Rev\\. 2|800-171@Rev\\.2|800-171@r2|800-171@Rev\\. 3|800-171@Rev\\.3|800-171@r3|800-171A@Rev\\. 3|800-171A@Rev\\.3|800-171A@r3|800-172@Rev\\. 3|800-172@Rev\\.3|800-172@r3|800-172A@Rev\\. 3|800-172A@Rev\\.3|800-172A@r3|800-175B@Rev\\. 1|800-175B@Rev\\.1|800-175B@r1|800-177@Rev\\. 1|800-177@Rev\\.1|800-177@r1|800-179@Rev\\. 1|800-179@Rev\\.1|800-179@r1|800-181@Rev\\. 1|800-181@Rev\\.1|800-181@r1|800-185@Rev\\. 1|800-185@Rev\\.1|800-185@r1|800-189@Rev\\. 1|800-189@Rev\\.1|800-189@r1|800-209@Rev\\. 1|800-209@Rev\\.1|800-209@r1|800-213@Rev\\. 1|800-213@Rev\\.1|800-213@r1|800-213A@Rev\\. 1|800-213A@Rev\\.1|800-213A@r1|800-218@Rev\\. 1|800-218@Rev\\.1|800-218@r1|800-219@Rev\\. 1|800-219@Rev\\.1|800-219@r1|800-219@Rev\\. 2|800-219@Rev\\.2|800-219@r2|800-221@Rev\\. 1|800-221@Rev\\.1|800-221@r1|1500-4@Rev\\. 1|1500-4@Rev\\.1|1500-4@r1)$"
+            "^(?:(?:SP |SP-|NIST SP )?(?:500-20|500-172|500-299|500-299@ipd|500-299\\.ipd|500-299 ipd|500-299-ipd|800-1|800-2|800-3|800-4|800-5|800-6|800-7|800-8|800-9|800-10|800-11|800-12|800-12@rev1|800-12r1|800-12 Rev\\. 1|800-12@rev1-ipd|800-12r1\\.ipd|800-12 Rev\\. 1 ipd|800-12r1 ipd|800-12r1-ipd|800-12@r1-ipd|800-12@rev1\\.ipd|800-13|800-14|800-15|800-16|800-16@rev1|800-16r1|800-16 Rev\\. 1|800-16@rev1-2pd|800-16r1\\.2pd|800-16 Rev\\. 1 2pd|800-16r1 2pd|800-16r1-2pd|800-16@r1-2pd|800-16@rev1\\.2pd|800-16@rev1-3pd|800-16r1\\.3pd|800-16 Rev\\. 1 3pd|800-16r1 3pd|800-16r1-3pd|800-16@r1-3pd|800-16@rev1\\.3pd|800-16@rev1-ipd|800-16r1\\.ipd|800-16 Rev\\. 1 ipd|800-16r1 ipd|800-16r1-ipd|800-16@r1-ipd|800-16@rev1\\.ipd|800-17|800-18|800-18@rev1|800-18r1|800-18 Rev\\. 1|800-18@rev2|800-18r2|800-18 Rev\\. 2|800-18@rev2-ipd|800-18r2\\.ipd|800-18 Rev\\. 2 ipd|800-18r2 ipd|800-18r2-ipd|800-18@r2-ipd|800-18@rev2\\.ipd|800-19|800-20|800-21|800-21@e2|800-21e2|800-21 E2|800-22|800-22@rev1|800-22r1|800-22 Rev\\. 1|800-23|800-24|800-25|800-26|800-26@rev1|800-26r1|800-26 Rev\\. 1|800-26@rev1-ipd|800-26r1\\.ipd|800-26 Rev\\. 1 ipd|800-26r1 ipd|800-26r1-ipd|800-26@r1-ipd|800-26@rev1\\.ipd|800-27|800-27@reva|800-27ra|800-27 Rev\\. A|800-28|800-28@ver2|800-28ver2|800-28 Version 2|800-29|800-30|800-30@rev1|800-30r1|800-30 Rev\\. 1|800-31|800-32|800-33|800-34|800-34@rev1|800-34r1|800-34 Rev\\. 1|800-35|800-36|800-37|800-37@rev1|800-37r1|800-37 Rev\\. 1|800-37@rev2|800-37r2|800-37 Rev\\. 2|800-37@rev2-fpd|800-37r2\\.fpd|800-37 Rev\\. 2 fpd|800-37r2 fpd|800-37r2-fpd|800-37@r2-fpd|800-37@rev2\\.fpd|800-37@rev2-ipd|800-37r2\\.ipd|800-37 Rev\\. 2 ipd|800-37r2 ipd|800-37r2-ipd|800-37@r2-ipd|800-37@rev2\\.ipd|800-37@rev2-iprd|800-37r2\\.iprd|800-37 Rev\\. 2 iprd|800-37r2 iprd|800-37r2-iprd|800-37@r2-iprd|800-37@rev2\\.iprd|800-38A|800-38A-add|800-38A@rev1|800-38Ar1|800-38A Rev\\. 1|800-38A@rev1-ipd|800-38Ar1\\.ipd|800-38A Rev\\. 1 ipd|800-38Ar1 ipd|800-38Ar1-ipd|800-38A@r1-ipd|800-38A@rev1\\.ipd|800-38B|800-38C|800-38D|800-38D@rev1|800-38Dr1|800-38D Rev\\. 1|800-38D@rev1-2prd|800-38Dr1\\.2prd|800-38D Rev\\. 1 2prd|800-38Dr1 2prd|800-38Dr1-2prd|800-38D@r1-2prd|800-38D@rev1\\.2prd|800-38D@rev1-iprd|800-38Dr1\\.iprd|800-38D Rev\\. 1 iprd|800-38Dr1 iprd|800-38Dr1-iprd|800-38D@r1-iprd|800-38D@rev1\\.iprd|800-38E|800-38E@rev1|800-38Er1|800-38E Rev\\. 1|800-38E@rev1-ipd|800-38Er1\\.ipd|800-38E Rev\\. 1 ipd|800-38Er1 ipd|800-38Er1-ipd|800-38E@r1-ipd|800-38E@rev1\\.ipd|800-38F|800-38F@rev1|800-38Fr1|800-38F Rev\\. 1|800-38F@rev1-iprd|800-38Fr1\\.iprd|800-38F Rev\\. 1 iprd|800-38Fr1 iprd|800-38Fr1-iprd|800-38F@r1-iprd|800-38F@rev1\\.iprd|800-38G|800-38G@rev1|800-38Gr1|800-38G Rev\\. 1|800-38G@rev1-2pd|800-38Gr1\\.2pd|800-38G Rev\\. 1 2pd|800-38Gr1 2pd|800-38Gr1-2pd|800-38G@r1-2pd|800-38G@rev1\\.2pd|800-38G@rev1-ipd|800-38Gr1\\.ipd|800-38G Rev\\. 1 ipd|800-38Gr1 ipd|800-38Gr1-ipd|800-38G@r1-ipd|800-38G@rev1\\.ipd|800-39|800-40|800-40@rev3|800-40r3|800-40 Rev\\. 3|800-40@rev4|800-40r4|800-40 Rev\\. 4|800-40@rev4-ipd|800-40r4\\.ipd|800-40 Rev\\. 4 ipd|800-40r4 ipd|800-40r4-ipd|800-40@r4-ipd|800-40@rev4\\.ipd|800-40@ver2|800-40ver2|800-40 Version 2|800-41|800-41@rev1|800-41r1|800-41 Rev\\. 1|800-42|800-43|800-44|800-44@ver2|800-44ver2|800-44 Version 2|800-45|800-45@ver2|800-45ver2|800-45 Version 2|800-46|800-46@rev1|800-46r1|800-46 Rev\\. 1|800-46@rev2|800-46r2|800-46 Rev\\. 2|800-46@rev2-ipd|800-46r2\\.ipd|800-46 Rev\\. 2 ipd|800-46r2 ipd|800-46r2-ipd|800-46@r2-ipd|800-46@rev2\\.ipd|800-46@rev3|800-46r3|800-46 Rev\\. 3|800-46@rev3-iprd|800-46r3\\.iprd|800-46 Rev\\. 3 iprd|800-46r3 iprd|800-46r3-iprd|800-46@r3-iprd|800-46@rev3\\.iprd|800-47|800-47@rev1|800-47r1|800-47 Rev\\. 1|800-47@rev1-ipd|800-47r1\\.ipd|800-47 Rev\\. 1 ipd|800-47r1 ipd|800-47r1-ipd|800-47@r1-ipd|800-47@rev1\\.ipd|800-48|800-48@rev1|800-48r1|800-48 Rev\\. 1|800-49|800-50|800-50@rev1|800-50r1|800-50 Rev\\. 1|800-50@rev1-ipd|800-50r1\\.ipd|800-50 Rev\\. 1 ipd|800-50r1 ipd|800-50r1-ipd|800-50@r1-ipd|800-50@rev1\\.ipd|800-50@rev1-iprd|800-50r1\\.iprd|800-50 Rev\\. 1 iprd|800-50r1 iprd|800-50r1-iprd|800-50@r1-iprd|800-50@rev1\\.iprd|800-51|800-51@rev1|800-51r1|800-51 Rev\\. 1|800-52|800-52@rev1|800-52r1|800-52 Rev\\. 1|800-52@rev2|800-52r2|800-52 Rev\\. 2|800-52@rev2-2pd|800-52r2\\.2pd|800-52 Rev\\. 2 2pd|800-52r2 2pd|800-52r2-2pd|800-52@r2-2pd|800-52@rev2\\.2pd|800-52@rev2-ipd|800-52r2\\.ipd|800-52 Rev\\. 2 ipd|800-52r2 ipd|800-52r2-ipd|800-52@r2-ipd|800-52@rev2\\.ipd|800-53|800-53@rev1|800-53r1|800-53 Rev\\. 1|800-53@rev2|800-53r2|800-53 Rev\\. 2|800-53@rev3|800-53r3|800-53 Rev\\. 3|800-53@rev4|800-53r4|800-53 Rev\\. 4|800-53@rev5|800-53r5|800-53 Rev\\. 5|800-53@rev5-fpd|800-53r5\\.fpd|800-53 Rev\\. 5 fpd|800-53r5 fpd|800-53r5-fpd|800-53@r5-fpd|800-53@rev5\\.fpd|800-53@rev5-ipd|800-53r5\\.ipd|800-53 Rev\\. 5 ipd|800-53r5 ipd|800-53r5-ipd|800-53@r5-ipd|800-53@rev5\\.ipd|800-53@rev5-iprd|800-53r5\\.iprd|800-53 Rev\\. 5 iprd|800-53r5 iprd|800-53r5-iprd|800-53@r5-iprd|800-53@rev5\\.iprd|800-53A|800-53A@rev1|800-53Ar1|800-53A Rev\\. 1|800-53A@rev4|800-53Ar4|800-53A Rev\\. 4|800-53A@rev5|800-53Ar5|800-53A Rev\\. 5|800-53A@rev5-ipd|800-53Ar5\\.ipd|800-53A Rev\\. 5 ipd|800-53Ar5 ipd|800-53Ar5-ipd|800-53A@r5-ipd|800-53A@rev5\\.ipd|800-53B|800-53B@ipd|800-53B\\.ipd|800-53B ipd|800-53B-ipd|800-54|800-55|800-55@rev1|800-55r1|800-55 Rev\\. 1|800-55@rev2|800-55r2|800-55 Rev\\. 2|800-55@rev2-iprd|800-55r2\\.iprd|800-55 Rev\\. 2 iprd|800-55r2 iprd|800-55r2-iprd|800-55@r2-iprd|800-55@rev2\\.iprd|800-55@rev2-iwd|800-55r2\\.iwd|800-55 Rev\\. 2 iwd|800-55r2 iwd|800-55r2-iwd|800-55@r2-iwd|800-55@rev2\\.iwd|800-55v1|800-55 Vol\\. 1|800-55v1@ipd|800-55v1\\.ipd|800-55 Vol\\. 1 ipd|800-55v1 ipd|800-55v1-ipd|800-55v2|800-55 Vol\\. 2|800-55v2@ipd|800-55v2\\.ipd|800-55 Vol\\. 2 ipd|800-55v2 ipd|800-55v2-ipd|800-56A|800-56A@rev1|800-56Ar1|800-56A Rev\\. 1|800-56A@rev2|800-56Ar2|800-56A Rev\\. 2|800-56A@rev3|800-56Ar3|800-56A Rev\\. 3|800-56A@rev3-ipd|800-56Ar3\\.ipd|800-56A Rev\\. 3 ipd|800-56Ar3 ipd|800-56Ar3-ipd|800-56A@r3-ipd|800-56A@rev3\\.ipd|800-56B|800-56B@rev1|800-56Br1|800-56B Rev\\. 1|800-56B@rev2|800-56Br2|800-56B Rev\\. 2|800-56B@rev2-ipd|800-56Br2\\.ipd|800-56B Rev\\. 2 ipd|800-56Br2 ipd|800-56Br2-ipd|800-56B@r2-ipd|800-56B@rev2\\.ipd|800-56C|800-56C@rev1|800-56Cr1|800-56C Rev\\. 1|800-56C@rev1-ipd|800-56Cr1\\.ipd|800-56C Rev\\. 1 ipd|800-56Cr1 ipd|800-56Cr1-ipd|800-56C@r1-ipd|800-56C@rev1\\.ipd|800-56C@rev2|800-56Cr2|800-56C Rev\\. 2|800-56C@rev2-ipd|800-56Cr2\\.ipd|800-56C Rev\\. 2 ipd|800-56Cr2 ipd|800-56Cr2-ipd|800-56C@r2-ipd|800-56C@rev2\\.ipd|800-57|800-57pt1|800-57 Part 1|800-57pt1@rev1|800-57pt1r1|800-57 Part 1 Rev\\. 1|800-57pt1@rev2|800-57pt1r2|800-57 Part 1 Rev\\. 2|800-57pt1@rev3|800-57pt1r3|800-57 Part 1 Rev\\. 3|800-57pt1@rev4|800-57pt1r4|800-57 Part 1 Rev\\. 4|800-57pt1@rev5|800-57pt1r5|800-57 Part 1 Rev\\. 5|800-57pt1@rev5-ipd|800-57pt1r5\\.ipd|800-57 Part 1 Rev\\. 5 ipd|800-57pt1r5 ipd|800-57pt1r5-ipd|800-57pt1@r5-ipd|800-57pt1@rev5\\.ipd|800-57pt1@rev6|800-57pt1r6|800-57 Rev\\. 6|800-57pt1@rev6-ipd|800-57pt1r6\\.ipd|800-57 Rev\\. 6 ipd|800-57pt1r6 ipd|800-57pt1r6-ipd|800-57pt1@r6-ipd|800-57pt1@rev6\\.ipd|800-57pt2|800-57 Part 2|800-57pt2@rev1|800-57pt2r1|800-57 Part 2 Rev\\. 1|800-57pt2@rev1-2pd|800-57pt2r1\\.2pd|800-57 Part 2 Rev\\. 1 2pd|800-57pt2r1 2pd|800-57pt2r1-2pd|800-57pt2@r1-2pd|800-57pt2@rev1\\.2pd|800-57pt2@rev1-ipd|800-57pt2r1\\.ipd|800-57 Part 2 Rev\\. 1 ipd|800-57pt2r1 ipd|800-57pt2r1-ipd|800-57pt2@r1-ipd|800-57pt2@rev1\\.ipd|800-57pt3|800-57 Part 3|800-57pt3@rev1|800-57pt3r1|800-57 Part 3 Rev\\. 1|800-58|800-59|800-60|800-60@rev2|800-60r2|800-60 Rev\\. 2|800-60@rev2-iwd|800-60r2\\.iwd|800-60 Rev\\. 2 iwd|800-60r2 iwd|800-60r2-iwd|800-60@r2-iwd|800-60@rev2\\.iwd|800-60v1|800-60 Vol\\. 1|800-60v1@rev1|800-60v1r1|800-60 Vol\\. 1 Rev\\. 1|800-60v2|800-60 Vol\\. 2|800-60v2@rev1|800-60v2r1|800-60 Vol\\. 2 Rev\\. 1|800-61|800-61@rev1|800-61r1|800-61 Rev\\. 1|800-61@rev2|800-61r2|800-61 Rev\\. 2|800-61@rev3|800-61r3|800-61 Rev\\. 3|800-61@rev3-ipd|800-61r3\\.ipd|800-61 Rev\\. 3 ipd|800-61r3 ipd|800-61r3-ipd|800-61@r3-ipd|800-61@rev3\\.ipd|800-63|800-63-1|800-63-2|800-63-3|800-63-3@2pd|800-63-3\\.2pd|800-63-3 2pd|800-63-3-2pd|800-63-3@2prd|800-63-3\\.2prd|800-63-3 2prd|800-63-3-2prd|800-63-3@ipd|800-63-3\\.ipd|800-63-3 ipd|800-63-3-ipd|800-63-3@iprd|800-63-3\\.iprd|800-63-3 iprd|800-63-3-iprd|800-63-4|800-63-4@2pd|800-63-4\\.2pd|800-63-4 2pd|800-63-4-2pd|800-63-4@ipd|800-63-4\\.ipd|800-63-4 ipd|800-63-4-ipd|800-63-4@iprd|800-63-4\\.iprd|800-63-4 iprd|800-63-4-iprd|800-63A|800-63A-4|800-63A-4@2pd|800-63A-4\\.2pd|800-63A-4 2pd|800-63A-4-2pd|800-63A-4@ipd|800-63A-4\\.ipd|800-63A-4 ipd|800-63A-4-ipd|800-63B|800-63B-4|800-63B-4@2pd|800-63B-4\\.2pd|800-63B-4 2pd|800-63B-4-2pd|800-63B-4@ipd|800-63B-4\\.ipd|800-63B-4 ipd|800-63B-4-ipd|800-63Bsup1|800-63C|800-63C-4|800-63C-4@2pd|800-63C-4\\.2pd|800-63C-4 2pd|800-63C-4-2pd|800-63C-4@ipd|800-63C-4\\.ipd|800-63C-4 ipd|800-63C-4-ipd|800-64|800-64@rev1|800-64r1|800-64 Rev\\. 1|800-64@rev2|800-64r2|800-64 Rev\\. 2|800-65|800-65@rev1|800-65r1|800-65 Rev\\. 1|800-65@rev1-ipd|800-65r1\\.ipd|800-65 Rev\\. 1 ipd|800-65r1 ipd|800-65r1-ipd|800-65@r1-ipd|800-65@rev1\\.ipd|800-66|800-66@rev1|800-66r1|800-66 Rev\\. 1|800-66@rev2|800-66r2|800-66 Rev\\. 2|800-66@rev2-ipd|800-66r2\\.ipd|800-66 Rev\\. 2 ipd|800-66r2 ipd|800-66r2-ipd|800-66@r2-ipd|800-66@rev2\\.ipd|800-66@rev2-iprd|800-66r2\\.iprd|800-66 Rev\\. 2 iprd|800-66r2 iprd|800-66r2-iprd|800-66@r2-iprd|800-66@rev2\\.iprd|800-67|800-67@rev1|800-67r1|800-67 Rev\\. 1|800-67@rev2|800-67r2|800-67 Rev\\. 2|800-67@rev2-ipd|800-67r2\\.ipd|800-67 Rev\\. 2 ipd|800-67r2 ipd|800-67r2-ipd|800-67@r2-ipd|800-67@rev2\\.ipd|800-68|800-68@rev1|800-68r1|800-68 Rev\\. 1|800-69|800-70|800-70@rev1|800-70r1|800-70 Rev\\. 1|800-70@rev2|800-70r2|800-70 Rev\\. 2|800-70@rev3|800-70r3|800-70 Rev\\. 3|800-70@rev4|800-70r4|800-70 Rev\\. 4|800-70@rev4-ipd|800-70r4\\.ipd|800-70 Rev\\. 4 ipd|800-70r4 ipd|800-70r4-ipd|800-70@r4-ipd|800-70@rev4\\.ipd|800-70@rev5|800-70r5|800-70 Rev\\. 5|800-70@rev5-ipd|800-70r5\\.ipd|800-70 Rev\\. 5 ipd|800-70r5 ipd|800-70r5-ipd|800-70@r5-ipd|800-70@rev5\\.ipd|800-71|800-71@ipd|800-71\\.ipd|800-71 ipd|800-71-ipd|800-72|800-73|800-73-1|800-73-2|800-73-3|800-73-4|800-73-5|800-73-6|800-73pt1|800-73 Part 1|800-73pt1-5|800-73pt1-5@ipd|800-73pt1-5\\.ipd|800-73pt1-5 ipd|800-73pt1-5-ipd|800-73pt1-6|800-73pt1-6@iwd|800-73pt1-6\\.iwd|800-73pt1-6 iwd|800-73pt1-6-iwd|800-73pt2|800-73 Part 2|800-73pt2-5|800-73pt2-5@ipd|800-73pt2-5\\.ipd|800-73pt2-5 ipd|800-73pt2-5-ipd|800-73pt2-6|800-73pt2-6@iwd|800-73pt2-6\\.iwd|800-73pt2-6 iwd|800-73pt2-6-iwd|800-73pt3|800-73 Part 3|800-73pt3-5|800-73pt3-5@ipd|800-73pt3-5\\.ipd|800-73pt3-5 ipd|800-73pt3-5-ipd|800-76|800-76-1|800-76-2|800-77|800-77@rev1|800-77r1|800-77 Rev\\. 1|800-77@rev1-ipd|800-77r1\\.ipd|800-77 Rev\\. 1 ipd|800-77r1 ipd|800-77r1-ipd|800-77@r1-ipd|800-77@rev1\\.ipd|800-78|800-78-1|800-78-2|800-78-3|800-78-4|800-78-5|800-78-5@ipd|800-78-5\\.ipd|800-78-5 ipd|800-78-5-ipd|800-78-6|800-78-6@iwd|800-78-6\\.iwd|800-78-6 iwd|800-78-6-iwd|800-79|800-79-1|800-79-2|800-79@rev3|800-79r3|800-79 Rev\\. 3|800-79@rev3-ipd|800-79r3\\.ipd|800-79 Rev\\. 3 ipd|800-79r3 ipd|800-79r3-ipd|800-79@r3-ipd|800-79@rev3\\.ipd|800-80|800-80@ipd|800-80\\.ipd|800-80 ipd|800-80-ipd|800-81|800-81-2|800-81@rev1|800-81r1|800-81 Rev\\. 1|800-81@rev3|800-81r3|800-81 Rev\\. 3|800-81@rev3-ipd|800-81r3\\.ipd|800-81 Rev\\. 3 ipd|800-81r3 ipd|800-81r3-ipd|800-81@r3-ipd|800-81@rev3\\.ipd|800-82|800-82@ipd|800-82\\.ipd|800-82 ipd|800-82-ipd|800-82@rev1|800-82r1|800-82 Rev\\. 1|800-82@rev2|800-82r2|800-82 Rev\\. 2|800-82@rev3|800-82r3|800-82 Rev\\. 3|800-82@rev3-ipd|800-82r3\\.ipd|800-82 Rev\\. 3 ipd|800-82r3 ipd|800-82r3-ipd|800-82@r3-ipd|800-82@rev3\\.ipd|800-82@rev3-iprd|800-82r3\\.iprd|800-82 Rev\\. 3 iprd|800-82r3 iprd|800-82r3-iprd|800-82@r3-iprd|800-82@rev3\\.iprd|800-82@rev4|800-82r4|800-82 Rev\\. 4|800-82@rev4-ipd|800-82r4\\.ipd|800-82 Rev\\. 4 ipd|800-82r4 ipd|800-82r4-ipd|800-82@r4-ipd|800-82@rev4\\.ipd|800-82@rev4-iprd|800-82r4\\.iprd|800-82 Rev\\. 4 iprd|800-82r4 iprd|800-82r4-iprd|800-82@r4-iprd|800-82@rev4\\.iprd|800-83|800-83@rev1|800-83r1|800-83 Rev\\. 1|800-84|800-85|800-85A|800-85A-1|800-85A-2|800-85A-4|800-85B|800-85B-1|800-85B-1@ipd|800-85B-1\\.ipd|800-85B-1 ipd|800-85B-1-ipd|800-85B-4|800-85B-4@ipd|800-85B-4\\.ipd|800-85B-4 ipd|800-85B-4-ipd|800-86|800-87|800-87@rev1|800-87r1|800-87 Rev\\. 1|800-87@rev2|800-87r2|800-87 Rev\\. 2|800-88|800-88@rev1|800-88r1|800-88 Rev\\. 1|800-88@rev2|800-88r2|800-88 Rev\\. 2|800-88@rev2-ipd|800-88r2\\.ipd|800-88 Rev\\. 2 ipd|800-88r2 ipd|800-88r2-ipd|800-88@r2-ipd|800-88@rev2\\.ipd|800-89|800-90|800-90@rev1|800-90r1|800-90 Rev\\. 1|800-90A|800-90A@rev1|800-90Ar1|800-90A Rev\\. 1|800-90A@rev2|800-90Ar2|800-90A Rev\\. 2|800-90A@rev2-iprd|800-90Ar2\\.iprd|800-90A Rev\\. 2 iprd|800-90Ar2 iprd|800-90Ar2-iprd|800-90A@r2-iprd|800-90A@rev2\\.iprd|800-90B|800-90B@2pd|800-90B\\.2pd|800-90B 2pd|800-90B-2pd|800-90B@ipd|800-90B\\.ipd|800-90B ipd|800-90B-ipd|800-90C|800-90C@2pd|800-90C\\.2pd|800-90C 2pd|800-90C-2pd|800-90C@3pd|800-90C\\.3pd|800-90C 3pd|800-90C-3pd|800-90C@4pd|800-90C\\.4pd|800-90C 4pd|800-90C-4pd|800-90C@ipd|800-90C\\.ipd|800-90C ipd|800-90C-ipd|800-92|800-92@rev1|800-92r1|800-92 Rev\\. 1|800-92@rev1-ipd|800-92r1\\.ipd|800-92 Rev\\. 1 ipd|800-92r1 ipd|800-92r1-ipd|800-92@r1-ipd|800-92@rev1\\.ipd|800-94|800-94@rev1|800-94r1|800-94 Rev\\. 1|800-94@rev1-ipd|800-94r1\\.ipd|800-94 Rev\\. 1 ipd|800-94r1 ipd|800-94r1-ipd|800-94@r1-ipd|800-94@rev1\\.ipd|800-95|800-96|800-97|800-98|800-100|800-100@rev1|800-100r1|800-100 Rev\\. 1|800-100@rev1-ipd|800-100r1\\.ipd|800-100 Rev\\. 1 ipd|800-100r1 ipd|800-100r1-ipd|800-100@r1-ipd|800-100@rev1\\.ipd|800-100@rev1-iprd|800-100r1\\.iprd|800-100 Rev\\. 1 iprd|800-100r1 iprd|800-100r1-iprd|800-100@r1-iprd|800-100@rev1\\.iprd|800-101|800-101@rev1|800-101r1|800-101 Rev\\. 1|800-102|800-103|800-103@ipd|800-103\\.ipd|800-103 ipd|800-103-ipd|800-104|800-106|800-107|800-107@rev1|800-107r1|800-107 Rev\\. 1|800-108|800-108@rev1|800-108r1|800-108 Rev\\. 1|800-108@rev1-ipd|800-108r1\\.ipd|800-108 Rev\\. 1 ipd|800-108r1 ipd|800-108r1-ipd|800-108@r1-ipd|800-108@rev1\\.ipd|800-108@rev2|800-108r2|800-108 Rev\\. 2|800-108@rev2-iprd|800-108r2\\.iprd|800-108 Rev\\. 2 iprd|800-108r2 iprd|800-108r2-iprd|800-108@r2-iprd|800-108@rev2\\.iprd|800-110|800-110@ipd|800-110\\.ipd|800-110 ipd|800-110-ipd|800-111|800-113|800-114|800-114@rev1|800-114r1|800-114 Rev\\. 1|800-114@rev1-ipd|800-114r1\\.ipd|800-114 Rev\\. 1 ipd|800-114r1 ipd|800-114r1-ipd|800-114@r1-ipd|800-114@rev1\\.ipd|800-115|800-116|800-116@rev1|800-116r1|800-116 Rev\\. 1|800-116@rev1-ipd|800-116r1\\.ipd|800-116 Rev\\. 1 ipd|800-116r1 ipd|800-116r1-ipd|800-116@r1-ipd|800-116@rev1\\.ipd|800-117|800-117@rev1|800-117r1|800-117 Rev\\. 1|800-117@rev1-ipd|800-117r1\\.ipd|800-117 Rev\\. 1 ipd|800-117r1 ipd|800-117r1-ipd|800-117@r1-ipd|800-117@rev1\\.ipd|800-118|800-118@ipd|800-118\\.ipd|800-118 ipd|800-118-ipd|800-119|800-120|800-121|800-121@rev1|800-121r1|800-121 Rev\\. 1|800-121@rev2|800-121r2|800-121 Rev\\. 2|800-121@rev2-ipd|800-121r2\\.ipd|800-121 Rev\\. 2 ipd|800-121r2 ipd|800-121r2-ipd|800-121@r2-ipd|800-121@rev2\\.ipd|800-122|800-123|800-124|800-124@rev1|800-124r1|800-124 Rev\\. 1|800-124@rev2|800-124r2|800-124 Rev\\. 2|800-124@rev2-ipd|800-124r2\\.ipd|800-124 Rev\\. 2 ipd|800-124r2 ipd|800-124r2-ipd|800-124@r2-ipd|800-124@rev2\\.ipd|800-125|800-125A|800-125A@2pd|800-125A\\.2pd|800-125A 2pd|800-125A-2pd|800-125A@ipd|800-125A\\.ipd|800-125A ipd|800-125A-ipd|800-125A@rev1|800-125Ar1|800-125A Rev\\. 1|800-125A@rev1-ipd|800-125Ar1\\.ipd|800-125A Rev\\. 1 ipd|800-125Ar1 ipd|800-125Ar1-ipd|800-125A@r1-ipd|800-125A@rev1\\.ipd|800-125B|800-126|800-126@rev1|800-126r1|800-126 Rev\\. 1|800-126@rev2|800-126r2|800-126 Rev\\. 2|800-126@rev3|800-126r3|800-126 Rev\\. 3|800-126@rev3-ipd|800-126r3\\.ipd|800-126 Rev\\. 3 ipd|800-126r3 ipd|800-126r3-ipd|800-126@r3-ipd|800-126@rev3\\.ipd|800-126@rev4|800-126r4|800-126 Rev\\. 4|800-126@rev4-ipd|800-126r4\\.ipd|800-126 Rev\\. 4 ipd|800-126r4 ipd|800-126r4-ipd|800-126@r4-ipd|800-126@rev4\\.ipd|800-126A|800-126A@ipd|800-126A\\.ipd|800-126A ipd|800-126A-ipd|800-126A@rev4|800-126Ar4|800-126A Rev\\. 4|800-126A@rev4-ipd|800-126Ar4\\.ipd|800-126A Rev\\. 4 ipd|800-126Ar4 ipd|800-126Ar4-ipd|800-126A@r4-ipd|800-126A@rev4\\.ipd|800-127|800-128|800-130|800-131|800-131@ipd|800-131\\.ipd|800-131 ipd|800-131-ipd|800-131A|800-131A@rev1|800-131Ar1|800-131A Rev\\. 1|800-131A@rev2|800-131Ar2|800-131A Rev\\. 2|800-131A@rev2-ipd|800-131Ar2\\.ipd|800-131A Rev\\. 2 ipd|800-131Ar2 ipd|800-131Ar2-ipd|800-131A@r2-ipd|800-131A@rev2\\.ipd|800-131A@rev3|800-131Ar3|800-131A Rev\\. 3|800-131A@rev3-ipd|800-131Ar3\\.ipd|800-131A Rev\\. 3 ipd|800-131Ar3 ipd|800-131Ar3-ipd|800-131A@r3-ipd|800-131A@rev3\\.ipd|800-131B|800-131B@ipd|800-131B\\.ipd|800-131B ipd|800-131B-ipd|800-131C|800-131C@ipd|800-131C\\.ipd|800-131C ipd|800-131C-ipd|800-132|800-133|800-133@rev1|800-133r1|800-133 Rev\\. 1|800-133@rev1-ipd|800-133r1\\.ipd|800-133 Rev\\. 1 ipd|800-133r1 ipd|800-133r1-ipd|800-133@r1-ipd|800-133@rev1\\.ipd|800-133@rev2|800-133r2|800-133 Rev\\. 2|800-133@rev2-ipd|800-133r2\\.ipd|800-133 Rev\\. 2 ipd|800-133r2 ipd|800-133r2-ipd|800-133@r2-ipd|800-133@rev2\\.ipd|800-133@rev3|800-133r3|800-133 Rev\\. 3|800-133@rev3-ipd|800-133r3\\.ipd|800-133 Rev\\. 3 ipd|800-133r3 ipd|800-133r3-ipd|800-133@r3-ipd|800-133@rev3\\.ipd|800-135|800-135@rev1|800-135r1|800-135 Rev\\. 1|800-137|800-137A|800-137A@ipd|800-137A\\.ipd|800-137A ipd|800-137A-ipd|800-140|800-140@ipd|800-140\\.ipd|800-140 ipd|800-140-ipd|800-140A|800-140A@ipd|800-140A\\.ipd|800-140A ipd|800-140A-ipd|800-140B|800-140B@ipd|800-140B\\.ipd|800-140B ipd|800-140B-ipd|800-140B@rev1|800-140Br1|800-140B Rev\\. 1|800-140B@rev1-2pd|800-140Br1\\.2pd|800-140B Rev\\. 1 2pd|800-140Br1 2pd|800-140Br1-2pd|800-140B@r1-2pd|800-140B@rev1\\.2pd|800-140B@rev1-ipd|800-140Br1\\.ipd|800-140B Rev\\. 1 ipd|800-140Br1 ipd|800-140Br1-ipd|800-140B@r1-ipd|800-140B@rev1\\.ipd|800-140C|800-140C@ipd|800-140C\\.ipd|800-140C ipd|800-140C-ipd|800-140C@rev1|800-140Cr1|800-140C Rev\\. 1|800-140C@rev1-2pd|800-140Cr1\\.2pd|800-140C Rev\\. 1 2pd|800-140Cr1 2pd|800-140Cr1-2pd|800-140C@r1-2pd|800-140C@rev1\\.2pd|800-140C@rev1-ipd|800-140Cr1\\.ipd|800-140C Rev\\. 1 ipd|800-140Cr1 ipd|800-140Cr1-ipd|800-140C@r1-ipd|800-140C@rev1\\.ipd|800-140C@rev2|800-140Cr2|800-140C Rev\\. 2|800-140D|800-140D@ipd|800-140D\\.ipd|800-140D ipd|800-140D-ipd|800-140D@rev1|800-140Dr1|800-140D Rev\\. 1|800-140D@rev1-2pd|800-140Dr1\\.2pd|800-140D Rev\\. 1 2pd|800-140Dr1 2pd|800-140Dr1-2pd|800-140D@r1-2pd|800-140D@rev1\\.2pd|800-140D@rev1-ipd|800-140Dr1\\.ipd|800-140D Rev\\. 1 ipd|800-140Dr1 ipd|800-140Dr1-ipd|800-140D@r1-ipd|800-140D@rev1\\.ipd|800-140D@rev2|800-140Dr2|800-140D Rev\\. 2|800-140E|800-140E@ipd|800-140E\\.ipd|800-140E ipd|800-140E-ipd|800-140F|800-140F@ipd|800-140F\\.ipd|800-140F ipd|800-140F-ipd|800-140F@rev1|800-140Fr1|800-140F Rev\\. 1|800-140F@rev1-ipd|800-140Fr1\\.ipd|800-140F Rev\\. 1 ipd|800-140Fr1 ipd|800-140Fr1-ipd|800-140F@r1-ipd|800-140F@rev1\\.ipd|800-142|800-144|800-145|800-146|800-147|800-147B|800-150|800-150@ipd|800-150\\.ipd|800-150 ipd|800-150-ipd|800-152|800-153|800-154|800-154@ipd|800-154\\.ipd|800-154 ipd|800-154-ipd|800-155|800-155@ipd|800-155\\.ipd|800-155 ipd|800-155-ipd|800-156|800-157|800-157@rev1|800-157r1|800-157 Rev\\. 1|800-157@rev1-fpd|800-157r1\\.fpd|800-157 Rev\\. 1 fpd|800-157r1 fpd|800-157r1-fpd|800-157@r1-fpd|800-157@rev1\\.fpd|800-157@rev1-ipd|800-157r1\\.ipd|800-157 Rev\\. 1 ipd|800-157r1 ipd|800-157r1-ipd|800-157@r1-ipd|800-157@rev1\\.ipd|800-160|800-160@2pd|800-160\\.2pd|800-160 2pd|800-160-2pd|800-160@fpd|800-160\\.fpd|800-160 fpd|800-160-fpd|800-160@ipd|800-160\\.ipd|800-160 ipd|800-160-ipd|800-160v1|800-160 Vol\\. 1|800-160v1@rev1|800-160v1r1|800-160 Vol\\. 1 Rev\\. 1|800-160v1@rev1-fpd|800-160v1r1\\.fpd|800-160 Vol\\. 1 Rev\\. 1 fpd|800-160v1r1 fpd|800-160v1r1-fpd|800-160v1@r1-fpd|800-160v1@rev1\\.fpd|800-160v1@rev1-ipd|800-160v1r1\\.ipd|800-160 Vol\\. 1 Rev\\. 1 ipd|800-160v1r1 ipd|800-160v1r1-ipd|800-160v1@r1-ipd|800-160v1@rev1\\.ipd|800-160v2|800-160 Vol\\. 2|800-160v2@fpd|800-160v2\\.fpd|800-160 Vol\\. 2 fpd|800-160v2 fpd|800-160v2-fpd|800-160v2@ipd|800-160v2\\.ipd|800-160 Vol\\. 2 ipd|800-160v2 ipd|800-160v2-ipd|800-160v2@rev1|800-160v2r1|800-160 Vol\\. 2 Rev\\. 1|800-160v2@rev1-ipd|800-160v2r1\\.ipd|800-160 Vol\\. 2 Rev\\. 1 ipd|800-160v2r1 ipd|800-160v2r1-ipd|800-160v2@r1-ipd|800-160v2@rev1\\.ipd|800-161|800-161@rev1|800-161r1|800-161 Rev\\. 1|800-161@rev1-2pd|800-161r1\\.2pd|800-161 Rev\\. 1 2pd|800-161r1 2pd|800-161r1-2pd|800-161@r1-2pd|800-161@rev1\\.2pd|800-161@rev1-ipd|800-161r1\\.ipd|800-161 Rev\\. 1 ipd|800-161r1 ipd|800-161r1-ipd|800-161@r1-ipd|800-161@rev1\\.ipd|800-161@rev1-iprd|800-161r1\\.iprd|800-161 Rev\\. 1 iprd|800-161r1 iprd|800-161r1-iprd|800-161@r1-iprd|800-161@rev1\\.iprd|800-162|800-163|800-163@rev1|800-163r1|800-163 Rev\\. 1|800-163@rev1-ipd|800-163r1\\.ipd|800-163 Rev\\. 1 ipd|800-163r1 ipd|800-163r1-ipd|800-163@r1-ipd|800-163@rev1\\.ipd|800-164|800-164@ipd|800-164\\.ipd|800-164 ipd|800-164-ipd|800-165|800-166|800-167|800-168|800-170|800-171|800-171@rev1|800-171r1|800-171 Rev\\. 1|800-171@rev1-ipd|800-171r1\\.ipd|800-171 Rev\\. 1 ipd|800-171r1 ipd|800-171r1-ipd|800-171@r1-ipd|800-171@rev1\\.ipd|800-171@rev2|800-171r2|800-171 Rev\\. 2|800-171@rev2-ipd|800-171r2\\.ipd|800-171 Rev\\. 2 ipd|800-171r2 ipd|800-171r2-ipd|800-171@r2-ipd|800-171@rev2\\.ipd|800-171@rev3|800-171r3|800-171 Rev\\. 3|800-171@rev3-fpd|800-171r3\\.fpd|800-171 Rev\\. 3 fpd|800-171r3 fpd|800-171r3-fpd|800-171@r3-fpd|800-171@rev3\\.fpd|800-171@rev3-ipd|800-171r3\\.ipd|800-171 Rev\\. 3 ipd|800-171r3 ipd|800-171r3-ipd|800-171@r3-ipd|800-171@rev3\\.ipd|800-171@rev3-iprd|800-171r3\\.iprd|800-171 Rev\\. 3 iprd|800-171r3 iprd|800-171r3-iprd|800-171@r3-iprd|800-171@rev3\\.iprd|800-171A|800-171A@fpd|800-171A\\.fpd|800-171A fpd|800-171A-fpd|800-171A@ipd|800-171A\\.ipd|800-171A ipd|800-171A-ipd|800-171A@rev3|800-171Ar3|800-171A Rev\\. 3|800-171A@rev3-ipd|800-171Ar3\\.ipd|800-171A Rev\\. 3 ipd|800-171Ar3 ipd|800-171Ar3-ipd|800-171A@r3-ipd|800-171A@rev3\\.ipd|800-171B|800-171B@ipd|800-171B\\.ipd|800-171B ipd|800-171B-ipd|800-172|800-172@fpd|800-172\\.fpd|800-172 fpd|800-172-fpd|800-172@rev3|800-172r3|800-172 Rev\\. 3|800-172@rev3-fpd|800-172r3\\.fpd|800-172 Rev\\. 3 fpd|800-172r3 fpd|800-172r3-fpd|800-172@r3-fpd|800-172@rev3\\.fpd|800-172@rev3-ipd|800-172r3\\.ipd|800-172 Rev\\. 3 ipd|800-172r3 ipd|800-172r3-ipd|800-172@r3-ipd|800-172@rev3\\.ipd|800-172A|800-172A@ipd|800-172A\\.ipd|800-172A ipd|800-172A-ipd|800-172A@rev3|800-172Ar3|800-172A Rev\\. 3|800-172A@rev3-ipd|800-172Ar3\\.ipd|800-172A Rev\\. 3 ipd|800-172Ar3 ipd|800-172Ar3-ipd|800-172A@r3-ipd|800-172A@rev3\\.ipd|800-175A|800-175A@ipd|800-175A\\.ipd|800-175A ipd|800-175A-ipd|800-175B|800-175B@ipd|800-175B\\.ipd|800-175B ipd|800-175B-ipd|800-175B@rev1|800-175Br1|800-175B Rev\\. 1|800-175B@rev1-ipd|800-175Br1\\.ipd|800-175B Rev\\. 1 ipd|800-175Br1 ipd|800-175Br1-ipd|800-175B@r1-ipd|800-175B@rev1\\.ipd|800-176|800-177|800-177@ipd|800-177\\.ipd|800-177 ipd|800-177-ipd|800-177@rev1|800-177r1|800-177 Rev\\. 1|800-177@rev1-2pd|800-177r1\\.2pd|800-177 Rev\\. 1 2pd|800-177r1 2pd|800-177r1-2pd|800-177@r1-2pd|800-177@rev1\\.2pd|800-177@rev1-ipd|800-177r1\\.ipd|800-177 Rev\\. 1 ipd|800-177r1 ipd|800-177r1-ipd|800-177@r1-ipd|800-177@rev1\\.ipd|800-178|800-178@ipd|800-178\\.ipd|800-178 ipd|800-178-ipd|800-179|800-179@ipd|800-179\\.ipd|800-179 ipd|800-179-ipd|800-179@rev1|800-179r1|800-179 Rev\\. 1|800-179@rev1-ipd|800-179r1\\.ipd|800-179 Rev\\. 1 ipd|800-179r1 ipd|800-179r1-ipd|800-179@r1-ipd|800-179@rev1\\.ipd|800-180|800-180@ipd|800-180\\.ipd|800-180 ipd|800-180-ipd|800-181|800-181@ipd|800-181\\.ipd|800-181 ipd|800-181-ipd|800-181@rev1|800-181r1|800-181 Rev\\. 1|800-181@rev1-ipd|800-181r1\\.ipd|800-181 Rev\\. 1 ipd|800-181r1 ipd|800-181r1-ipd|800-181@r1-ipd|800-181@rev1\\.ipd|800-182|800-183|800-184|800-184@ipd|800-184\\.ipd|800-184 ipd|800-184-ipd|800-185|800-185@ipd|800-185\\.ipd|800-185 ipd|800-185-ipd|800-185@rev1|800-185r1|800-185 Rev\\. 1|800-185@rev1-ipd|800-185r1\\.ipd|800-185 Rev\\. 1 ipd|800-185r1 ipd|800-185r1-ipd|800-185@r1-ipd|800-185@rev1\\.ipd|800-186|800-186@ipd|800-186\\.ipd|800-186 ipd|800-186-ipd|800-187|800-187@ipd|800-187\\.ipd|800-187 ipd|800-187-ipd|800-188|800-188@2pd|800-188\\.2pd|800-188 2pd|800-188-2pd|800-188@3pd|800-188\\.3pd|800-188 3pd|800-188-3pd|800-188@ipd|800-188\\.ipd|800-188 ipd|800-188-ipd|800-189|800-189@2pd|800-189\\.2pd|800-189 2pd|800-189-2pd|800-189@ipd|800-189\\.ipd|800-189 ipd|800-189-ipd|800-189@rev1|800-189r1|800-189 Rev\\. 1|800-189@rev1-ipd|800-189r1\\.ipd|800-189 Rev\\. 1 ipd|800-189r1 ipd|800-189r1-ipd|800-189@r1-ipd|800-189@rev1\\.ipd|800-190|800-190@2pd|800-190\\.2pd|800-190 2pd|800-190-2pd|800-190@ipd|800-190\\.ipd|800-190 ipd|800-190-ipd|800-191|800-191@ipd|800-191\\.ipd|800-191 ipd|800-191-ipd|800-192|800-193|800-193@ipd|800-193\\.ipd|800-193 ipd|800-193-ipd|800-195|800-197|800-197@iprd|800-197\\.iprd|800-197 iprd|800-197-iprd|800-197A|800-197A@iprd|800-197A\\.iprd|800-197A iprd|800-197A-iprd|800-201|800-201@ipd|800-201\\.ipd|800-201 ipd|800-201-ipd|800-202|800-202@ipd|800-202\\.ipd|800-202 ipd|800-202-ipd|800-203|800-204|800-204@ipd|800-204\\.ipd|800-204 ipd|800-204-ipd|800-204A|800-204A@ipd|800-204A\\.ipd|800-204A ipd|800-204A-ipd|800-204B|800-204B@ipd|800-204B\\.ipd|800-204B ipd|800-204B-ipd|800-204C|800-204C@ipd|800-204C\\.ipd|800-204C ipd|800-204C-ipd|800-204D|800-204D@ipd|800-204D\\.ipd|800-204D ipd|800-204D-ipd|800-205|800-205@ipd|800-205\\.ipd|800-205 ipd|800-205-ipd|800-206|800-207|800-207@2pd|800-207\\.2pd|800-207 2pd|800-207-2pd|800-207@ipd|800-207\\.ipd|800-207 ipd|800-207-ipd|800-207A|800-207A@ipd|800-207A\\.ipd|800-207A ipd|800-207A-ipd|800-208|800-208@ipd|800-208\\.ipd|800-208 ipd|800-208-ipd|800-209|800-209@ipd|800-209\\.ipd|800-209 ipd|800-209-ipd|800-209@rev1|800-209r1|800-209 Rev\\. 1|800-209@rev1-ipd|800-209r1\\.ipd|800-209 Rev\\. 1 ipd|800-209r1 ipd|800-209r1-ipd|800-209@r1-ipd|800-209@rev1\\.ipd|800-210|800-210@ipd|800-210\\.ipd|800-210 ipd|800-210-ipd|800-211|800-213|800-213@ipd|800-213\\.ipd|800-213 ipd|800-213-ipd|800-213@rev1|800-213r1|800-213 Rev\\. 1|800-213@rev1-ipd|800-213r1\\.ipd|800-213 Rev\\. 1 ipd|800-213r1 ipd|800-213r1-ipd|800-213@r1-ipd|800-213@rev1\\.ipd|800-213A|800-213A@rev1|800-213Ar1|800-213A Rev\\. 1|800-213A@rev1-iprd|800-213Ar1\\.iprd|800-213A Rev\\. 1 iprd|800-213Ar1 iprd|800-213Ar1-iprd|800-213A@r1-iprd|800-213A@rev1\\.iprd|800-214|800-215|800-215@ipd|800-215\\.ipd|800-215 ipd|800-215-ipd|800-216|800-216@ipd|800-216\\.ipd|800-216 ipd|800-216-ipd|800-217|800-217@fpd|800-217\\.fpd|800-217 fpd|800-217-fpd|800-217@ipd|800-217\\.ipd|800-217 ipd|800-217-ipd|800-218|800-218@ipd|800-218\\.ipd|800-218 ipd|800-218-ipd|800-218@rev1|800-218r1|800-218 Rev\\. 1|800-218@rev1-ipd|800-218r1\\.ipd|800-218 Rev\\. 1 ipd|800-218r1 ipd|800-218r1-ipd|800-218@r1-ipd|800-218@rev1\\.ipd|800-218A|800-218A@ipd|800-218A\\.ipd|800-218A ipd|800-218A-ipd|800-219|800-219@ipd|800-219\\.ipd|800-219 ipd|800-219-ipd|800-219@rev1|800-219r1|800-219 Rev\\. 1|800-219@rev1-ipd|800-219r1\\.ipd|800-219 Rev\\. 1 ipd|800-219r1 ipd|800-219r1-ipd|800-219@r1-ipd|800-219@rev1\\.ipd|800-219@rev2|800-219r2|800-219 Rev\\. 2|800-219@rev2-ipd|800-219r2\\.ipd|800-219 Rev\\. 2 ipd|800-219r2 ipd|800-219r2-ipd|800-219@r2-ipd|800-219@rev2\\.ipd|800-220|800-221|800-221@ipd|800-221\\.ipd|800-221 ipd|800-221-ipd|800-221@rev1|800-221r1|800-221 Rev\\. 1|800-221@rev1-ipd|800-221r1\\.ipd|800-221 Rev\\. 1 ipd|800-221r1 ipd|800-221r1-ipd|800-221@r1-ipd|800-221@rev1\\.ipd|800-221A|800-221A@ipd|800-221A\\.ipd|800-221A ipd|800-221A-ipd|800-223|800-223@ipd|800-223\\.ipd|800-223 ipd|800-223-ipd|800-224|800-224@ipd|800-224\\.ipd|800-224 ipd|800-224-ipd|800-225|800-226|800-226@ipd|800-226\\.ipd|800-226 ipd|800-226-ipd|800-227|800-227@ipd|800-227\\.ipd|800-227 ipd|800-227-ipd|800-228|800-228@ipd|800-228\\.ipd|800-228 ipd|800-228-ipd|800-228A|800-228A@ipd|800-228A\\.ipd|800-228A ipd|800-228A-ipd|800-229|800-230|800-230@ipd|800-230\\.ipd|800-230 ipd|800-230-ipd|800-231|800-232|800-232@ipd|800-232\\.ipd|800-232 ipd|800-232-ipd|800-233|800-233@ipd|800-233\\.ipd|800-233 ipd|800-233-ipd|800-234|800-234@ipd|800-234\\.ipd|800-234 ipd|800-234-ipd|800-236|800-238|800-239|800-239@ipd|800-239\\.ipd|800-239 ipd|800-239-ipd|1302|1302@ipd|1302\\.ipd|1302 ipd|1302-ipd|1303|1303@ipd|1303\\.ipd|1303 ipd|1303-ipd|1305|1305@ipd|1305\\.ipd|1305 ipd|1305-ipd|1308|1308@2pd|1308\\.2pd|1308 2pd|1308-2pd|1308@ipd|1308\\.ipd|1308 ipd|1308-ipd|1326|1326@ipd|1326\\.ipd|1326 ipd|1326-ipd|1334|1334@ipd|1334\\.ipd|1334 ipd|1334-ipd|1347|1347@ipd|1347\\.ipd|1347 ipd|1347-ipd|1500-4|1500-4@rev1|1500-4r1|1500-4 Rev\\. 1|1800-1|1800-1@ipd|1800-1\\.ipd|1800-1 ipd|1800-1-ipd|1800-2|1800-2@ipd|1800-2\\.ipd|1800-2 ipd|1800-2-ipd|1800-3|1800-3@2pd|1800-3\\.2pd|1800-3 2pd|1800-3-2pd|1800-3@ipd|1800-3\\.ipd|1800-3 ipd|1800-3-ipd|1800-4|1800-4@ipd|1800-4\\.ipd|1800-4 ipd|1800-4-ipd|1800-5|1800-5@ipd|1800-5\\.ipd|1800-5 ipd|1800-5-ipd|1800-6|1800-6@ipd|1800-6\\.ipd|1800-6 ipd|1800-6-ipd|1800-7|1800-7@ipd|1800-7\\.ipd|1800-7 ipd|1800-7-ipd|1800-8|1800-8@ipd|1800-8\\.ipd|1800-8 ipd|1800-8-ipd|1800-9|1800-9@ipd|1800-9\\.ipd|1800-9 ipd|1800-9-ipd|1800-10|1800-10@ipd|1800-10\\.ipd|1800-10 ipd|1800-10-ipd|1800-11|1800-11@ipd|1800-11\\.ipd|1800-11 ipd|1800-11-ipd|1800-12|1800-12@2pd|1800-12\\.2pd|1800-12 2pd|1800-12-2pd|1800-12@ipd|1800-12\\.ipd|1800-12 ipd|1800-12-ipd|1800-13|1800-13@2pd|1800-13\\.2pd|1800-13 2pd|1800-13-2pd|1800-13@ipd|1800-13\\.ipd|1800-13 ipd|1800-13-ipd|1800-14|1800-14@ipd|1800-14\\.ipd|1800-14 ipd|1800-14-ipd|1800-15|1800-15@2prd|1800-15\\.2prd|1800-15 2prd|1800-15-2prd|1800-15@ipd|1800-15\\.ipd|1800-15 ipd|1800-15-ipd|1800-15@iprd|1800-15\\.iprd|1800-15 iprd|1800-15-iprd|1800-16|1800-16@ipd|1800-16\\.ipd|1800-16 ipd|1800-16-ipd|1800-16@iprd|1800-16\\.iprd|1800-16 iprd|1800-16-iprd|1800-17|1800-17@ipd|1800-17\\.ipd|1800-17 ipd|1800-17-ipd|1800-18|1800-18@ipd|1800-18\\.ipd|1800-18 ipd|1800-18-ipd|1800-19|1800-19@ipd|1800-19\\.ipd|1800-19 ipd|1800-19-ipd|1800-19@iprd|1800-19\\.iprd|1800-19 iprd|1800-19-iprd|1800-21|1800-21@ipd|1800-21\\.ipd|1800-21 ipd|1800-21-ipd|1800-22|1800-22@2pd|1800-22\\.2pd|1800-22 2pd|1800-22-2pd|1800-22@ipd|1800-22\\.ipd|1800-22 ipd|1800-22-ipd|1800-23|1800-23@ipd|1800-23\\.ipd|1800-23 ipd|1800-23-ipd|1800-24|1800-24@ipd|1800-24\\.ipd|1800-24 ipd|1800-24-ipd|1800-25|1800-25@ipd|1800-25\\.ipd|1800-25 ipd|1800-25-ipd|1800-26|1800-26@ipd|1800-26\\.ipd|1800-26 ipd|1800-26-ipd|1800-27|1800-27@ipd|1800-27\\.ipd|1800-27 ipd|1800-27-ipd|1800-28|1800-28@ipd|1800-28\\.ipd|1800-28 ipd|1800-28-ipd|1800-29|1800-29@ipd|1800-29\\.ipd|1800-29 ipd|1800-29-ipd|1800-30|1800-30@2pd|1800-30\\.2pd|1800-30 2pd|1800-30-2pd|1800-30@ipd|1800-30\\.ipd|1800-30 ipd|1800-30-ipd|1800-31|1800-31@ipd|1800-31\\.ipd|1800-31 ipd|1800-31-ipd|1800-31@iprd|1800-31\\.iprd|1800-31 iprd|1800-31-iprd|1800-32|1800-32@ipd|1800-32\\.ipd|1800-32 ipd|1800-32-ipd|1800-32@iprd|1800-32\\.iprd|1800-32 iprd|1800-32-iprd|1800-33|1800-33@ipd|1800-33\\.ipd|1800-33 ipd|1800-33-ipd|1800-33@iprd|1800-33\\.iprd|1800-33 iprd|1800-33-iprd|1800-34|1800-34@ipd|1800-34\\.ipd|1800-34 ipd|1800-34-ipd|1800-34@iprd|1800-34\\.iprd|1800-34 iprd|1800-34-iprd|1800-35|1800-35@2prd|1800-35\\.2prd|1800-35 2prd|1800-35-2prd|1800-35@2prd-1|1800-35\\.2prd-\\(1\\)|1800-35 2prd-1|1800-35 2prd-\\(1\\)|1800-35-2prd-\\(1\\)|1800-35@3prd|1800-35\\.3prd|1800-35 3prd|1800-35-3prd|1800-35@4prd|1800-35\\.4prd|1800-35 4prd|1800-35-4prd|1800-35@ipd|1800-35\\.ipd|1800-35 ipd|1800-35-ipd|1800-35@iprd|1800-35\\.iprd|1800-35 iprd|1800-35-iprd|1800-36|1800-36@2prd|1800-36\\.2prd|1800-36 2prd|1800-36-2prd|1800-36@ipd|1800-36\\.ipd|1800-36 ipd|1800-36-ipd|1800-36@iprd|1800-36\\.iprd|1800-36 iprd|1800-36-iprd|1800-36@iprd-1|1800-36\\.iprd-\\(1\\)|1800-36 iprd-1|1800-36 iprd-\\(1\\)|1800-36-iprd-\\(1\\)|1800-37|1800-37@2prd|1800-37\\.2prd|1800-37 2prd|1800-37-2prd|1800-37@iprd|1800-37\\.iprd|1800-37 iprd|1800-37-iprd|1800-38|1800-38@iprd|1800-38\\.iprd|1800-38 iprd|1800-38-iprd|1800-38@iprd-1|1800-38\\.iprd-\\(1\\)|1800-38 iprd-1|1800-38 iprd-\\(1\\)|1800-38-iprd-\\(1\\)|1800-39|1800-39@ipd|1800-39\\.ipd|1800-39 ipd|1800-39-ipd|1800-39@iprd|1800-39\\.iprd|1800-39 iprd|1800-39-iprd|1800-40|1800-40@ipd|1800-40\\.ipd|1800-40 ipd|1800-40-ipd|1800-40@iprd|1800-40\\.iprd|1800-40 iprd|1800-40-iprd|1800-41|1800-41@ipd|1800-41\\.ipd|1800-41 ipd|1800-41-ipd|1800-42|1800-42@2pd|1800-42\\.2pd|1800-42 2pd|1800-42-2pd|1800-42@ipd|1800-42\\.ipd|1800-42 ipd|1800-42-ipd|1800-43|1800-43@ipd|1800-43\\.ipd|1800-43 ipd|1800-43-ipd|1800-44|1800-44@iprd|1800-44\\.iprd|1800-44 iprd|1800-44-iprd|1800-45|2400-101|2400-101@ipd|2400-101\\.ipd|2400-101 ipd|2400-101-ipd|500-20e1977|800-22r1a|800-38a-add|800-38b|800-38c|800-38d|800-38e|800-53a|800-53ar1|800-56a|800-56b|800-56br1|800-56c|800-57p1r2006|800-57p1r2007|800-57p1r3|800-57p2|800-57p3|800-60ver2v2|800-63v1\\.0\\.1|800-63a|800-63b|800-63c|800-85a-1|800-85a-2|800-85b|800-87ver1|800-87ver1e2006|800-90a|800-131a)|800-12@Rev\\. 1|800-12@Rev\\.1|800-12@r1|800-16@Rev\\. 1|800-16@Rev\\.1|800-16@r1|800-18@Rev\\. 1|800-18@Rev\\.1|800-18@r1|800-18@Rev\\. 2|800-18@Rev\\.2|800-18@r2|800-21@E2|800-22@Rev\\. 1|800-22@Rev\\.1|800-22@r1|800-26@Rev\\. 1|800-26@Rev\\.1|800-26@r1|800-27@Rev\\. A|800-27@Rev\\.A|800-27@ra|800-27@revA|800-28@Version 2|800-28@Version2|800-30@Rev\\. 1|800-30@Rev\\.1|800-30@r1|800-34@Rev\\. 1|800-34@Rev\\.1|800-34@r1|800-37@Rev\\. 1|800-37@Rev\\.1|800-37@r1|800-37@Rev\\. 2|800-37@Rev\\.2|800-37@r2|800-38A@Rev\\. 1|800-38A@Rev\\.1|800-38A@r1|800-38D@Rev\\. 1|800-38D@Rev\\.1|800-38D@r1|800-38E@Rev\\. 1|800-38E@Rev\\.1|800-38E@r1|800-38F@Rev\\. 1|800-38F@Rev\\.1|800-38F@r1|800-38G@Rev\\. 1|800-38G@Rev\\.1|800-38G@r1|800-40@Rev\\. 3|800-40@Rev\\.3|800-40@r3|800-40@Rev\\. 4|800-40@Rev\\.4|800-40@r4|800-40@Version 2|800-40@Version2|800-41@Rev\\. 1|800-41@Rev\\.1|800-41@r1|800-44@Version 2|800-44@Version2|800-45@Version 2|800-45@Version2|800-46@Rev\\. 1|800-46@Rev\\.1|800-46@r1|800-46@Rev\\. 2|800-46@Rev\\.2|800-46@r2|800-46@Rev\\. 3|800-46@Rev\\.3|800-46@r3|800-47@Rev\\. 1|800-47@Rev\\.1|800-47@r1|800-48@Rev\\. 1|800-48@Rev\\.1|800-48@r1|800-50@Rev\\. 1|800-50@Rev\\.1|800-50@r1|800-51@Rev\\. 1|800-51@Rev\\.1|800-51@r1|800-52@Rev\\. 1|800-52@Rev\\.1|800-52@r1|800-52@Rev\\. 2|800-52@Rev\\.2|800-52@r2|800-53@Rev\\. 1|800-53@Rev\\.1|800-53@r1|800-53@Rev\\. 2|800-53@Rev\\.2|800-53@r2|800-53@Rev\\. 3|800-53@Rev\\.3|800-53@r3|800-53@Rev\\. 4|800-53@Rev\\.4|800-53@r4|800-53@Rev\\. 5|800-53@Rev\\.5|800-53@r5|800-53A@Rev\\. 1|800-53A@Rev\\.1|800-53A@r1|800-53A@Rev\\. 4|800-53A@Rev\\.4|800-53A@r4|800-53A@Rev\\. 5|800-53A@Rev\\.5|800-53A@r5|800-55@Rev\\. 1|800-55@Rev\\.1|800-55@r1|800-55@Rev\\. 2|800-55@Rev\\.2|800-55@r2|800-56A@Rev\\. 1|800-56A@Rev\\.1|800-56A@r1|800-56A@Rev\\. 2|800-56A@Rev\\.2|800-56A@r2|800-56A@Rev\\. 3|800-56A@Rev\\.3|800-56A@r3|800-56B@Rev\\. 1|800-56B@Rev\\.1|800-56B@r1|800-56B@Rev\\. 2|800-56B@Rev\\.2|800-56B@r2|800-56C@Rev\\. 1|800-56C@Rev\\.1|800-56C@r1|800-56C@Rev\\. 2|800-56C@Rev\\.2|800-56C@r2|800-57pt1@Rev\\. 1|800-57pt1@Rev\\.1|800-57pt1@r1|800-57pt1@Rev\\. 2|800-57pt1@Rev\\.2|800-57pt1@r2|800-57pt1@Rev\\. 3|800-57pt1@Rev\\.3|800-57pt1@r3|800-57pt1@Rev\\. 4|800-57pt1@Rev\\.4|800-57pt1@r4|800-57pt1@Rev\\. 5|800-57pt1@Rev\\.5|800-57pt1@r5|800-57pt1@Rev\\. 6|800-57pt1@Rev\\.6|800-57pt1@r6|800-57pt2@Rev\\. 1|800-57pt2@Rev\\.1|800-57pt2@r1|800-57pt3@Rev\\. 1|800-57pt3@Rev\\.1|800-57pt3@r1|800-60@Rev\\. 2|800-60@Rev\\.2|800-60@r2|800-60v1@Rev\\. 1|800-60v1@Rev\\.1|800-60v1@r1|800-60v2@Rev\\. 1|800-60v2@Rev\\.1|800-60v2@r1|800-61@Rev\\. 1|800-61@Rev\\.1|800-61@r1|800-61@Rev\\. 2|800-61@Rev\\.2|800-61@r2|800-61@Rev\\. 3|800-61@Rev\\.3|800-61@r3|800-64@Rev\\. 1|800-64@Rev\\.1|800-64@r1|800-64@Rev\\. 2|800-64@Rev\\.2|800-64@r2|800-65@Rev\\. 1|800-65@Rev\\.1|800-65@r1|800-66@Rev\\. 1|800-66@Rev\\.1|800-66@r1|800-66@Rev\\. 2|800-66@Rev\\.2|800-66@r2|800-67@Rev\\. 1|800-67@Rev\\.1|800-67@r1|800-67@Rev\\. 2|800-67@Rev\\.2|800-67@r2|800-68@Rev\\. 1|800-68@Rev\\.1|800-68@r1|800-70@Rev\\. 1|800-70@Rev\\.1|800-70@r1|800-70@Rev\\. 2|800-70@Rev\\.2|800-70@r2|800-70@Rev\\. 3|800-70@Rev\\.3|800-70@r3|800-70@Rev\\. 4|800-70@Rev\\.4|800-70@r4|800-70@Rev\\. 5|800-70@Rev\\.5|800-70@r5|800-77@Rev\\. 1|800-77@Rev\\.1|800-77@r1|800-79@Rev\\. 3|800-79@Rev\\.3|800-79@r3|800-81@Rev\\. 1|800-81@Rev\\.1|800-81@r1|800-81@Rev\\. 3|800-81@Rev\\.3|800-81@r3|800-82@Rev\\. 1|800-82@Rev\\.1|800-82@r1|800-82@Rev\\. 2|800-82@Rev\\.2|800-82@r2|800-82@Rev\\. 3|800-82@Rev\\.3|800-82@r3|800-82@Rev\\. 4|800-82@Rev\\.4|800-82@r4|800-83@Rev\\. 1|800-83@Rev\\.1|800-83@r1|800-87@Rev\\. 1|800-87@Rev\\.1|800-87@r1|800-87@Rev\\. 2|800-87@Rev\\.2|800-87@r2|800-88@Rev\\. 1|800-88@Rev\\.1|800-88@r1|800-88@Rev\\. 2|800-88@Rev\\.2|800-88@r2|800-90@Rev\\. 1|800-90@Rev\\.1|800-90@r1|800-90A@Rev\\. 1|800-90A@Rev\\.1|800-90A@r1|800-90A@Rev\\. 2|800-90A@Rev\\.2|800-90A@r2|800-92@Rev\\. 1|800-92@Rev\\.1|800-92@r1|800-94@Rev\\. 1|800-94@Rev\\.1|800-94@r1|800-100@Rev\\. 1|800-100@Rev\\.1|800-100@r1|800-101@Rev\\. 1|800-101@Rev\\.1|800-101@r1|800-107@Rev\\. 1|800-107@Rev\\.1|800-107@r1|800-108@Rev\\. 1|800-108@Rev\\.1|800-108@r1|800-108@Rev\\. 2|800-108@Rev\\.2|800-108@r2|800-114@Rev\\. 1|800-114@Rev\\.1|800-114@r1|800-116@Rev\\. 1|800-116@Rev\\.1|800-116@r1|800-117@Rev\\. 1|800-117@Rev\\.1|800-117@r1|800-121@Rev\\. 1|800-121@Rev\\.1|800-121@r1|800-121@Rev\\. 2|800-121@Rev\\.2|800-121@r2|800-124@Rev\\. 1|800-124@Rev\\.1|800-124@r1|800-124@Rev\\. 2|800-124@Rev\\.2|800-124@r2|800-125A@Rev\\. 1|800-125A@Rev\\.1|800-125A@r1|800-126@Rev\\. 1|800-126@Rev\\.1|800-126@r1|800-126@Rev\\. 2|800-126@Rev\\.2|800-126@r2|800-126@Rev\\. 3|800-126@Rev\\.3|800-126@r3|800-126@Rev\\. 4|800-126@Rev\\.4|800-126@r4|800-126A@Rev\\. 4|800-126A@Rev\\.4|800-126A@r4|800-131A@Rev\\. 1|800-131A@Rev\\.1|800-131A@r1|800-131A@Rev\\. 2|800-131A@Rev\\.2|800-131A@r2|800-131A@Rev\\. 3|800-131A@Rev\\.3|800-131A@r3|800-133@Rev\\. 1|800-133@Rev\\.1|800-133@r1|800-133@Rev\\. 2|800-133@Rev\\.2|800-133@r2|800-133@Rev\\. 3|800-133@Rev\\.3|800-133@r3|800-135@Rev\\. 1|800-135@Rev\\.1|800-135@r1|800-140B@Rev\\. 1|800-140B@Rev\\.1|800-140B@r1|800-140C@Rev\\. 1|800-140C@Rev\\.1|800-140C@r1|800-140C@Rev\\. 2|800-140C@Rev\\.2|800-140C@r2|800-140D@Rev\\. 1|800-140D@Rev\\.1|800-140D@r1|800-140D@Rev\\. 2|800-140D@Rev\\.2|800-140D@r2|800-140F@Rev\\. 1|800-140F@Rev\\.1|800-140F@r1|800-157@Rev\\. 1|800-157@Rev\\.1|800-157@r1|800-160v1@Rev\\. 1|800-160v1@Rev\\.1|800-160v1@r1|800-160v2@Rev\\. 1|800-160v2@Rev\\.1|800-160v2@r1|800-161@Rev\\. 1|800-161@Rev\\.1|800-161@r1|800-163@Rev\\. 1|800-163@Rev\\.1|800-163@r1|800-171@Rev\\. 1|800-171@Rev\\.1|800-171@r1|800-171@Rev\\. 2|800-171@Rev\\.2|800-171@r2|800-171@Rev\\. 3|800-171@Rev\\.3|800-171@r3|800-171A@Rev\\. 3|800-171A@Rev\\.3|800-171A@r3|800-172@Rev\\. 3|800-172@Rev\\.3|800-172@r3|800-172A@Rev\\. 3|800-172A@Rev\\.3|800-172A@r3|800-175B@Rev\\. 1|800-175B@Rev\\.1|800-175B@r1|800-177@Rev\\. 1|800-177@Rev\\.1|800-177@r1|800-179@Rev\\. 1|800-179@Rev\\.1|800-179@r1|800-181@Rev\\. 1|800-181@Rev\\.1|800-181@r1|800-185@Rev\\. 1|800-185@Rev\\.1|800-185@r1|800-189@Rev\\. 1|800-189@Rev\\.1|800-189@r1|800-209@Rev\\. 1|800-209@Rev\\.1|800-209@r1|800-213@Rev\\. 1|800-213@Rev\\.1|800-213@r1|800-213A@Rev\\. 1|800-213A@Rev\\.1|800-213A@r1|800-218@Rev\\. 1|800-218@Rev\\.1|800-218@r1|800-219@Rev\\. 1|800-219@Rev\\.1|800-219@r1|800-219@Rev\\. 2|800-219@Rev\\.2|800-219@r2|800-221@Rev\\. 1|800-221@Rev\\.1|800-221@r1|1500-4@Rev\\. 1|1500-4@Rev\\.1|1500-4@r1)$"
           ],
           "description": "SP publication or draft, by number as NIST writes it",
           "weight": 100,
@@ -38369,6 +38957,26 @@
               "SP 1800-45": "https://csrc.nist.gov/pubs/sp/1800/45/final",
               "SP-1800-45": "https://csrc.nist.gov/pubs/sp/1800/45/final",
               "NIST SP 1800-45": "https://csrc.nist.gov/pubs/sp/1800/45/final",
+              "2400-101": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "SP 2400-101": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "SP-2400-101": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "NIST SP 2400-101": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "2400-101@ipd": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "SP 2400-101@ipd": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "SP-2400-101@ipd": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "NIST SP 2400-101@ipd": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "2400-101.ipd": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "SP 2400-101.ipd": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "SP-2400-101.ipd": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "NIST SP 2400-101.ipd": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "2400-101 ipd": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "SP 2400-101 ipd": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "SP-2400-101 ipd": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "NIST SP 2400-101 ipd": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "2400-101-ipd": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "SP 2400-101-ipd": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "SP-2400-101-ipd": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+              "NIST SP 2400-101-ipd": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
               "500-20e1977": "https://csrc.nist.gov/pubs/sp/500/20/final",
               "SP 500-20e1977": "https://csrc.nist.gov/pubs/sp/500/20/final",
               "SP-500-20e1977": "https://csrc.nist.gov/pubs/sp/500/20/final",
@@ -42129,6 +42737,14 @@
                   "status": "draft-obsolete"
                 }
               ],
+              "2400-101": [
+                {
+                  "id": "2400-101@ipd",
+                  "version": "ipd",
+                  "release_date": "2026-12-09",
+                  "status": "draft"
+                }
+              ],
               "800-125A": [
                 {
                   "id": "800-125A@rev1",
@@ -42931,7 +43547,7 @@
       "children": [
         {
           "patterns": [
-            "^(?:(?:CSWP |CSWP-|NIST CSWP )?(?:1|2|3|4|5|6|7|8|9|9@ipd|9\\.ipd|9 ipd|9-ipd|10|11|11A|11B|11C|11D|11E|11F|12|12@ipd|12\\.ipd|12 ipd|12-ipd|13|14|14@ipd|14\\.ipd|14 ipd|14-ipd|15|15@ipd|15\\.ipd|15 ipd|15-ipd|16|16@ipd|16\\.ipd|16 ipd|16-ipd|17|17@ipd|17\\.ipd|17 ipd|17-ipd|18|18@ipd|18\\.ipd|18 ipd|18-ipd|19|19@ipd|19\\.ipd|19 ipd|19-ipd|20|20@ipd|20\\.ipd|20 ipd|20-ipd|21|22|22@ipd|22\\.ipd|22 ipd|22-ipd|23|24|25|26|27|27@ipd|27\\.ipd|27 ipd|27-ipd|28|29|29@ipd|29\\.ipd|29 ipd|29-ipd|30|31|32|32@ipd|32\\.ipd|32 ipd|32-ipd|33|33@ipd|33\\.ipd|33 ipd|33-ipd|34|34@pd|34\\.pd|34 pd|34-pd|35|35@ipd|35\\.ipd|35 ipd|35-ipd|36|36@ipd|36\\.ipd|36 ipd|36-ipd|36A|36A@ipd|36A\\.ipd|36A ipd|36A-ipd|36B|36B@ipd|36B\\.ipd|36B ipd|36B-ipd|36C|36C@ipd|36C\\.ipd|36C ipd|36C-ipd|36D|36D@ipd|36D\\.ipd|36D ipd|36D-ipd|36E|36E@ipd|36E\\.ipd|36E ipd|36E-ipd|36F|36F@ipd|36F\\.ipd|36F ipd|36F-ipd|36G|36G@ipd|36G\\.ipd|36G ipd|36G-ipd|37|37@ipd|37\\.ipd|37 ipd|37-ipd|37A|37B|37B@ipd|37B\\.ipd|37B ipd|37B-ipd|38|38@ipd|38\\.ipd|38 ipd|38-ipd|39|39@2pd|39\\.2pd|39 2pd|39-2pd|39@ipd|39\\.ipd|39 ipd|39-ipd|40|40@ipd|40\\.ipd|40 ipd|40-ipd|41|42|42@ipd|42\\.ipd|42 ipd|42-ipd|45|46|48|48@ipd|48\\.ipd|48 ipd|48-ipd|50|50@ipd|50\\.ipd|50 ipd|50-ipd|51|51@ipd|51\\.ipd|51 ipd|51-ipd|52|53|53@ipd|53\\.ipd|53 ipd|53-ipd))$"
+            "^(?:(?:CSWP |CSWP-|NIST CSWP )?(?:1|2|3|4|5|6|7|8|9|9@ipd|9\\.ipd|9 ipd|9-ipd|10|11|11A|11B|11C|11D|11E|11F|12|12@ipd|12\\.ipd|12 ipd|12-ipd|13|14|14@ipd|14\\.ipd|14 ipd|14-ipd|15|15@ipd|15\\.ipd|15 ipd|15-ipd|16|16@ipd|16\\.ipd|16 ipd|16-ipd|17|17@ipd|17\\.ipd|17 ipd|17-ipd|18|18@ipd|18\\.ipd|18 ipd|18-ipd|19|19@ipd|19\\.ipd|19 ipd|19-ipd|20|20@ipd|20\\.ipd|20 ipd|20-ipd|21|22|22@ipd|22\\.ipd|22 ipd|22-ipd|23|24|25|26|27|27@ipd|27\\.ipd|27 ipd|27-ipd|28|29|29@ipd|29\\.ipd|29 ipd|29-ipd|30|31|32|32@ipd|32\\.ipd|32 ipd|32-ipd|33|33@ipd|33\\.ipd|33 ipd|33-ipd|34|34@pd|34\\.pd|34 pd|34-pd|35|35@ipd|35\\.ipd|35 ipd|35-ipd|36|36@ipd|36\\.ipd|36 ipd|36-ipd|36A|36A@ipd|36A\\.ipd|36A ipd|36A-ipd|36B|36B@ipd|36B\\.ipd|36B ipd|36B-ipd|36C|36C@ipd|36C\\.ipd|36C ipd|36C-ipd|36D|36D@ipd|36D\\.ipd|36D ipd|36D-ipd|36E|36E@ipd|36E\\.ipd|36E ipd|36E-ipd|36F|36F@ipd|36F\\.ipd|36F ipd|36F-ipd|36G|36G@ipd|36G\\.ipd|36G ipd|36G-ipd|37|37@ipd|37\\.ipd|37 ipd|37-ipd|37A|37B|37B@ipd|37B\\.ipd|37B ipd|37B-ipd|38|38@ipd|38\\.ipd|38 ipd|38-ipd|39|39@2pd|39\\.2pd|39 2pd|39-2pd|39@ipd|39\\.ipd|39 ipd|39-ipd|40|40@ipd|40\\.ipd|40 ipd|40-ipd|41|42|42@ipd|42\\.ipd|42 ipd|42-ipd|45|46|48|48@ipd|48\\.ipd|48 ipd|48-ipd|50|50@ipd|50\\.ipd|50 ipd|50-ipd|51|51@ipd|51\\.ipd|51 ipd|51-ipd|52|53|53@ipd|53\\.ipd|53 ipd|53-ipd|01162020))$"
           ],
           "description": "CSWP publication or draft, by number as NIST writes it",
           "weight": 100,
@@ -43752,7 +44368,11 @@
               "53-ipd": "https://csrc.nist.gov/pubs/cswp/53/charting-the-course-for-nist-oscal/ipd",
               "CSWP 53-ipd": "https://csrc.nist.gov/pubs/cswp/53/charting-the-course-for-nist-oscal/ipd",
               "CSWP-53-ipd": "https://csrc.nist.gov/pubs/cswp/53/charting-the-course-for-nist-oscal/ipd",
-              "NIST CSWP 53-ipd": "https://csrc.nist.gov/pubs/cswp/53/charting-the-course-for-nist-oscal/ipd"
+              "NIST CSWP 53-ipd": "https://csrc.nist.gov/pubs/cswp/53/charting-the-course-for-nist-oscal/ipd",
+              "01162020": "https://csrc.nist.gov/pubs/cswp/10/nist-privacy-framework-version-10/final",
+              "CSWP 01162020": "https://csrc.nist.gov/pubs/cswp/10/nist-privacy-framework-version-10/final",
+              "CSWP-01162020": "https://csrc.nist.gov/pubs/cswp/10/nist-privacy-framework-version-10/final",
+              "NIST CSWP 01162020": "https://csrc.nist.gov/pubs/cswp/10/nist-privacy-framework-version-10/final"
             },
             "item_versions": {
               "1": [
