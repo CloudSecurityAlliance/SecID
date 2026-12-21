@@ -268,7 +268,7 @@ secid:type/namespace/name[@version][?qualifiers][#subpath[@item_version][?qualif
 secid:advisory/mitre.org/cve#CVE-2024-1234            # CVE record
 secid:weakness/mitre.org/cwe#CWE-79                   # CWE weakness
 secid:ttp/mitre.org/attack#T1059.003                  # ATT&CK technique
-secid:control/nist.gov/csf@2.0#PR.AC-1               # NIST CSF control
+secid:control/nist.gov/csf@2.0#PR.AA-01              # NIST CSF control
 secid:control/cloudsecurityalliance.org/aicm@1.1.0#A&A-01                # CSA AICM control
 secid:advisory/redhat.com/errata#RHSA-2024:1234      # Red Hat advisory (colon in ID)
 secid:regulation/europa.eu/gdpr#art-32                  # GDPR Article 32

@@ -27,7 +27,7 @@ secid:control/<namespace>/<name>[@version][#subpath]
 
 secid:control/cloudsecurityalliance.org/aicm@1.1.0#INP-01
 secid:control/cloudsecurityalliance.org/ccm@4.0#IAM-12
-secid:control/nist.gov/csf@2.0#PR.AC-1
+secid:control/nist.gov/csf@2.0#PR.AA-01
 secid:control/cisecurity.org/controls@8.0#1.1
 secid:control/iso.org/27001@2022#A.8.1
 secid:control/owasp.org/asvs@4.0#V5.3.4
@@ -99,7 +99,7 @@ Controls frameworks have versions. Use `@version` to pin:
 ```
 secid:control/cloudsecurityalliance.org/ccm@4.0#IAM-12       # CCM version 4.0
 secid:control/cisecurity.org/controls@8.0#1.1     # CIS Controls v8
-secid:control/nist.gov/csf@2.0#PR.AC-1     # NIST CSF 2.0
+secid:control/nist.gov/csf@2.0#PR.AA-01    # NIST CSF 2.0
 ```
 
 Omitting version implies "current" or "any version".

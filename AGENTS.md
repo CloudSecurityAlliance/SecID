@@ -16,7 +16,7 @@ Examples:
 - `secid:advisory/mitre.org/cve#CVE-2024-1234` - CVE record
 - `secid:weakness/mitre.org/cwe#CWE-79` - CWE weakness
 - `secid:ttp/mitre.org/attack#T1059.003` - ATT&CK technique
-- `secid:control/nist.gov/csf@2.0#PR.AC-1` - NIST CSF control
+- `secid:control/nist.gov/csf@2.0#PR.AA-01` - NIST CSF control
 - `secid:reference/arxiv.org/2303.08774` - arXiv paper
 
 ## Current Status: v1.0 (Live)

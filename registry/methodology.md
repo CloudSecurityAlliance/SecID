@@ -76,7 +76,7 @@ Methodologies connect to controls and capabilities as process provenance:
 ```json
 {
   "from": "secid:control/cloudsecurityalliance.org/ccm@4.0#IAM-01",
-  "to": "secid:control/nist.gov/csf@2.0#PR.AC-1",
+  "to": "secid:control/nist.gov/csf@2.0#PR.AA-01",
   "relationship": "supports",
   "methodology": "secid:methodology/nist.gov/ir-8477#supportive"
 }

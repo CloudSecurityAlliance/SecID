@@ -1251,3 +1251,15 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **`control`, like the other NIST frameworks.** For: one place for all of them. Against: a client that asks for controls would get job roles.
 - **The publication's revisions as versions (`@rev1`).** For: matches `sp#800-181@rev1`. Against: Rev. 1 defines none of these items, and four sets of components belong to it.
 - **A type of its own for workforce frameworks.** For: exact. Against: one source does not meet the criteria for a new type (TYPES-AND-SUBTYPES.md).
+
+## 2026-12-21: The standard CSF example is an item of version 2.0, `csf@2.0#PR.AA-01` (#625)
+
+**Date:** 2026-12-21
+**Status:** Decided by the AI: a correction.
+
+**Context:** `csf@2.0#PR.AC-1` was the example for controls in SPEC.md, README.md, AGENTS.md, the website and the MCP instructions. CSF 2.0 withdrew that number, so the example did not resolve.
+
+**Decision:** Use `secid:control/nist.gov/csf@2.0#PR.AA-01`, the 2.0 item on the same subject. `PR.AC-1` without a version, or with `@1.1`, stays a valid example of an id's format. Old plans and proposals are not changed.
+
+**Alternatives considered:**
+- **Keep the number and write `csf@1.1#PR.AC-1`.** For: the item stays the same. Against: the example would point to a superseded version.
