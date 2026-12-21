@@ -210,7 +210,7 @@
         "common_name": "FIPS",
         "alternate_names": ["FIPS PUB"],
         "description": "The whole numbered series of US federal standards issued by NIST and, before 1988, the National Bureau of Standards. Each publication is an item (fips#200); what a publication defines follows a slash (fips#200/AC, fips#203/ML-KEM-768).",
-        "notes": "All FIPS are here, whatever they contain, because NIST issues them as one series. FIPS 37, 91 and 145 were not found in NIST's DOI list; some superseded revisions are not listed because no NIST page was confirmed for them. A bare number links to the latest revision; for the main security standards, the first issue is at: 46: https://doi.org/10.6028/NIST.FIPS.46; 140: https://doi.org/10.6028/NBS.FIPS.140; 180: https://doi.org/10.6028/NIST.FIPS.180; 186: https://doi.org/10.6028/NIST.FIPS.186; 197: https://doi.org/10.6028/NIST.FIPS.197; 198: https://csrc.nist.gov/pubs/fips/198/final. FIPS 140-3 takes its detailed requirements from ISO/IEC 19790. CMVP module certificates and CAVP validations are separate programs, not items of this series. An item of a number without a revision links to the latest revision that defines it (fips#186/P-256 links to 186-4). FIPS 140-1 and 140-2 requirement areas need the revision, because their section numbers differ. Items are listed for the security publications only. Many FIPS adopt an outside standard, and NIST's DOI for the plain number is often that standard; links here go to the FIPS itself, except FIPS 156, for which NIST lists only the adopted standard.",
+        "notes": "All FIPS are here, whatever they contain, because NIST issues them as one series. FIPS 37, 91 and 145 were not found in NIST's DOI list; some superseded revisions are not listed because no NIST page was confirmed for them. A bare number links to the latest revision; for the main security standards, the first issue is at: 46: https://doi.org/10.6028/NIST.FIPS.46; 140: https://doi.org/10.6028/NBS.FIPS.140; 180: https://doi.org/10.6028/NIST.FIPS.180; 186: https://doi.org/10.6028/NIST.FIPS.186; 197: https://doi.org/10.6028/NIST.FIPS.197; 198: https://csrc.nist.gov/pubs/fips/198/final. FIPS 140-3 takes its detailed requirements from ISO/IEC 19790. CMVP module certificates and CAVP validations are separate programs, not items of this series. An item of a number without a revision links to the latest revision that defines it (fips#186/P-256 links to 186-4). FIPS 140-1 and 140-2 requirement areas need the revision, because their section numbers differ. Items are listed for the security publications only. Many FIPS adopt an outside standard, and NIST's DOI for the plain number is often that standard; links here go to the FIPS itself, except FIPS 156, for which NIST lists only the adopted standard. An item of a number without a revision links to the latest revision that defines it (fips#186/P-256 links to 186-4). FIPS 140-1 and 140-2 requirement areas need the revision, because their section numbers differ. Items are listed for the security publications only. Many FIPS adopt an outside standard, and NIST's DOI for the plain number is often that standard; links here go to the FIPS itself, except FIPS 156, for which NIST lists only the adopted standard. Plain-language labels are written with hyphens (fips#39/access-control); the spaced form NIST prints also resolves.",
         "urls": [
           {
             "type": "website",
@@ -539,8 +539,8 @@
           }
         },
         {
-          "patterns": ["(?i)^39/(?:access|access-category|access-control|access-control-mechanisms|access-list|access-period|access-type|accountability|accreditation|active-wiretapping|add-on-security|administrative-security|adp-system-security|analysis|approved-circuit|audit|audit-trail|authentication|authenticator|authorization|automated-security-monitoring|backup-procedures|between-the-lines-entry|bounds-checking|bounds-register|brevity-lists|browsing|call-back|certification|cipher-system|ciphertext|code-system|communications-security|compartmentalization|compromise|compromising-emanations|concealment-system|confidentiality|control-zone|controlled-access|controlled-accessibility|controlled-sharing|controllable-isolation|cost-risk-analysis|cross-talk|cryptanalysis|cryptographic-system|cryptography|cryptology|crypto-operation|data-contamination|data-dependent-protection|data-integrity|data-protection-engineering|data-security|decipher|decrypt|dedicated-mode|degauss|eavesdropping|electromagnetic-emanations|emanation-security|emanations|encipher|encode|encrypt|encryption|encryption-algorithm|end-to-end-encryption|entrapment|entry|executive-state|external-security-audit|failure-access|failure-control|fail-safe|fail-soft|fault|fetch-protection|file-protection|flaw|formulary|handshaking-procedures|identification|impersonation|incomplete-parameter-checking|integrity|interactive-computing|interdiction|internal-security-audit|isolation|key|key-generation|keyword|linkage|link-encryption|lock-and-key-protection-system|logical-completeness-measure|loophole|masquerading|memory-bounds|memory-bounds-checking|mimicking|monitoring|multiple-access-rights-terminal|mutually-suspicious|nak-attack|offline-crypto-operation|online-crypto-operation|overwriting|passive-wiretapping|password|password-dialog|penetration|penetration-profile|penetration-signature|penetration-testing|personnel-security|physical-security|piggy-back-entry|plain-text|principle-of-least-privilege|print-suppress|privacy|privacy-protection|privacy-transformation|privileged-instructions|procedural-security|procedures|protected-wireline-distribution-system|protection|protection-ring|pseudo-flaw|purging|real-time-reaction|recovery-procedures|remanence|residue|resource|resource-sharing|risk-analysis|sanitizing|scavenging|scrubbing|secure-configuration-management|secure-operating-system|security|security-audit|security-filter|security-kernel|security-perimeter|seepage|sensitive-information|spoofing|supervisor-state|system|system-integrity|system-integrity-procedures|technological-attack|telecommunications|teleprocessing|teleprocessing-security|terminal-identification|threat-monitoring|time-dependent-password|traffic-flow-security|trap-door|trojan-horse|validation|wiretapping|work-factor)$"],
-          "description": "FIPS 39 glossary term, with spaces as hyphens",
+          "patterns": ["(?i)^39/(?:access|access[- ]category|access[- ]control|access[- ]control[- ]mechanisms|access[- ]list|access[- ]period|access[- ]type|accountability|accreditation|active[- ]wiretapping|add[- ]on[- ]security|administrative[- ]security|adp[- ]system[- ]security|analysis|approved[- ]circuit|audit|audit[- ]trail|authentication|authenticator|authorization|automated[- ]security[- ]monitoring|backup[- ]procedures|between[- ]the[- ]lines[- ]entry|bounds[- ]checking|bounds[- ]register|brevity[- ]lists|browsing|call[- ]back|certification|cipher[- ]system|ciphertext|code[- ]system|communications[- ]security|compartmentalization|compromise|compromising[- ]emanations|concealment[- ]system|confidentiality|control[- ]zone|controlled[- ]access|controlled[- ]accessibility|controlled[- ]sharing|controllable[- ]isolation|cost[- ]risk[- ]analysis|cross[- ]talk|cryptanalysis|cryptographic[- ]system|cryptography|cryptology|crypto[- ]operation|data[- ]contamination|data[- ]dependent[- ]protection|data[- ]integrity|data[- ]protection[- ]engineering|data[- ]security|decipher|decrypt|dedicated[- ]mode|degauss|eavesdropping|electromagnetic[- ]emanations|emanation[- ]security|emanations|encipher|encode|encrypt|encryption|encryption[- ]algorithm|end[- ]to[- ]end[- ]encryption|entrapment|entry|executive[- ]state|external[- ]security[- ]audit|failure[- ]access|failure[- ]control|fail[- ]safe|fail[- ]soft|fault|fetch[- ]protection|file[- ]protection|flaw|formulary|handshaking[- ]procedures|identification|impersonation|incomplete[- ]parameter[- ]checking|integrity|interactive[- ]computing|interdiction|internal[- ]security[- ]audit|isolation|key|key[- ]generation|keyword|linkage|link[- ]encryption|lock[- ]and[- ]key[- ]protection[- ]system|logical[- ]completeness[- ]measure|loophole|masquerading|memory[- ]bounds|memory[- ]bounds[- ]checking|mimicking|monitoring|multiple[- ]access[- ]rights[- ]terminal|mutually[- ]suspicious|nak[- ]attack|offline[- ]crypto[- ]operation|online[- ]crypto[- ]operation|overwriting|passive[- ]wiretapping|password|password[- ]dialog|penetration|penetration[- ]profile|penetration[- ]signature|penetration[- ]testing|personnel[- ]security|physical[- ]security|piggy[- ]back[- ]entry|plain[- ]text|principle[- ]of[- ]least[- ]privilege|print[- ]suppress|privacy|privacy[- ]protection|privacy[- ]transformation|privileged[- ]instructions|procedural[- ]security|procedures|protected[- ]wireline[- ]distribution[- ]system|protection|protection[- ]ring|pseudo[- ]flaw|purging|real[- ]time[- ]reaction|recovery[- ]procedures|remanence|residue|resource|resource[- ]sharing|risk[- ]analysis|sanitizing|scavenging|scrubbing|secure[- ]configuration[- ]management|secure[- ]operating[- ]system|security|security[- ]audit|security[- ]filter|security[- ]kernel|security[- ]perimeter|seepage|sensitive[- ]information|spoofing|supervisor[- ]state|system|system[- ]integrity|system[- ]integrity[- ]procedures|technological[- ]attack|telecommunications|teleprocessing|teleprocessing[- ]security|terminal[- ]identification|threat[- ]monitoring|time[- ]dependent[- ]password|traffic[- ]flow[- ]security|trap[- ]door|trojan[- ]horse|validation|wiretapping|work[- ]factor)$"],
+          "description": "FIPS 39 glossary term; spaces or hyphens between words",
           "weight": 100,
           "data": {
             "url": "https://doi.org/10.6028/NBS.FIPS.39",
@@ -562,13 +562,25 @@
           }
         },
         {
-          "patterns": ["^46(?:-2)?/DES$"],
+          "patterns": ["^46-2/DES$"],
           "description": "FIPS 46-2 block cipher: Data Encryption Standard (DES)",
           "weight": 100,
           "data": {
             "url": "https://doi.org/10.6028/NIST.FIPS.46-2",
             "examples": [
               {"input": "46-2/DES", "url": "https://doi.org/10.6028/NIST.FIPS.46-2"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^46(?:-3)?/(?:DES|TDEA)$"],
+          "description": "FIPS 46-3 block cipher",
+          "weight": 100,
+          "data": {
+            "url": "https://csrc.nist.gov/pubs/fips/46-3/final",
+            "examples": [
+              {"input": "46-3/DES", "url": "https://csrc.nist.gov/pubs/fips/46-3/final"},
+              {"input": "46-3/TDEA", "url": "https://csrc.nist.gov/pubs/fips/46-3/final"}
             ]
           }
         },
@@ -585,7 +597,7 @@
           }
         },
         {
-          "patterns": ["(?i)^112/(?:composition|length|lifetime|source|ownership|distribution|storage|entry|transmission|authentication-period)$"],
+          "patterns": ["(?i)^112/(?:composition|length|lifetime|source|ownership|distribution|storage|entry|transmission|authentication[- ]period)$"],
           "description": "FIPS 112 factor to consider in a password system",
           "weight": 100,
           "data": {
@@ -608,7 +620,7 @@
           }
         },
         {
-          "patterns": ["(?i)^140-1/(?:level-1|level-2|level-3|level-4)$"],
+          "patterns": ["(?i)^140-1/(?:level[- ]1|level[- ]2|level[- ]3|level[- ]4)$"],
           "description": "FIPS 140-1 security level for cryptographic modules",
           "weight": 100,
           "data": {
@@ -632,7 +644,7 @@
           }
         },
         {
-          "patterns": ["(?i)^140-2/(?:level-1|level-2|level-3|level-4)$"],
+          "patterns": ["(?i)^140-2/(?:level[- ]1|level[- ]2|level[- ]3|level[- ]4)$"],
           "description": "FIPS 140-2 security level for cryptographic modules",
           "weight": 100,
           "data": {
@@ -656,7 +668,7 @@
           }
         },
         {
-          "patterns": ["(?i)^140(?:-3)?/(?:level-1|level-2|level-3|level-4)$"],
+          "patterns": ["(?i)^140(?:-3)?/(?:level[- ]1|level[- ]2|level[- ]3|level[- ]4)$"],
           "description": "FIPS 140-3 security level for cryptographic modules",
           "weight": 100,
           "data": {
@@ -679,7 +691,34 @@
           }
         },
         {
-          "patterns": ["^180(?:-4)?/(?:SHA-1|SHA-224|SHA-256|SHA-384|SHA-512|SHA-512/224|SHA-512/256)$"],
+          "patterns": ["^180-2/(?:SHA-1|SHA-256|SHA-384|SHA-512)$"],
+          "description": "FIPS 180-2 hash algorithm",
+          "weight": 100,
+          "data": {
+            "url": "https://csrc.nist.gov/pubs/fips/180-2/final",
+            "examples": [
+              {"input": "180-2/SHA-1", "url": "https://csrc.nist.gov/pubs/fips/180-2/final"},
+              {"input": "180-2/SHA-512", "url": "https://csrc.nist.gov/pubs/fips/180-2/final"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^180-3/(?:SHA-1|SHA-224|SHA-256|SHA-384|SHA-512)$"],
+          "description": "FIPS 180-3 hash algorithm",
+          "weight": 100,
+          "data": {
+            "url": "https://csrc.nist.gov/pubs/fips/180-3/final",
+            "examples": [
+              {"input": "180-3/SHA-1", "url": "https://csrc.nist.gov/pubs/fips/180-3/final"},
+              {"input": "180-3/SHA-512", "url": "https://csrc.nist.gov/pubs/fips/180-3/final"}
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^180/(?:SHA-1|SHA-256|SHA-384|SHA-512|SHA-224|SHA-512/224|SHA-512/256)$",
+            "^180-4/(?:SHA-1|SHA-224|SHA-256|SHA-384|SHA-512|SHA-512/224|SHA-512/256)$"
+          ],
           "description": "FIPS 180-4 hash algorithm",
           "weight": 100,
           "data": {
@@ -724,6 +763,18 @@
           }
         },
         {
+          "patterns": ["^186-1/(?:DSA|RSA)$"],
+          "description": "FIPS 186-1 digital signature algorithm",
+          "weight": 100,
+          "data": {
+            "url": "https://csrc.nist.gov/pubs/fips/186-1/final",
+            "examples": [
+              {"input": "186-1/DSA", "url": "https://csrc.nist.gov/pubs/fips/186-1/final"},
+              {"input": "186-1/RSA", "url": "https://csrc.nist.gov/pubs/fips/186-1/final"}
+            ]
+          }
+        },
+        {
           "patterns": ["^186-2/(?:DSA|RSA|ECDSA)$"],
           "description": "FIPS 186-2 digital signature algorithm",
           "weight": 100,
@@ -744,6 +795,30 @@
             "examples": [
               {"input": "186-2/P-192", "url": "https://doi.org/10.6028/NIST.FIPS.186-2"},
               {"input": "186-2/B-571", "url": "https://doi.org/10.6028/NIST.FIPS.186-2"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^186-3/(?:DSA|RSA|ECDSA)$"],
+          "description": "FIPS 186-3 digital signature algorithm",
+          "weight": 100,
+          "data": {
+            "url": "https://csrc.nist.gov/pubs/fips/186-3/final",
+            "examples": [
+              {"input": "186-3/DSA", "url": "https://csrc.nist.gov/pubs/fips/186-3/final"},
+              {"input": "186-3/ECDSA", "url": "https://csrc.nist.gov/pubs/fips/186-3/final"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^186-3/(?:P-192|P-224|P-256|P-384|P-521|K-163|K-233|K-283|K-409|K-571|B-163|B-233|B-283|B-409|B-571)$"],
+          "description": "FIPS 186-3 recommended elliptic curve",
+          "weight": 100,
+          "data": {
+            "url": "https://csrc.nist.gov/pubs/fips/186-3/final",
+            "examples": [
+              {"input": "186-3/P-192", "url": "https://csrc.nist.gov/pubs/fips/186-3/final"},
+              {"input": "186-3/B-571", "url": "https://csrc.nist.gov/pubs/fips/186-3/final"}
             ]
           }
         },
@@ -787,7 +862,7 @@
           }
         },
         {
-          "patterns": ["(?i)^188/(?:tag-type-1|tag-type-2|tag-type-5|tag-type-6|tag-type-7)$"],
+          "patterns": ["(?i)^188/(?:tag[- ]type[- ]1|tag[- ]type[- ]2|tag[- ]type[- ]5|tag[- ]type[- ]6|tag[- ]type[- ]7)$"],
           "description": "FIPS 188 security tag type",
           "weight": 100,
           "data": {
@@ -799,7 +874,7 @@
           }
         },
         {
-          "patterns": ["(?i)^196/(?:unilateral-authentication|mutual-authentication)$"],
+          "patterns": ["(?i)^196/(?:unilateral[- ]authentication|mutual[- ]authentication)$"],
           "description": "FIPS 196 entity authentication protocol",
           "weight": 100,
           "data": {
@@ -823,7 +898,7 @@
           }
         },
         {
-          "patterns": ["(?i)^197/algorithm-[1-5]$"],
+          "patterns": ["(?i)^197/algorithm[- ][1-5]$"],
           "description": "FIPS 197 algorithm, by its number in the standard",
           "weight": 100,
           "data": {
@@ -883,6 +958,21 @@
         },
         {
           "patterns": [
+            "^201/PKI$",
+            "^201-1/(?:BIO|BIO-A|PKI|VIS|CHUID)$"
+          ],
+          "description": "FIPS 201-1 PIV authentication mechanism",
+          "weight": 100,
+          "data": {
+            "url": "https://csrc.nist.gov/pubs/fips/201-1/final",
+            "examples": [
+              {"input": "201-1/BIO", "url": "https://csrc.nist.gov/pubs/fips/201-1/final"},
+              {"input": "201-1/CHUID", "url": "https://csrc.nist.gov/pubs/fips/201-1/final"}
+            ]
+          }
+        },
+        {
+          "patterns": [
             "^201/CHUID$",
             "^201-2/(?:BIO|BIO-A|OCC-AUTH|PKI-AUTH|PKI-CAK|SYM-CAK|VIS|CHUID)$"
           ],
@@ -897,7 +987,10 @@
           }
         },
         {
-          "patterns": ["^201(?:-3)?/(?:BIO|BIO-A|OCC-AUTH|PKI-AUTH|PKI-CAK|SYM-CAK|VIS|SM-AUTH)$"],
+          "patterns": [
+            "^201/(?:BIO|BIO-A|VIS|OCC-AUTH|PKI-AUTH|PKI-CAK|SYM-CAK|SM-AUTH)$",
+            "^201-3/(?:BIO|BIO-A|OCC-AUTH|PKI-AUTH|PKI-CAK|SYM-CAK|VIS|SM-AUTH)$"
+          ],
           "description": "FIPS 201-3 PIV authentication mechanism",
           "weight": 100,
           "data": {
@@ -944,7 +1037,7 @@
           }
         },
         {
-          "patterns": ["(?i)^202/algorithm-(?:[1-9]|1[01])$"],
+          "patterns": ["(?i)^202/algorithm[- ](?:[1-9]|1[01])$"],
           "description": "FIPS 202 algorithm, by its number in the standard",
           "weight": 100,
           "data": {
@@ -990,7 +1083,7 @@
           }
         },
         {
-          "patterns": ["(?i)^203/algorithm-(?:[1-9]|1\\d|2[01])$"],
+          "patterns": ["(?i)^203/algorithm[- ](?:[1-9]|1\\d|2[01])$"],
           "description": "FIPS 203 algorithm, by its number in the standard",
           "weight": 100,
           "data": {
@@ -1026,7 +1119,7 @@
           }
         },
         {
-          "patterns": ["(?i)^204/algorithm-(?:[1-9]|[1-4]\\d)$"],
+          "patterns": ["(?i)^204/algorithm[- ](?:[1-9]|[1-4]\\d)$"],
           "description": "FIPS 204 algorithm, by its number in the standard",
           "weight": 100,
           "data": {
@@ -1074,7 +1167,7 @@
           }
         },
         {
-          "patterns": ["(?i)^205/algorithm-(?:[1-9]|1\\d|2[0-5])$"],
+          "patterns": ["(?i)^205/algorithm[- ](?:[1-9]|1\\d|2[0-5])$"],
           "description": "FIPS 205 algorithm, by its number in the standard",
           "weight": 100,
           "data": {
