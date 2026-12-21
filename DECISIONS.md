@@ -1275,7 +1275,7 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - `secid:regulation/whitehouse.gov/executive-order#14144`. The namespace is the issuer's, although the text is published elsewhere. National security memoranda are `regulation` too; OMB memoranda and national strategies are `reference`.
 - The link is the Federal Register's address by order number, `https://www.federalregister.gov/executive-order/14144`.
 - Every numbered order is listed, on any subject, so that each number people cite resolves and an unused number does not.
-- An order that was revoked or superseded as a whole has `type: withdrawn` and names the order that did it, from the Federal Register's disposition notes. One that was ended in part or reinstated is not marked.
+- **The registry does not say whether an order is still in force.** Every order is listed the same way, and the source's notes say that status has not been checked. Kurt, 2026-12-21: status can wait; record the gap where the data set is described, in a machine-readable way. The Federal Register's disposition notes turned out to be incomplete: about 47 whole revocations appear only in the later order's text, and some "superseded" notes cover only some sections. The gap is a caveat in the data set's `SOURCE.md` header; the work is SecID-Data-Index#27.
 - The older `reference/whitehouse.gov/eo-NNNNN` and `regulation/whitehouse.gov/eo-14028` keep working and name the new source.
 
 **Alternatives considered:**
@@ -1283,5 +1283,6 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **Only security-related orders.** For: a smaller file (about 170 orders instead of 1,555). Against: a number outside the list would look as if it did not exist, and someone would have to judge each new order first.
 - **Namespace `federalregister.gov`.** For: that is where the text is. Against: the president issues the orders, and nobody looks for them under their printer.
 - **An open pattern without a list.** For: new orders resolve at once. Against: it confirms orders that do not exist and cannot say that one was revoked.
+- **Mark revoked orders from the Federal Register's notes** (the first version of this pull request). For: most of the 333 marked were right. Against: the notes miss about 47 whole revocations and overstate some partial ones, so a missing mark would read as "in force" when it is not known.
 
 **Consequences:** The list has to be refreshed when new orders are published; until then a new order is not found.
