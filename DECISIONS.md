@@ -1116,3 +1116,26 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **Family definitions in the shared tools repository.** Rejected: a family belongs to its source, changes with it, and should be read beside that source's `SCOPE.md` and data.
 - **Taste every family with an exclusion-sized sample.** Not chosen: most families are included or ranked on sight, and the larger sample is needed only to exclude.
 
+---
+
+## 2026-12-21: A numbered series is one source, with its publications as items; FIPS is the first (#593)
+
+**Date:** 2026-12-21
+**Status:** Decided by Kurt (2026-12-21): FIPS is a family, addressed as `fips#200/<item>`, and all of FIPS is done together. The detailed rules below are the AI's.
+
+**Context:** FIPS was split across two types and five sources. FIPS 140, 199 and 200 were separate `control` sources, eleven numbers shared one `reference` pattern, and the rest were missing. Nothing a FIPS defines, such as ML-KEM-768 or the FIPS 200 security areas, could be referenced.
+
+**Decisions:**
+1. **The series is the name, the publication is the item, and what it defines follows a slash:** `secid:control/nist.gov/fips#203/ML-KEM-768`.
+2. **Labels are the publisher's own.** A publication that names no parts gets no sub-items.
+3. **A revision is the number as printed** (`140-3`). A bare number means the publication across its revisions and links to the latest one.
+4. **A series stays in one type.** All FIPS are under `control`, including the algorithm standards previously under `reference`.
+5. **The whole series is listed,** including publications unrelated to security.
+6. **Existing SecIDs keep working.** The older `fips-*` sources stay and name the preferred form.
+
+**Alternatives considered:**
+- **One source per publication** (`fips-203#ML-KEM-768`). Rejected: a numbered family has no single literal name, which is why such patterns are tracked as debt in `scripts/canonical-names-todo.json`, and each new FIPS would need a new source.
+- **Split by content:** requirements under `control`, algorithm specifications under `reference`. Rejected: a reader would need to know what a FIPS contains to find it. The classification guide already keeps a publisher's framework in one type.
+- **Remove the older `fips-*` sources.** Rejected: SecIDs already cited would stop resolving.
+
+**Not decided here:** whether SP 800-53 and the rest of the SP series move to the same form.
