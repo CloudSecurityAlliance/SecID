@@ -1152,7 +1152,7 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 **Decisions:**
 1. **A revision that the source prints separately from the number is a version,** and follows `@`: `secid:reference/nist.gov/sp#800-53@rev5`, `sp#800-57pt1@rev5`.
 2. **An edition that is part of the number stays in the number:** `sp#800-63-4`, `fips#140-3`. SPEC section 5.1b already says this for arXiv.
-3. **Spelling: the source's own word and number.** The word is lowercase, with no space and no abbreviation dot: `Rev. 5` is `rev5`. Where the source has its own short form of a longer word, use that: NIST's `Version 2` is `ver2`. The number or letter is as printed (`rev5`, `revA`).
+3. **Spelling: the source's own word and number.** The word is lowercase, with no space and no abbreviation dot: `Rev. 5` is `rev5`. Where the source has its own short form of a longer word, use that: NIST's `Version 2` is `ver2`. A letter is lowercase too: `Revision A` is `reva`.
 4. **A dot inside a version number stays,** because it carries meaning: `ccm@4.0`, `csf@2.0`.
 5. **The forms the source prints also resolve,** and lead to the same place: `800-53@Rev. 5`, `800-53@Rev.5`, `SP 800-53 Rev. 5`, `800-53r5`.
 6. **Without a version, a number means the publication across its revisions,** and links to the latest.
