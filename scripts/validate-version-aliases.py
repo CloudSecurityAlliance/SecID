@@ -36,6 +36,9 @@ Binding rules, per source:
  11. every secondary pattern (patterns[1:]) on a version node must be a clean
      literal and declared in that version's versions_available[].aliases (reverse
      binding of Rule 9, so tree-level aliases never drift from metadata)
+ 12. a source with version_required and item nodes must have version nodes: the
+     resolver looks for items only below them, so without them no item resolves
+     (ISO 27001 and 27002 were like that, #609)
 
 Rule 5 is the one that catches real mistakes: CSA's published CCM labels
 are 4.0 and 4.1; the artifact served as v4.0 is internally stamped 4.0.13,
@@ -236,7 +239,12 @@ def check_tree_binding(source_node: dict, source_label: str) -> list[str]:
                 f"nodes — the aliases would never resolve. Add version nodes, or drop the "
                 f"aliases until the tree is restructured."
             )
-        # Metadata-only versions with no aliases are valid documentation.
+        if data.get("version_required") is True and children:
+            errors.append(
+                f"{source_label}: requires a version but has no version-level tree nodes — "
+                f"no item would ever resolve. Put the item nodes below a node per version."
+            )
+        # Otherwise metadata-only versions with no aliases are valid documentation.
         return errors
 
     for version, entry in declared.items():
