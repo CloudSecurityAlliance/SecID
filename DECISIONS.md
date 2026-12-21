@@ -1195,3 +1195,25 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **A strict mode next to the default.** For: a tool that needs an exact match would not have to filter. Against: it has to be discovered, documented and tested, and whoever uses it misses that a newer version exists. The labels already let a tool filter. Adding it later breaks nothing.
 
 **Consequences:** The caller is responsible for checking the version, and the answer has to make that easy. SecID-Service#86 covers searches that do not name a source. SecID-Service#85 covers newer versions, labels and named sources. The registry's part is `item_versions` (docs/reference/REGISTRY-JSON-FORMAT.md, Item Editions), first used for NIST SP, IR, CSWP and FIPS (#600).
+
+---
+
+## ADR-020: Items inside a framework belong to a source of their own under `control` (#603)
+
+**Date:** 2026-12-21
+**Status:** Decided by the AI within the program of work Kurt set (2026-12-21). First used for SP 800-171.
+
+**Context:** SP 800-171 has a SecID as a publication, `secid:reference/nist.gov/sp#800-171@rev3`. Its requirements need SecIDs too, and more frameworks follow. SP 800-53 already had its controls in a source of its own.
+
+**Decisions:**
+1. **One `control` source per framework,** named by its number or its usual name: `secid:control/nist.gov/800-171@rev3#03.01.01`. The document keeps its SecID in the series.
+2. **Ids as the publication prints them,** with brackets and leading zeros: `A.03.01.01.ODP[01]`.
+3. **One branch per revision, each with the ids that revision has.** Revisions can renumber, so an id is only checked against its own revision.
+4. **An id without a version leads to the latest revision that has it.** `800-171#3.1.1` leads to Rev. 2, because Rev. 3 writes `03.01.01` and changed the requirements.
+5. **Every id is listed,** so one that does not exist is never confirmed.
+
+**Alternatives considered:**
+- **Items under the document,** `reference/nist.gov/sp#800-171@rev3/03.01.01`, as FIPS does with `fips#200/AC`. For: one place per publication. Against: a requirement is a `control`, not a `reference`; and SP 800-53 would have to move, which breaks SecIDs in use. FIPS stays as it is: the whole series is in `control`, and most FIPS define few items.
+- **Lead an old number to its successor in the latest revision.** For: people get current text. Against: NIST merged, split and withdrew requirements, so that is a mapping and belongs in the relationship layer.
+
+**Consequences:** A framework with several revisions repeats its ids once per revision, so the registry file grows (NIST's control file from 130 KB to 550 KB).
