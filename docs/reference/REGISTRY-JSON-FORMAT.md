@@ -1370,7 +1370,7 @@ These fields live in the name-level node's `data` object. They control what happ
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `version_required` | boolean, optional | `true` if unversioned references are ambiguous. Default: `false`. When `true`, the resolver should not silently return a single version. |
+| `version_required` | boolean, optional | `true` if unversioned references are ambiguous. Default: `false`. When `true`, the resolver should not silently return a single version, and the items must be below a node per version (ADR-021). |
 | `unversioned_behavior` | string, optional | One of `"current"` (default), `"current_with_history"`, `"all_with_guidance"`. How the resolver should respond when version is omitted. |
 | `version_disambiguation` | string, optional | AI-readable instructions for determining which version was intended based on available context (publication date, ID format, surrounding references, etc.). |
 | `versions_available` | array, optional | Known versions of this source. Each object has `version` (string, required), `release_date`, `status`, `note`, and `aliases`. Must correspond 1:1 with the source's version-level tree nodes — see `$defs/VersionEntry` and Version Aliases below. |

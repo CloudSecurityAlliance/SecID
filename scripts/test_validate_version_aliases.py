@@ -165,6 +165,23 @@ def test_binding_allows_metadata_only_when_no_aliases_declared():
     assert check_tree_binding(node, "ccm") == []
 
 
+def test_required_version_rejects_items_that_are_not_below_a_version():
+    item = {"patterns": ["^A\\.\\d{1,2}$"], "description": "Item", "weight": 100, "data": {}}
+    version = {"patterns": ["^2022$"], "description": "2022", "weight": 100, "data": {}, "children": [item]}
+    for versions in ([{"version": "2022"}], [], None):
+        source = _source(versions, [item])
+        assert not any("requires a version" in e for e in check_source(source))
+        source["data"]["version_required"] = True
+        assert any("requires a version" in e for e in check_source(source)), versions
+    source = _source([{"version": "2022"}], [version, item])
+    source["data"]["version_required"] = True
+    assert len([e for e in check_source(source) if "requires a version" in e]) == 1
+    source["children"] = [version]
+    assert check_source(source) == []
+    source["children"] = []  # nothing that could fail to resolve
+    assert check_source(source) == []
+
+
 def test_binding_reports_a_version_whose_node_is_not_canonically_literal():
     # ^2(\.0)?$ matches "2.0", but patterns[0] is not a clean literal so the node
     # cannot be bound and there is nothing to canonicalize to. This is the real
