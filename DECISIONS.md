@@ -1089,3 +1089,30 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **Keep the version-ordered goals.** Rejected: they did not say what the goal is, and dated items went stale.
 - **Three levels, with acquisition and processing guidance together.** Not chosen: getting a copy and processing it fail differently (access versus format) and need separate guidance.
 - **Retire the version numbers.** Not chosen: they are public release labels, and renumbering would confuse more than it clarifies.
+
+---
+
+## 2026-12-20: Document families are tasted before they are processed; each source repository holds its own family definitions and tools (#591)
+
+**Date:** 2026-12-20
+**Status:** Decided by Kurt (2026-12-20). Adds a `families/` folder to the ADR-014 layout; works within the sampling, screening-ledger and test-before-scaling rules in [DATA-HOSTING-RULES.md](docs/reference/DATA-HOSTING-RULES.md).
+
+**Context:** Processing a sample of 42 mixed documents with local models showed two things. Many apparent model errors were rules nobody had written down, such as whether a certification report is a `reference` or a `control`. And documents of one kind from one publisher share a structure: every certification report from one scheme carries its identifier in the same place, under the same section headings. Code written for that structure is far more accurate and cheaper than a model reading each document fresh.
+
+**Decisions:**
+1. **A family is a kind of document from one source:** certification reports from one scheme, one numbered publication series, press releases. It is the unit of decision and of processing.
+2. **Taste first.** Before processing a family, an AI reads a small sample (5–10 documents across size and date, plus outliers) and writes a tasting note: what the documents are and how many, how important they are (security relevance, authoritative or derivative, unique or duplicated, practitioner demand), and whether and how to spend effort on them.
+3. **Three effort tiers:**
+   - **catalog only:** listed in the screening ledger as ignorable, with the reason, at family level;
+   - **light:** every document gets the generic deterministic card and a model summary and scope decision;
+   - **full:** a family processor extracts identifiers, fields and structured contents deterministically, maps them to SecIDs, and leaves the model only what is unique to each document.
+4. **A tasting characterises; it does not exclude.** Putting a family in the catalog-only tier needs a sample large enough to exclude, under the existing sampling rule (a random sample of n finding nothing puts the in-scope share below about 3/n). A tasting can include on sight.
+5. **Each source repository holds its own family definitions and tools** in `families/`: how to recognise the family, the tasting note and decision, and for full-tier families the processor, with the tasted documents as its test cases. Shared machinery stays in the tools repository; cross-source coverage decisions stay in the index repository.
+6. **Git holds definitions, tools, judgments and processed output; S3 holds raw originals, bulk exports and large intermediates,** each linked to git by hash. Unchanged from ADR-014 and the raw-store rules; stated here because the tools now live beside the data.
+7. **A document that does not fit its family profile is flagged,** for the model or a person. New evidence reopens a family's decision.
+
+**Alternatives considered:**
+- **One generic pipeline for every document.** Rejected: it re-derives per document what one family profile states once, at lower accuracy, and leaves the 95% bar out of reach for structured fields.
+- **Family definitions in the shared tools repository.** Rejected: a family belongs to its source, changes with it, and should be read beside that source's `SCOPE.md` and data.
+- **Taste every family with an exclusion-sized sample.** Not chosen: most families are included or ranked on sight, and the larger sample is needed only to exclude.
+
