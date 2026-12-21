@@ -66709,14 +66709,13 @@
       "children": [
         {
           "patterns": [
-            "^(?:ID\\.(?:RA-P2|DE-P(?:1|2|3|4|5)?)|GV\\.(?:PO-P(?:3|4)|RM-P3|AT-P(?:3|4))|PR\\.(?:PO-P(?:1|2|3|4|6|8|9|10)|AC-P(?:1|2|3|4|5|6)?|DS-P(?:4|5|6|7)|MA-P(?:1|2)?|PT-P(?:1|2|3|4)?))$"
+            "^(?:ID\\.DE-P(?:1|2|3|4|5)?|GV\\.(?:PO-P(?:3|4)|RM-P3|AT-P(?:3|4))|PR\\.(?:PO-P(?:1|2|3|4|6|8|9|10)|AC-P(?:1|2|3|4|5|6)|DS-P(?:4|5|6|7)|MA-P(?:1|2)|PT-P(?:1|2|3|4)))$"
           ],
-          "description": "Number that is no longer used: its page says where it went, version 1.1 (e.g. ID.RA-P2)",
+          "description": "Number that is no longer used: its page says where it went, version 1.1 (e.g. ID.DE-P)",
           "weight": 100,
           "data": {
             "type": "moved",
             "lookup_table": {
-              "ID.RA-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
               "ID.DE-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
               "ID.DE-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
               "ID.DE-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
@@ -66736,7 +66735,6 @@
               "PR.PO-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
               "PR.PO-P9": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
               "PR.PO-P10": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
-              "PR.AC-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
               "PR.AC-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
               "PR.AC-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
               "PR.AC-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
@@ -66747,17 +66745,14 @@
               "PR.DS-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
               "PR.DS-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
               "PR.DS-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
-              "PR.MA-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
               "PR.MA-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
               "PR.MA-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
-              "PR.PT-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
               "PR.PT-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
               "PR.PT-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
               "PR.PT-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
               "PR.PT-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39"
             },
             "known_values": {
-              "ID.RA-P2": "This Subcategory has been WITHDRAWN to keep Privacy Framework 1.1 Core outcomes technology-neutral.",
               "ID.DE-P": "Data Processing Ecosystem Risk Management: Category is moved to Govern-P and renamed GV.DE-P.",
               "ID.DE-P1": "Moved to GV.DE-P1",
               "ID.DE-P2": "Moved to ID.BE-P4 and ID.RA-P6",
@@ -66777,7 +66772,6 @@
               "PR.PO-P8": "Moved to PR.PO-P7",
               "PR.PO-P9": "Moved to GV.PO-P7",
               "PR.PO-P10": "Moved to PR.PS-P2",
-              "PR.AC-P": "Identity Management, Authentication, and Access Control: Category is withdrawn; Subcategories moved to PR.AA-P and PR.IR-P",
               "PR.AC-P1": "Moved to PR.AA-P1",
               "PR.AC-P2": "Moved to PR.AA-P6",
               "PR.AC-P3": "Moved to PR.AA-P3, PR.AA-P5, and PR.IR-P1",
@@ -66788,10 +66782,8 @@
               "PR.DS-P5": "Moved to PR.DS-P1, P2, and P9",
               "PR.DS-P6": "Moved to PR.DS-P8",
               "PR.DS-P7": "Moved to PR.IR-P1",
-              "PR.MA-P": "Maintenance: Category is withdrawn; Subcategories moved to PR.PS-P",
               "PR.MA-P1": "Moved to PR.PS-P2 and P3",
               "PR.MA-P2": "Moved to PR.PS-P2 and P3",
-              "PR.PT-P": "Protective Technology: Category is withdrawn; Subcategories moved to PR.AA-P, PR.PS-P, and PR.IR-P",
               "PR.PT-P1": "Moved to PR.PS-P1",
               "PR.PT-P2": "Moved to PR.PS-P1",
               "PR.PT-P3": "Moved to PR.AA-P6 and PR.IR-P1",
@@ -66799,11 +66791,43 @@
             },
             "examples": [
               {
-                "input": "ID.RA-P2",
+                "input": "ID.DE-P",
                 "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31"
               },
               {
                 "input": "PR.PT-P4",
+                "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^(?:ID\\.RA-P2|PR\\.(?:AC-P|MA-P|PT-P))$"
+          ],
+          "description": "Withdrawn category or subcategory, version 1.1 (e.g. ID.RA-P2)",
+          "weight": 100,
+          "data": {
+            "type": "withdrawn",
+            "lookup_table": {
+              "ID.RA-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "PR.AC-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.MA-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.PT-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39"
+            },
+            "known_values": {
+              "ID.RA-P2": "This Subcategory has been WITHDRAWN to keep Privacy Framework 1.1 Core outcomes technology-neutral.",
+              "PR.AC-P": "Identity Management, Authentication, and Access Control: Category is withdrawn; Subcategories moved to PR.AA-P and PR.IR-P",
+              "PR.MA-P": "Maintenance: Category is withdrawn; Subcategories moved to PR.PS-P",
+              "PR.PT-P": "Protective Technology: Category is withdrawn; Subcategories moved to PR.AA-P, PR.PS-P, and PR.IR-P"
+            },
+            "examples": [
+              {
+                "input": "ID.RA-P2",
+                "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31"
+              },
+              {
+                "input": "PR.PT-P",
                 "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39"
               }
             ]
@@ -67031,14 +67055,13 @@
           "children": [
             {
               "patterns": [
-                "^(?:ID\\.(?:RA-P2|DE-P(?:1|2|3|4|5)?)|GV\\.(?:PO-P(?:3|4)|RM-P3|AT-P(?:3|4))|PR\\.(?:PO-P(?:1|2|3|4|6|8|9|10)|AC-P(?:1|2|3|4|5|6)?|DS-P(?:4|5|6|7)|MA-P(?:1|2)?|PT-P(?:1|2|3|4)?))$"
+                "^(?:ID\\.DE-P(?:1|2|3|4|5)?|GV\\.(?:PO-P(?:3|4)|RM-P3|AT-P(?:3|4))|PR\\.(?:PO-P(?:1|2|3|4|6|8|9|10)|AC-P(?:1|2|3|4|5|6)|DS-P(?:4|5|6|7)|MA-P(?:1|2)|PT-P(?:1|2|3|4)))$"
               ],
-              "description": "Number that is no longer used: its page says where it went, version 1.1 (e.g. ID.RA-P2)",
+              "description": "Number that is no longer used: its page says where it went, version 1.1 (e.g. ID.DE-P)",
               "weight": 100,
               "data": {
                 "type": "moved",
                 "lookup_table": {
-                  "ID.RA-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
                   "ID.DE-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
                   "ID.DE-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
                   "ID.DE-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
@@ -67058,7 +67081,6 @@
                   "PR.PO-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
                   "PR.PO-P9": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
                   "PR.PO-P10": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
-                  "PR.AC-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
                   "PR.AC-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
                   "PR.AC-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
                   "PR.AC-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
@@ -67069,17 +67091,14 @@
                   "PR.DS-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
                   "PR.DS-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
                   "PR.DS-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
-                  "PR.MA-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
                   "PR.MA-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
                   "PR.MA-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
-                  "PR.PT-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
                   "PR.PT-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
                   "PR.PT-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
                   "PR.PT-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
                   "PR.PT-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39"
                 },
                 "known_values": {
-                  "ID.RA-P2": "This Subcategory has been WITHDRAWN to keep Privacy Framework 1.1 Core outcomes technology-neutral.",
                   "ID.DE-P": "Data Processing Ecosystem Risk Management: Category is moved to Govern-P and renamed GV.DE-P.",
                   "ID.DE-P1": "Moved to GV.DE-P1",
                   "ID.DE-P2": "Moved to ID.BE-P4 and ID.RA-P6",
@@ -67099,7 +67118,6 @@
                   "PR.PO-P8": "Moved to PR.PO-P7",
                   "PR.PO-P9": "Moved to GV.PO-P7",
                   "PR.PO-P10": "Moved to PR.PS-P2",
-                  "PR.AC-P": "Identity Management, Authentication, and Access Control: Category is withdrawn; Subcategories moved to PR.AA-P and PR.IR-P",
                   "PR.AC-P1": "Moved to PR.AA-P1",
                   "PR.AC-P2": "Moved to PR.AA-P6",
                   "PR.AC-P3": "Moved to PR.AA-P3, PR.AA-P5, and PR.IR-P1",
@@ -67110,14 +67128,46 @@
                   "PR.DS-P5": "Moved to PR.DS-P1, P2, and P9",
                   "PR.DS-P6": "Moved to PR.DS-P8",
                   "PR.DS-P7": "Moved to PR.IR-P1",
-                  "PR.MA-P": "Maintenance: Category is withdrawn; Subcategories moved to PR.PS-P",
                   "PR.MA-P1": "Moved to PR.PS-P2 and P3",
                   "PR.MA-P2": "Moved to PR.PS-P2 and P3",
-                  "PR.PT-P": "Protective Technology: Category is withdrawn; Subcategories moved to PR.AA-P, PR.PS-P, and PR.IR-P",
                   "PR.PT-P1": "Moved to PR.PS-P1",
                   "PR.PT-P2": "Moved to PR.PS-P1",
                   "PR.PT-P3": "Moved to PR.AA-P6 and PR.IR-P1",
                   "PR.PT-P4": "Moved to PR.IR-P3"
+                },
+                "examples": [
+                  {
+                    "input": "ID.DE-P",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                    "version": "1.1"
+                  },
+                  {
+                    "input": "PR.PT-P4",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                    "version": "1.1"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^(?:ID\\.RA-P2|PR\\.(?:AC-P|MA-P|PT-P))$"
+              ],
+              "description": "Withdrawn category or subcategory, version 1.1 (e.g. ID.RA-P2)",
+              "weight": 100,
+              "data": {
+                "type": "withdrawn",
+                "lookup_table": {
+                  "ID.RA-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "PR.AC-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.MA-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.PT-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39"
+                },
+                "known_values": {
+                  "ID.RA-P2": "This Subcategory has been WITHDRAWN to keep Privacy Framework 1.1 Core outcomes technology-neutral.",
+                  "PR.AC-P": "Identity Management, Authentication, and Access Control: Category is withdrawn; Subcategories moved to PR.AA-P and PR.IR-P",
+                  "PR.MA-P": "Maintenance: Category is withdrawn; Subcategories moved to PR.PS-P",
+                  "PR.PT-P": "Protective Technology: Category is withdrawn; Subcategories moved to PR.AA-P, PR.PS-P, and PR.IR-P"
                 },
                 "examples": [
                   {
@@ -67126,7 +67176,7 @@
                     "version": "1.1"
                   },
                   {
-                    "input": "PR.PT-P4",
+                    "input": "PR.PT-P",
                     "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
                     "version": "1.1"
                   }
