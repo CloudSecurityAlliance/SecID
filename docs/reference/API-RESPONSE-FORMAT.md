@@ -69,6 +69,34 @@ When the query resolves to a specific item with a URL:
 
 One result = one SecID = one URL. If a source resolves to multiple URLs, those are separate results.
 
+#### Editions of a document
+
+When the registry lists the editions of an item, its results also say which edition they are:
+
+```json
+{
+  "secid": "secid:reference/nist.gov/sp#800-53@rev4",
+  "weight": 100,
+  "url": "https://csrc.nist.gov/pubs/sp/800/53/r4/upd3/final",
+  "version": "rev4",
+  "version_status": "withdrawn",
+  "release_date": "2015-01-22",
+  "is_latest": false,
+  "versions_available": [
+    {"secid": "secid:reference/nist.gov/sp#800-53@rev5", "version": "rev5", "release_date": "2020-12-10", "status": "current", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"}
+  ]
+}
+```
+
+| Asked for | Results | Status |
+|---|---|---|
+| The latest edition | That edition | `found` |
+| An older edition or a draft | That edition first, then the latest one with half the weight. `message` names the latest | `found` |
+| No edition | The latest one, labeled | `found` |
+| An edition the registry does not know | The latest one. `message` says to check that it is the one needed | `related` |
+
+`versions_available` lists the editions the registry knows, newest first. A `version_status` that starts with `draft` marks a draft; a draft is never the latest when there is a final edition. All of these fields are optional.
+
 ### Registry Result (browsing / discovery)
 
 When the query returns registry information rather than a resolved URL:
@@ -396,7 +424,7 @@ GET /api/v1/resolve?secid=secid:frobnicate/mitre.org/cve
 }
 ```
 
-The `message` field is present on `not_found` and `error` responses to provide human/AI-readable guidance. It is absent on `found` and `corrected` responses (the results speak for themselves).
+The `message` field is present on `not_found` and `error` responses to provide human/AI-readable guidance. It also appears on `found` and `related` responses when the edition returned is not the latest, is a draft, or is not the one asked for (see Editions of a document). It is absent on `corrected` responses (the results speak for themselves).
 
 ## Error
 
@@ -422,7 +450,7 @@ GET /api/v1/resolve?secid=
 | `secid_query` | string | Yes | Verbatim echo of client input |
 | `status` | string | Yes | `found`, `corrected`, `related`, `not_found`, `error` |
 | `results` | array | Yes | Result objects (may be empty) |
-| `message` | string | Only on `not_found` / `error` | Human/AI-readable guidance |
+| `message` | string | On `not_found` / `error`; on `found` / `related` when there is something to say about the edition | Human/AI-readable guidance |
 
 ### Resolution result (item resolved to URL)
 

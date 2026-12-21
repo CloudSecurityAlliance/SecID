@@ -1173,7 +1173,7 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **The exact printed form (`@Rev. 5`).** For: nothing to decide. Against: the space has to be encoded in URLs and is easily lost when copied.
 - **The shortest form (`@r5`).** For: short, and it appears in NIST's ids. Against: less recognizable, and not what is live. Kept as an accepted form.
 
-**Consequences:** The resolver does not read item versions in general yet (CloudSecurityAlliance/SecID-Service#85). Until it does, the registry lists each `@` form as an item, so these SecIDs work now and will keep the same meaning later. Published FIPS SecIDs do not change.
+**Consequences:** The registry lists each `@` form as an item in the lookup table, because every edition has its own address, and `item_versions` says which items are editions of the same document (CloudSecurityAlliance/SecID-Service#85). Published FIPS SecIDs do not change.
 
 ---
 
@@ -1194,4 +1194,4 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **Return nothing for an unknown version.** For: no one can mistake the answer. Against: the caller is left with nothing, although we know the document and its other versions.
 - **A strict mode next to the default.** For: a tool that needs an exact match would not have to filter. Against: it has to be discovered, documented and tested, and whoever uses it misses that a newer version exists. The labels already let a tool filter. Adding it later breaks nothing.
 
-**Consequences:** The caller is responsible for checking the version, and the answer has to make that easy. SecID-Service#86 covers searches that do not name a source. SecID-Service#85 covers newer versions, labels and named sources, and is not built yet.
+**Consequences:** The caller is responsible for checking the version, and the answer has to make that easy. SecID-Service#86 covers searches that do not name a source. SecID-Service#85 covers newer versions, labels and named sources. The registry's part is `item_versions` (docs/reference/REGISTRY-JSON-FORMAT.md, Item Editions), first used for NIST SP, IR, CSWP and FIPS (#600).

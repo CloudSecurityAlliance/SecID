@@ -370,7 +370,7 @@ components:
               - $ref: "#/components/schemas/RegistryResult"
         message:
           type: string
-          description: Human/AI-readable guidance. Present on `not_found` and `error` responses. Absent on `found` and `corrected`.
+          description: Human/AI-readable guidance. Present on `not_found` and `error` responses, and on `found` and `related` when the edition returned is not the latest, is a draft, or is not the one asked for.
 
     ResolutionResult:
       type: object
@@ -400,6 +400,36 @@ components:
         lang:
           type: string
           description: ISO 639-1 language code of the resolved resource.
+        version:
+          type: string
+          description: The edition this result is (e.g., `rev5`, `rev4-ipd`), when the registry lists the document's editions.
+        version_status:
+          type: string
+          description: Status of this edition, e.g. `current`, `active`, `withdrawn`. A value that starts with `draft` marks a draft.
+        release_date:
+          type: string
+          description: When this edition was released (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`).
+        is_latest:
+          type: boolean
+          description: Whether this is the latest edition. A draft is the latest only when the document has no final edition.
+        versions_available:
+          type: array
+          description: The editions the registry lists for this document, newest first.
+          items:
+            type: object
+            required: [secid, url]
+            properties:
+              secid:
+                type: string
+              version:
+                type: string
+              release_date:
+                type: string
+              status:
+                type: string
+              url:
+                type: string
+                format: uri
         parsability:
           type: string
           enum: [structured, scraped]

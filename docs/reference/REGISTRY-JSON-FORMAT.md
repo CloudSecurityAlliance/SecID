@@ -757,6 +757,7 @@ Each object in the `urls` array has a `type` and `url` field. The following opti
 | `type` | string | Category when source has multiple ID types |
 | `known_values` | object \| string[] | Enumeration of finite, stable values (see Known Values) |
 | `lookup_table` | object | Map of IDs to URLs for non-computable URLs (see Lookup Table) |
+| `item_versions` | object | Which `lookup_table` IDs are editions of the same document (see Item Editions) |
 | `variables` | object | Variable extraction for complex URL building (see Variable Extraction) |
 | `examples` | (string \| ExampleObject)[] | Test fixtures with expected outputs (see Examples) |
 
@@ -1250,6 +1251,43 @@ The `provenance` object documents how the lookup table was built:
 **Relationship to `url`:** If a node's `data` has both a `url` template and a `lookup_table`, the `lookup_table` takes priority for IDs it contains. The `url` template serves as a fallback for IDs not in the table (useful when most IDs follow a pattern but some exceptions exist).
 
 **Why `provenance`?** Registry data is only trustworthy if you can verify it. Provenance records how the data was gathered so reviewers (human or AI) can re-verify it, and future maintainers know where to check for updates. Sources change their URL structures — provenance tells you where to look when that happens.
+
+#### Item Editions (`item_versions`, in Node Data)
+
+Some items are documents with several editions: NIST SP 800-53 Rev. 4, Rev. 5 and the drafts of each. In a `lookup_table` every edition is its own ID (`800-53@rev5`; the form is ADR-018). `item_versions` says which IDs belong to one document, so that a resolver can say which edition a result is and point to a newer one (ADR-019).
+
+```json
+{
+  "data": {
+    "lookup_table": {
+      "800-82": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "800-82@rev4-ipd": "https://csrc.nist.gov/pubs/sp/800/82/r4/ipd",
+      "800-82@rev3": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "800-82@rev2": "https://csrc.nist.gov/pubs/sp/800/82/r2/final"
+    },
+    "item_versions": {
+      "800-82": [
+        {"id": "800-82@rev4-ipd", "version": "rev4-ipd", "release_date": "2026-09-21", "status": "draft"},
+        {"id": "800-82@rev3", "version": "rev3", "release_date": "2023-09-28", "status": "current"},
+        {"id": "800-82@rev2", "version": "rev2", "release_date": "2015-06-03", "status": "withdrawn"}
+      ]
+    }
+  }
+}
+```
+
+Each key names a document. Its value lists the editions, **newest first**:
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `id` | string | yes | The edition's own ID, a key of `lookup_table` that the node's patterns accept |
+| `version` | string | no | The edition's name in SecID's form (`rev5`, `4` for 800-63-4, `rev4-ipd`). Absent for a document that was never revised |
+| `release_date` | string | no | `YYYY`, `YYYY-MM` or `YYYY-MM-DD` |
+| `status` | string | no | `current` (the latest final edition), `active` (older, not withdrawn), `withdrawn`, `draft` (open draft) or `draft-obsolete` (a draft that was replaced or finished). Absent when the source does not say |
+
+- **The latest edition** is the first one whose status does not start with `draft`. When every edition is a draft, it is the first one. So a draft is never presented as newer than a final edition.
+- **Editions are recognized by their URL**, so every spelling that leads to the same address (`SP 800-82 Rev. 3`, `800-82r3`) is the same edition. Two editions in one list must not share a URL.
+- An edition that has no ID of its own is left out of the list.
 
 #### Version-Level Children (in the Tree)
 
