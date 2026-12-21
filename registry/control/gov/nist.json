@@ -11664,6 +11664,38 @@
           "children": [
             {
               "patterns": [
+                "^FAL(?:1|2|3)$"
+              ],
+              "description": "Assurance level, SP 800-63C (2017) (e.g. FAL1)",
+              "weight": 100,
+              "data": {
+                "type": "assurance_level",
+                "lookup_table": {
+                  "FAL1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=15",
+                  "FAL2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=15",
+                  "FAL3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=15"
+                },
+                "known_values": {
+                  "FAL1": "Federation Assurance Level 1",
+                  "FAL2": "Federation Assurance Level 2",
+                  "FAL3": "Federation Assurance Level 3"
+                },
+                "examples": [
+                  {
+                    "input": "FAL1",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=15",
+                    "version": "3"
+                  },
+                  {
+                    "input": "FAL3",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf#page=15",
+                    "version": "3"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
                 "^(?:1|2|3|4(?:\\.(?:1|2))?|5(?:\\.(?:1(?:\\.(?:1|2|3|4))?|2|3))?|6(?:\\.(?:1(?:\\.(?:1|2))?|2(?:\\.(?:1|2|3|4))?|3(?:\\.(?:1|2))?))?|7(?:\\.(?:1|2|3))?|8(?:\\.(?:1|2))?|9(?:\\.(?:1|2|3|4|5))?|10(?:\\.(?:1|2(?:\\.(?:1|2|3))?))?|11(?:\\.(?:1|2|3))?|12(?:\\.(?:1|2|3|4))?)$"
               ],
               "description": "Section, SP 800-63C (2017) (e.g. 1)",
