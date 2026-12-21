@@ -66654,24 +66654,918 @@
       "weight": 100,
       "data": {
         "official_name": "NIST Privacy Framework: A Tool for Improving Privacy through Enterprise Risk Management",
-        "common_name": "NIST Privacy Framework",
+        "common_name": "Privacy Framework",
         "alternate_names": [
+          "NIST PF",
+          "NIST CSWP 40",
+          "NIST CSWP 10",
           "NIST CSWP 01162020"
         ],
-        "description": "Voluntary, risk-based tool for identifying and managing privacy risk when building products/services. Deliberately mirrors the structure of the NIST Cybersecurity Framework (Core functions Identify-P/Govern-P/Control-P/Communicate-P/Protect-P, Profiles, Implementation Tiers) so organizations can run privacy and security risk management side by side.",
-        "notes": "v1.0 published January 2020. A v1.1 update realigning with CSF 2.0 was reported in progress as of 2026 but not yet confirmed final at time of registration.",
-        "urls": [
+        "description": "Voluntary framework for managing privacy risk, in five functions: Identify-P, Govern-P, Control-P, Communicate-P and Protect-P. It has the same structure as the Cybersecurity Framework, so that both can be used together.",
+        "notes": "ID-P is a function, ID.IM-P a category and ID.IM-P1 a subcategory. The P sets them apart from the ids of the Cybersecurity Framework.\n\nVersion 1.1, of December 2026, follows Cybersecurity Framework 2.0. It moved or withdrew 39 of the numbers of version 1.0; those lead to the page that says where they went. The same number can have another text in the two versions, so cite an item with its version.\n\nVersion 1.1 is NIST CSWP 40, and version 1.0 is CSWP 10.",
+        "version_required": false,
+        "unversioned_behavior": "current_with_history",
+        "versions_available": [
           {
-            "type": "website",
-            "url": "https://www.nist.gov/privacy-framework"
+            "version": "1.1",
+            "release_date": "2026-12-08",
+            "status": "current",
+            "note": "NIST CSWP 40. 5 functions, 20 categories, 103 subcategories, 39 moved or withdrawn numbers."
           },
           {
-            "type": "document",
-            "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf"
+            "version": "1.0",
+            "release_date": "2020-01-16",
+            "status": "superseded",
+            "note": "NIST CSWP 10. 5 functions, 18 categories, 100 subcategories."
           }
         ],
-        "examples": []
-      }
+        "urls": [
+          {
+            "type": "docs",
+            "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf",
+            "format": "pdf",
+            "note": "Version 1.1, the current edition"
+          },
+          {
+            "type": "bulk_data",
+            "url": "https://www.nist.gov/system/files/documents/2026/12/08/NIST-Privacy-Framework-V1.1-Core.xlsx",
+            "format": "xlsx",
+            "note": "The Core of version 1.1 as a spreadsheet"
+          },
+          {
+            "type": "website",
+            "url": "https://www.nist.gov/privacy-framework",
+            "format": "html",
+            "note": "NIST's page on the framework"
+          }
+        ],
+        "examples": [
+          "ID.IM-P1",
+          "GV.PO-P",
+          "CT-P",
+          "PR.AC-P1"
+        ]
+      },
+      "children": [
+        {
+          "patterns": [
+            "^(?:ID\\.(?:RA-P2|DE-P(?:1|2|3|4|5)?)|GV\\.(?:PO-P(?:3|4)|RM-P3|AT-P(?:3|4))|PR\\.(?:PO-P(?:1|2|3|4|6|8|9|10)|AC-P(?:1|2|3|4|5|6)?|DS-P(?:4|5|6|7)|MA-P(?:1|2)?|PT-P(?:1|2|3|4)?))$"
+          ],
+          "description": "Number that is no longer used: its page says where it went, version 1.1 (e.g. ID.RA-P2)",
+          "weight": 100,
+          "data": {
+            "type": "moved",
+            "lookup_table": {
+              "ID.RA-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "ID.DE-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "ID.DE-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "ID.DE-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "ID.DE-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "ID.DE-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "ID.DE-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "GV.PO-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+              "GV.PO-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+              "GV.RM-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+              "GV.AT-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+              "GV.AT-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+              "PR.PO-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "PR.PO-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "PR.PO-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "PR.PO-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "PR.PO-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "PR.PO-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "PR.PO-P9": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "PR.PO-P10": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "PR.AC-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.AC-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.AC-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.AC-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.AC-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.AC-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.AC-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.DS-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.DS-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.DS-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.DS-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.MA-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.MA-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.MA-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.PT-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.PT-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.PT-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.PT-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.PT-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39"
+            },
+            "known_values": {
+              "ID.RA-P2": "This Subcategory has been WITHDRAWN to keep Privacy Framework 1.1 Core outcomes technology-neutral.",
+              "ID.DE-P": "Data Processing Ecosystem Risk Management: Category is moved to Govern-P and renamed GV.DE-P.",
+              "ID.DE-P1": "Moved to GV.DE-P1",
+              "ID.DE-P2": "Moved to ID.BE-P4 and ID.RA-P6",
+              "ID.DE-P3": "Moved to GV.DE-P2",
+              "ID.DE-P4": "Moved to GV.DE-P3",
+              "ID.DE-P5": "Moved to GV.DE-P4",
+              "GV.PO-P3": "Moved to GV.RR-P2",
+              "GV.PO-P4": "Moved to GV.RR-P3",
+              "GV.RM-P3": "Moved to GV.RM-P2",
+              "GV.AT-P3": "Moved to GV.AT-P2",
+              "GV.AT-P4": "Moved to GV.AT-P2",
+              "PR.PO-P1": "Moved to PR.PS-P1",
+              "PR.PO-P2": "Moved to PR.PS-P1",
+              "PR.PO-P3": "Moved to PR.DS-P10",
+              "PR.PO-P4": "Moved to PR.IR-P2",
+              "PR.PO-P6": "Moved to PR.PO-P5",
+              "PR.PO-P8": "Moved to PR.PO-P7",
+              "PR.PO-P9": "Moved to GV.PO-P7",
+              "PR.PO-P10": "Moved to PR.PS-P2",
+              "PR.AC-P": "Identity Management, Authentication, and Access Control: Category is withdrawn; Subcategories moved to PR.AA-P and PR.IR-P",
+              "PR.AC-P1": "Moved to PR.AA-P1",
+              "PR.AC-P2": "Moved to PR.AA-P6",
+              "PR.AC-P3": "Moved to PR.AA-P3, PR.AA-P5, and PR.IR-P1",
+              "PR.AC-P4": "Moved to PR.AA-P5",
+              "PR.AC-P5": "Moved to PR.IR-P1",
+              "PR.AC-P6": "Moved to PR.AA-P2",
+              "PR.DS-P4": "Moved to PR.IR-P4",
+              "PR.DS-P5": "Moved to PR.DS-P1, P2, and P9",
+              "PR.DS-P6": "Moved to PR.DS-P8",
+              "PR.DS-P7": "Moved to PR.IR-P1",
+              "PR.MA-P": "Maintenance: Category is withdrawn; Subcategories moved to PR.PS-P",
+              "PR.MA-P1": "Moved to PR.PS-P2 and P3",
+              "PR.MA-P2": "Moved to PR.PS-P2 and P3",
+              "PR.PT-P": "Protective Technology: Category is withdrawn; Subcategories moved to PR.AA-P, PR.PS-P, and PR.IR-P",
+              "PR.PT-P1": "Moved to PR.PS-P1",
+              "PR.PT-P2": "Moved to PR.PS-P1",
+              "PR.PT-P3": "Moved to PR.AA-P6 and PR.IR-P1",
+              "PR.PT-P4": "Moved to PR.IR-P3"
+            },
+            "examples": [
+              {
+                "input": "ID.RA-P2",
+                "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31"
+              },
+              {
+                "input": "PR.PT-P4",
+                "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^(?:ID-P|GV-P|CT-P|CM-P|PR-P)$"
+          ],
+          "description": "Function, version 1.1 (e.g. ID-P)",
+          "weight": 100,
+          "data": {
+            "type": "function",
+            "lookup_table": {
+              "ID-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+              "GV-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+              "CT-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CM-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+              "PR-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37"
+            },
+            "known_values": {
+              "ID-P": "IDENTIFY-P",
+              "GV-P": "GOVERN-P",
+              "CT-P": "CONTROL-P",
+              "CM-P": "COMMUNICATE-P",
+              "PR-P": "PROTECT-P"
+            },
+            "examples": [
+              {
+                "input": "ID-P",
+                "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30"
+              },
+              {
+                "input": "PR-P",
+                "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^(?:ID\\.(?:IM-P|BE-P|RA-P)|GV\\.(?:PO-P|RM-P|OV-P|RR-P|DE-P|AT-P|MT-P)|CT\\.(?:PO-P|DM-P|DP-P)|CM\\.(?:PO-P|AW-P)|PR\\.(?:PO-P|AA-P|DS-P|PS-P|IR-P))$"
+          ],
+          "description": "Category, version 1.1 (e.g. ID.IM-P)",
+          "weight": 100,
+          "data": {
+            "type": "category",
+            "lookup_table": {
+              "ID.IM-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+              "ID.BE-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+              "ID.RA-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "GV.PO-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+              "GV.RM-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+              "GV.OV-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+              "GV.RR-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+              "GV.DE-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+              "GV.AT-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+              "GV.MT-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+              "CT.PO-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CT.DM-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CT.DP-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+              "CM.PO-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+              "CM.AW-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+              "PR.PO-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "PR.AA-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "PR.DS-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.PS-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.IR-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39"
+            },
+            "examples": [
+              {
+                "input": "ID.IM-P",
+                "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30"
+              },
+              {
+                "input": "PR.IR-P",
+                "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^(?:ID\\.(?:IM-P(?:1|2|3|4|5|6|7|8)|BE-P(?:1|2|3|4|5|6)|RA-P(?:1|3|4|5|6))|GV\\.(?:PO-P(?:1|2|5|6|7)|RM-P(?:1|2|4|5|6|7)|OV-P(?:1|2|3)|RR-P(?:1|2|3|4)|DE-P(?:1|2|3|4|5)|AT-P(?:1|2)|MT-P(?:1|2|3|4|5|6|7))|CT\\.(?:PO-P(?:1|2|3|4)|DM-P(?:1|2|3|4|5|6|7|8|9|10|11)|DP-P(?:1|2|3|4|5))|CM\\.(?:PO-P(?:1|2)|AW-P(?:1|2|3|4|5|6|7|8))|PR\\.(?:PO-P(?:5|7)|AA-P(?:1|2|3|4|5|6)|DS-P(?:1|2|3|8|9|10)|PS-P(?:1|2|3|4)|IR-P(?:1|2|3|4)))$"
+          ],
+          "description": "Subcategory, version 1.1 (e.g. ID.IM-P1)",
+          "weight": 100,
+          "data": {
+            "type": "subcategory",
+            "lookup_table": {
+              "ID.IM-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+              "ID.IM-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+              "ID.IM-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+              "ID.IM-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+              "ID.IM-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+              "ID.IM-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+              "ID.IM-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+              "ID.IM-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+              "ID.BE-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+              "ID.BE-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+              "ID.BE-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+              "ID.BE-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "ID.BE-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "ID.BE-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "ID.RA-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "ID.RA-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "ID.RA-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "ID.RA-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "ID.RA-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+              "GV.PO-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+              "GV.PO-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+              "GV.PO-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+              "GV.PO-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+              "GV.PO-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+              "GV.RM-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+              "GV.RM-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+              "GV.RM-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+              "GV.RM-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+              "GV.RM-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+              "GV.RM-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+              "GV.OV-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+              "GV.OV-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+              "GV.OV-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+              "GV.RR-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+              "GV.RR-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+              "GV.RR-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+              "GV.RR-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+              "GV.DE-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+              "GV.DE-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+              "GV.DE-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+              "GV.DE-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+              "GV.DE-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+              "GV.AT-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+              "GV.AT-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+              "GV.MT-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+              "GV.MT-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+              "GV.MT-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+              "GV.MT-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+              "GV.MT-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+              "GV.MT-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "GV.MT-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CT.PO-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CT.PO-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CT.PO-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CT.PO-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CT.DM-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CT.DM-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CT.DM-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CT.DM-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CT.DM-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CT.DM-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CT.DM-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CT.DM-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CT.DM-P9": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+              "CT.DM-P10": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+              "CT.DM-P11": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+              "CT.DP-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+              "CT.DP-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+              "CT.DP-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+              "CT.DP-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+              "CT.DP-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+              "CM.PO-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+              "CM.PO-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+              "CM.AW-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+              "CM.AW-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+              "CM.AW-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "CM.AW-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "CM.AW-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "CM.AW-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "CM.AW-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "CM.AW-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "PR.PO-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "PR.PO-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "PR.AA-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "PR.AA-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+              "PR.AA-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.AA-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.AA-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.AA-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.DS-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.DS-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.DS-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.DS-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.DS-P9": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+              "PR.DS-P10": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.PS-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.PS-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.PS-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.PS-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.IR-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.IR-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.IR-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+              "PR.IR-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39"
+            },
+            "examples": [
+              {
+                "input": "ID.IM-P1",
+                "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30"
+              },
+              {
+                "input": "PR.IR-P4",
+                "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^1\\.1$"
+          ],
+          "description": "Privacy Framework version 1.1",
+          "weight": 100,
+          "data": {
+            "type": "version",
+            "official_name": "NIST Privacy Framework version 1.1",
+            "note": "NIST CSWP 40. 5 functions, 20 categories, 103 subcategories, 39 moved or withdrawn numbers.",
+            "urls": [
+              {
+                "type": "docs",
+                "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf",
+                "format": "pdf"
+              }
+            ]
+          },
+          "children": [
+            {
+              "patterns": [
+                "^(?:ID\\.(?:RA-P2|DE-P(?:1|2|3|4|5)?)|GV\\.(?:PO-P(?:3|4)|RM-P3|AT-P(?:3|4))|PR\\.(?:PO-P(?:1|2|3|4|6|8|9|10)|AC-P(?:1|2|3|4|5|6)?|DS-P(?:4|5|6|7)|MA-P(?:1|2)?|PT-P(?:1|2|3|4)?))$"
+              ],
+              "description": "Number that is no longer used: its page says where it went, version 1.1 (e.g. ID.RA-P2)",
+              "weight": 100,
+              "data": {
+                "type": "moved",
+                "lookup_table": {
+                  "ID.RA-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "ID.DE-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "ID.DE-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "ID.DE-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "ID.DE-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "ID.DE-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "ID.DE-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "GV.PO-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+                  "GV.PO-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+                  "GV.RM-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+                  "GV.AT-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+                  "GV.AT-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+                  "PR.PO-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "PR.PO-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "PR.PO-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "PR.PO-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "PR.PO-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "PR.PO-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "PR.PO-P9": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "PR.PO-P10": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "PR.AC-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.AC-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.AC-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.AC-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.AC-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.AC-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.AC-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.DS-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.DS-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.DS-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.DS-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.MA-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.MA-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.MA-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.PT-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.PT-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.PT-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.PT-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.PT-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39"
+                },
+                "known_values": {
+                  "ID.RA-P2": "This Subcategory has been WITHDRAWN to keep Privacy Framework 1.1 Core outcomes technology-neutral.",
+                  "ID.DE-P": "Data Processing Ecosystem Risk Management: Category is moved to Govern-P and renamed GV.DE-P.",
+                  "ID.DE-P1": "Moved to GV.DE-P1",
+                  "ID.DE-P2": "Moved to ID.BE-P4 and ID.RA-P6",
+                  "ID.DE-P3": "Moved to GV.DE-P2",
+                  "ID.DE-P4": "Moved to GV.DE-P3",
+                  "ID.DE-P5": "Moved to GV.DE-P4",
+                  "GV.PO-P3": "Moved to GV.RR-P2",
+                  "GV.PO-P4": "Moved to GV.RR-P3",
+                  "GV.RM-P3": "Moved to GV.RM-P2",
+                  "GV.AT-P3": "Moved to GV.AT-P2",
+                  "GV.AT-P4": "Moved to GV.AT-P2",
+                  "PR.PO-P1": "Moved to PR.PS-P1",
+                  "PR.PO-P2": "Moved to PR.PS-P1",
+                  "PR.PO-P3": "Moved to PR.DS-P10",
+                  "PR.PO-P4": "Moved to PR.IR-P2",
+                  "PR.PO-P6": "Moved to PR.PO-P5",
+                  "PR.PO-P8": "Moved to PR.PO-P7",
+                  "PR.PO-P9": "Moved to GV.PO-P7",
+                  "PR.PO-P10": "Moved to PR.PS-P2",
+                  "PR.AC-P": "Identity Management, Authentication, and Access Control: Category is withdrawn; Subcategories moved to PR.AA-P and PR.IR-P",
+                  "PR.AC-P1": "Moved to PR.AA-P1",
+                  "PR.AC-P2": "Moved to PR.AA-P6",
+                  "PR.AC-P3": "Moved to PR.AA-P3, PR.AA-P5, and PR.IR-P1",
+                  "PR.AC-P4": "Moved to PR.AA-P5",
+                  "PR.AC-P5": "Moved to PR.IR-P1",
+                  "PR.AC-P6": "Moved to PR.AA-P2",
+                  "PR.DS-P4": "Moved to PR.IR-P4",
+                  "PR.DS-P5": "Moved to PR.DS-P1, P2, and P9",
+                  "PR.DS-P6": "Moved to PR.DS-P8",
+                  "PR.DS-P7": "Moved to PR.IR-P1",
+                  "PR.MA-P": "Maintenance: Category is withdrawn; Subcategories moved to PR.PS-P",
+                  "PR.MA-P1": "Moved to PR.PS-P2 and P3",
+                  "PR.MA-P2": "Moved to PR.PS-P2 and P3",
+                  "PR.PT-P": "Protective Technology: Category is withdrawn; Subcategories moved to PR.AA-P, PR.PS-P, and PR.IR-P",
+                  "PR.PT-P1": "Moved to PR.PS-P1",
+                  "PR.PT-P2": "Moved to PR.PS-P1",
+                  "PR.PT-P3": "Moved to PR.AA-P6 and PR.IR-P1",
+                  "PR.PT-P4": "Moved to PR.IR-P3"
+                },
+                "examples": [
+                  {
+                    "input": "ID.RA-P2",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                    "version": "1.1"
+                  },
+                  {
+                    "input": "PR.PT-P4",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                    "version": "1.1"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^(?:ID-P|GV-P|CT-P|CM-P|PR-P)$"
+              ],
+              "description": "Function, version 1.1 (e.g. ID-P)",
+              "weight": 100,
+              "data": {
+                "type": "function",
+                "lookup_table": {
+                  "ID-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                  "GV-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+                  "CT-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CM-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+                  "PR-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37"
+                },
+                "known_values": {
+                  "ID-P": "IDENTIFY-P",
+                  "GV-P": "GOVERN-P",
+                  "CT-P": "CONTROL-P",
+                  "CM-P": "COMMUNICATE-P",
+                  "PR-P": "PROTECT-P"
+                },
+                "examples": [
+                  {
+                    "input": "ID-P",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                    "version": "1.1"
+                  },
+                  {
+                    "input": "PR-P",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                    "version": "1.1"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^(?:ID\\.(?:IM-P|BE-P|RA-P)|GV\\.(?:PO-P|RM-P|OV-P|RR-P|DE-P|AT-P|MT-P)|CT\\.(?:PO-P|DM-P|DP-P)|CM\\.(?:PO-P|AW-P)|PR\\.(?:PO-P|AA-P|DS-P|PS-P|IR-P))$"
+              ],
+              "description": "Category, version 1.1 (e.g. ID.IM-P)",
+              "weight": 100,
+              "data": {
+                "type": "category",
+                "lookup_table": {
+                  "ID.IM-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                  "ID.BE-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                  "ID.RA-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "GV.PO-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+                  "GV.RM-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+                  "GV.OV-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+                  "GV.RR-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+                  "GV.DE-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+                  "GV.AT-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+                  "GV.MT-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+                  "CT.PO-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CT.DM-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CT.DP-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+                  "CM.PO-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+                  "CM.AW-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+                  "PR.PO-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "PR.AA-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "PR.DS-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.PS-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.IR-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39"
+                },
+                "examples": [
+                  {
+                    "input": "ID.IM-P",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                    "version": "1.1"
+                  },
+                  {
+                    "input": "PR.IR-P",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                    "version": "1.1"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^(?:ID\\.(?:IM-P(?:1|2|3|4|5|6|7|8)|BE-P(?:1|2|3|4|5|6)|RA-P(?:1|3|4|5|6))|GV\\.(?:PO-P(?:1|2|5|6|7)|RM-P(?:1|2|4|5|6|7)|OV-P(?:1|2|3)|RR-P(?:1|2|3|4)|DE-P(?:1|2|3|4|5)|AT-P(?:1|2)|MT-P(?:1|2|3|4|5|6|7))|CT\\.(?:PO-P(?:1|2|3|4)|DM-P(?:1|2|3|4|5|6|7|8|9|10|11)|DP-P(?:1|2|3|4|5))|CM\\.(?:PO-P(?:1|2)|AW-P(?:1|2|3|4|5|6|7|8))|PR\\.(?:PO-P(?:5|7)|AA-P(?:1|2|3|4|5|6)|DS-P(?:1|2|3|8|9|10)|PS-P(?:1|2|3|4)|IR-P(?:1|2|3|4)))$"
+              ],
+              "description": "Subcategory, version 1.1 (e.g. ID.IM-P1)",
+              "weight": 100,
+              "data": {
+                "type": "subcategory",
+                "lookup_table": {
+                  "ID.IM-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                  "ID.IM-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                  "ID.IM-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                  "ID.IM-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                  "ID.IM-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                  "ID.IM-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                  "ID.IM-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                  "ID.IM-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                  "ID.BE-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                  "ID.BE-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                  "ID.BE-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                  "ID.BE-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "ID.BE-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "ID.BE-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "ID.RA-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "ID.RA-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "ID.RA-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "ID.RA-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "ID.RA-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=31",
+                  "GV.PO-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+                  "GV.PO-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+                  "GV.PO-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+                  "GV.PO-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+                  "GV.PO-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+                  "GV.RM-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+                  "GV.RM-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+                  "GV.RM-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+                  "GV.RM-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+                  "GV.RM-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=32",
+                  "GV.RM-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+                  "GV.OV-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+                  "GV.OV-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+                  "GV.OV-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+                  "GV.RR-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+                  "GV.RR-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+                  "GV.RR-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+                  "GV.RR-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+                  "GV.DE-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+                  "GV.DE-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+                  "GV.DE-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=33",
+                  "GV.DE-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+                  "GV.DE-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+                  "GV.AT-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+                  "GV.AT-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+                  "GV.MT-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+                  "GV.MT-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+                  "GV.MT-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+                  "GV.MT-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+                  "GV.MT-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=34",
+                  "GV.MT-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "GV.MT-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CT.PO-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CT.PO-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CT.PO-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CT.PO-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CT.DM-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CT.DM-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CT.DM-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CT.DM-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CT.DM-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CT.DM-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CT.DM-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CT.DM-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CT.DM-P9": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=35",
+                  "CT.DM-P10": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+                  "CT.DM-P11": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+                  "CT.DP-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+                  "CT.DP-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+                  "CT.DP-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+                  "CT.DP-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+                  "CT.DP-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+                  "CM.PO-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+                  "CM.PO-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+                  "CM.AW-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+                  "CM.AW-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=36",
+                  "CM.AW-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "CM.AW-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "CM.AW-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "CM.AW-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "CM.AW-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "CM.AW-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "PR.PO-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "PR.PO-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "PR.AA-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "PR.AA-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=37",
+                  "PR.AA-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.AA-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.AA-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.AA-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.DS-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.DS-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.DS-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.DS-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.DS-P9": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=38",
+                  "PR.DS-P10": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.PS-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.PS-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.PS-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.PS-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.IR-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.IR-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.IR-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                  "PR.IR-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39"
+                },
+                "examples": [
+                  {
+                    "input": "ID.IM-P1",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=30",
+                    "version": "1.1"
+                  },
+                  {
+                    "input": "PR.IR-P4",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf#page=39",
+                    "version": "1.1"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "patterns": [
+            "^1\\.0$"
+          ],
+          "description": "Privacy Framework version 1.0",
+          "weight": 100,
+          "data": {
+            "type": "version",
+            "official_name": "NIST Privacy Framework version 1.0",
+            "note": "NIST CSWP 10. 5 functions, 18 categories, 100 subcategories.",
+            "urls": [
+              {
+                "type": "docs",
+                "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf",
+                "format": "pdf"
+              }
+            ]
+          },
+          "children": [
+            {
+              "patterns": [
+                "^(?:ID-P|GV-P|CT-P|CM-P|PR-P)$"
+              ],
+              "description": "Function, version 1.0 (e.g. ID-P)",
+              "weight": 100,
+              "data": {
+                "type": "function",
+                "lookup_table": {
+                  "ID-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                  "GV-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "CT-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=27",
+                  "CM-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29",
+                  "PR-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29"
+                },
+                "known_values": {
+                  "ID-P": "IDENTIFY-P",
+                  "GV-P": "GOVERN-P",
+                  "CT-P": "CONTROL-P",
+                  "CM-P": "COMMUNICATE-P",
+                  "PR-P": "PROTECT-P"
+                },
+                "examples": [
+                  {
+                    "input": "ID-P",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                    "version": "1.0"
+                  },
+                  {
+                    "input": "PR-P",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29",
+                    "version": "1.0"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^(?:ID\\.(?:IM-P|BE-P|RA-P|DE-P)|GV\\.(?:PO-P|RM-P|AT-P|MT-P)|CT\\.(?:PO-P|DM-P|DP-P)|CM\\.(?:PO-P|AW-P)|PR\\.(?:PO-P|AC-P|DS-P|MA-P|PT-P))$"
+              ],
+              "description": "Category, version 1.0 (e.g. ID.IM-P)",
+              "weight": 100,
+              "data": {
+                "type": "category",
+                "lookup_table": {
+                  "ID.IM-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                  "ID.BE-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                  "ID.RA-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=25",
+                  "ID.DE-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=25",
+                  "GV.PO-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "GV.RM-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "GV.AT-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "GV.MT-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=27",
+                  "CT.PO-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=27",
+                  "CT.DM-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CT.DP-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CM.PO-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29",
+                  "CM.AW-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29",
+                  "PR.PO-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29",
+                  "PR.AC-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.DS-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.MA-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=31",
+                  "PR.PT-P": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=31"
+                },
+                "examples": [
+                  {
+                    "input": "ID.IM-P",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                    "version": "1.0"
+                  },
+                  {
+                    "input": "PR.PT-P",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=31",
+                    "version": "1.0"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^(?:ID\\.(?:IM-P(?:1|2|3|4|5|6|7|8)|BE-P(?:1|2|3)|RA-P(?:1|2|3|4|5)|DE-P(?:1|2|3|4|5))|GV\\.(?:PO-P(?:1|2|3|4|5|6)|RM-P(?:1|2|3)|AT-P(?:1|2|3|4)|MT-P(?:1|2|3|4|5|6|7))|CT\\.(?:PO-P(?:1|2|3|4)|DM-P(?:1|2|3|4|5|6|7|8|9|10)|DP-P(?:1|2|3|4|5))|CM\\.(?:PO-P(?:1|2)|AW-P(?:1|2|3|4|5|6|7|8))|PR\\.(?:PO-P(?:1|2|3|4|5|6|7|8|9|10)|AC-P(?:1|2|3|4|5|6)|DS-P(?:1|2|3|4|5|6|7|8)|MA-P(?:1|2)|PT-P(?:1|2|3|4)))$"
+              ],
+              "description": "Subcategory, version 1.0 (e.g. ID.IM-P1)",
+              "weight": 100,
+              "data": {
+                "type": "subcategory",
+                "lookup_table": {
+                  "ID.IM-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                  "ID.IM-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                  "ID.IM-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                  "ID.IM-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                  "ID.IM-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                  "ID.IM-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                  "ID.IM-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                  "ID.IM-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                  "ID.BE-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                  "ID.BE-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                  "ID.BE-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                  "ID.RA-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=25",
+                  "ID.RA-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=25",
+                  "ID.RA-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=25",
+                  "ID.RA-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=25",
+                  "ID.RA-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=25",
+                  "ID.DE-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=25",
+                  "ID.DE-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=25",
+                  "ID.DE-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=25",
+                  "ID.DE-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=25",
+                  "ID.DE-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=25",
+                  "GV.PO-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "GV.PO-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "GV.PO-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "GV.PO-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "GV.PO-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "GV.PO-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "GV.RM-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "GV.RM-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "GV.RM-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "GV.AT-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "GV.AT-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "GV.AT-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "GV.AT-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=26",
+                  "GV.MT-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=27",
+                  "GV.MT-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=27",
+                  "GV.MT-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=27",
+                  "GV.MT-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=27",
+                  "GV.MT-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=27",
+                  "GV.MT-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=27",
+                  "GV.MT-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=27",
+                  "CT.PO-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=27",
+                  "CT.PO-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=27",
+                  "CT.PO-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=27",
+                  "CT.PO-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CT.DM-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CT.DM-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CT.DM-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CT.DM-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CT.DM-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CT.DM-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CT.DM-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CT.DM-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CT.DM-P9": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CT.DM-P10": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CT.DP-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CT.DP-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CT.DP-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CT.DP-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CT.DP-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=28",
+                  "CM.PO-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29",
+                  "CM.PO-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29",
+                  "CM.AW-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29",
+                  "CM.AW-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29",
+                  "CM.AW-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29",
+                  "CM.AW-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29",
+                  "CM.AW-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29",
+                  "CM.AW-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29",
+                  "CM.AW-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29",
+                  "CM.AW-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29",
+                  "PR.PO-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=29",
+                  "PR.PO-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.PO-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.PO-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.PO-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.PO-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.PO-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.PO-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.PO-P9": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.PO-P10": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.AC-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.AC-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.AC-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.AC-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.AC-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.AC-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.DS-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.DS-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=30",
+                  "PR.DS-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=31",
+                  "PR.DS-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=31",
+                  "PR.DS-P5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=31",
+                  "PR.DS-P6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=31",
+                  "PR.DS-P7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=31",
+                  "PR.DS-P8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=31",
+                  "PR.MA-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=31",
+                  "PR.MA-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=31",
+                  "PR.PT-P1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=31",
+                  "PR.PT-P2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=31",
+                  "PR.PT-P3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=31",
+                  "PR.PT-P4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=31"
+                },
+                "examples": [
+                  {
+                    "input": "ID.IM-P1",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=24",
+                    "version": "1.0"
+                  },
+                  {
+                    "input": "PR.PT-P4",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf#page=31",
+                    "version": "1.0"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "patterns": [
