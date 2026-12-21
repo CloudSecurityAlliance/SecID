@@ -1229,7 +1229,7 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 
 **Context:** ISO 27001, ISO 27002 and the CIS Controls said `version_required: true`, but had their item patterns directly below the source. The resolver looks for items only below a version, so no item of these three resolved, and the message contradicted itself: "Version 2022 is not a known version. Known versions: 2022". No gate saw it.
 
-**Decision:** `scripts/validate-version-aliases.py` rejects a source with `version_required: true` that has children but no node per version (rule 12). A source that only lists versions, without requiring one, stays valid.
+**Decision:** `scripts/validate-version-aliases.py` rejects any node directly below a source with `version_required: true` that is not the node of a version listed in `versions_available` (rule 12). A source that only lists versions, without requiring one, stays valid.
 
 **Alternatives considered:**
 - **Let the resolver use the items directly below the source.** For: no change to the data. Against: it would confirm an id for a version that does not have it, such as `A.5.1.1` in the 2022 edition.

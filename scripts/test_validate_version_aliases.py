@@ -165,14 +165,21 @@ def test_binding_allows_metadata_only_when_no_aliases_declared():
     assert check_tree_binding(node, "ccm") == []
 
 
-def test_binding_rejects_a_required_version_without_version_nodes():
-    items = [{"patterns": ["^A\\.\\d{1,2}$"], "description": "Item", "weight": 100, "data": {}}]
-    source = _source([{"version": "2022"}], items)
-    assert check_tree_binding(source, "s") == []
+def test_required_version_rejects_items_that_are_not_below_a_version():
+    item = {"patterns": ["^A\\.\\d{1,2}$"], "description": "Item", "weight": 100, "data": {}}
+    version = {"patterns": ["^2022$"], "description": "2022", "weight": 100, "data": {}, "children": [item]}
+    for versions in ([{"version": "2022"}], [], None):
+        source = _source(versions, [item])
+        assert not any("requires a version" in e for e in check_source(source))
+        source["data"]["version_required"] = True
+        assert any("requires a version" in e for e in check_source(source)), versions
+    source = _source([{"version": "2022"}], [version, item])
     source["data"]["version_required"] = True
-    assert any("requires a version" in e for e in check_tree_binding(source, "s"))
-    source["children"] = []  # nothing below it that could fail to resolve
-    assert check_tree_binding(source, "s") == []
+    assert len([e for e in check_source(source) if "requires a version" in e]) == 1
+    source["children"] = [version]
+    assert check_source(source) == []
+    source["children"] = []  # nothing that could fail to resolve
+    assert check_source(source) == []
 
 
 def test_binding_reports_a_version_whose_node_is_not_canonically_literal():

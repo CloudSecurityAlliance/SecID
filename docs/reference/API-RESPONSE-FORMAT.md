@@ -424,7 +424,7 @@ GET /api/v1/resolve?secid=secid:frobnicate/mitre.org/cve
 }
 ```
 
-The `message` field is present on `not_found` and `error` responses to provide human/AI-readable guidance. It also appears on `found` and `related` responses when the edition returned is not the latest, is a draft, or is not the one asked for (see Editions of a document). It is absent on `corrected` responses (the results speak for themselves).
+The `message` field is present on `not_found` and `error` responses to provide human/AI-readable guidance. It also appears on `found` and `related` responses when the edition returned is not the latest, is a draft, or is not the one asked for (see Editions of a document). It is absent on `corrected` responses (the results speak for themselves). A `corrected` response has no `message`, because its results show the correction, with one exception: when the version asked for has no list of its own items (SP 800-53), the message says that the registry did not check whether that version has the id.
 
 ## Error
 

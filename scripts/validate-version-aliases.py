@@ -36,9 +36,9 @@ Binding rules, per source:
  11. every secondary pattern (patterns[1:]) on a version node must be a clean
      literal and declared in that version's versions_available[].aliases (reverse
      binding of Rule 9, so tree-level aliases never drift from metadata)
- 12. a source with version_required and item nodes must have version nodes: the
-     resolver looks for items only below them, so without them no item resolves
-     (ISO 27001 and 27002 were like that, #609)
+ 12. every node directly below a source with version_required is the node of a
+     declared version: the resolver looks for items only below those, so any
+     other never resolves (ISO 27001 and 27002 were like that, #609)
 
 Rule 5 is the one that catches real mistakes: CSA's published CCM labels
 are 4.0 and 4.1; the artifact served as v4.0 is internally stamped 4.0.13,
@@ -239,12 +239,7 @@ def check_tree_binding(source_node: dict, source_label: str) -> list[str]:
                 f"nodes — the aliases would never resolve. Add version nodes, or drop the "
                 f"aliases until the tree is restructured."
             )
-        if data.get("version_required") is True and children:
-            errors.append(
-                f"{source_label}: requires a version but has no version-level tree nodes — "
-                f"no item would ever resolve. Put the item nodes below a node per version."
-            )
-        # Otherwise metadata-only versions with no aliases are valid documentation.
+        # Metadata-only versions with no aliases are valid documentation.
         return errors
 
     for version, entry in declared.items():
@@ -318,6 +313,27 @@ def check_tree_binding(source_node: dict, source_label: str) -> list[str]:
     return errors
 
 
+def check_required_version(source_node: dict, source_label: str) -> list[str]:
+    """Rule 12: below a source that requires a version, every node is a declared version's.
+
+    Independent of the other rules: it also holds when versions_available is missing.
+    """
+    data = source_node.get("data")
+    if not isinstance(data, dict) or data.get("version_required") is not True:
+        return []
+    declared = {e.get("version") for e in data.get("versions_available") or [] if isinstance(e, dict)}
+    errors = []
+    for child in source_node.get("children") or []:
+        patterns = child.get("patterns") if isinstance(child, dict) else None
+        first = patterns[0] if patterns else None
+        if pattern_literal(first) not in declared or first is None:
+            errors.append(
+                f"{source_label}: requires a version, but the node {first!r} directly below it is not "
+                f"a version in versions_available — items there never resolve. Put them below a node per version."
+            )
+    return errors
+
+
 def check_source(source_node: dict) -> list[str]:
     """Run both layers for one source node."""
     label = node_label(source_node)
@@ -326,6 +342,7 @@ def check_source(source_node: dict) -> list[str]:
         data = {}
     errs = check_source_versions(data.get("versions_available"), label)
     errs += check_tree_binding(source_node, label)
+    errs += check_required_version(source_node, label)
     return errs
 
 
@@ -365,13 +382,13 @@ def main() -> int:
             if not isinstance(node, dict):
                 continue
             data = node.get("data") or {}
-            if "versions_available" not in data:
+            if "versions_available" not in data and data.get("version_required") is not True:
                 continue
             sources += 1
             for err in check_source(node):
                 failures.append(f"{path}: {err}")
 
-    print(f"Checked {files} namespace files, {sources} sources declaring versions_available.")
+    print(f"Checked {files} namespace files, {sources} sources with versions.")
     if failures:
         print(f"\n{len(failures)} violation(s):\n")
         for f in failures[:30]:
