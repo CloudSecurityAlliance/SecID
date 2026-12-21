@@ -220,7 +220,7 @@ A **family** is a kind of document from one source: one scheme's certification r
 - **light:** the generic card plus a model summary and scope decision per document;
 - **full:** a family processor that extracts identifiers, fields and structured contents deterministically, with the model kept for what is unique to each document.
 
-A tasting can include a family on sight, but excluding an uncertain one needs a sample sized by the rule under *Sampling* above (a family clearly out of scope is still judged on sight and recorded as `excluded-set`). Sampled documents keep their own examined status in the ledger; the rest point to the family decision. Family definitions, tasting notes and processors live in the source repository's `families/` folder; the tasted documents become the processor's test cases. A document that does not fit its family's profile is flagged. See the [2026-12-20 decision](../../DECISIONS.md).
+A tasting can include a family on sight, but excluding an uncertain one needs a sample sized by the rule under *Sampling* above (a family clearly out of scope is still judged on sight and recorded as `excluded-set`). Sampled documents keep their own examined status in the ledger; the rest point to the family decision. A sample that finds anything in scope rules out catalog only: the family moves to light or full, or its in-scope part becomes a family of its own. Family definitions, tasting notes and processors live in the source repository's `families/` folder; the tasted documents become the processor's test cases. A document that does not fit its family's profile is flagged. See the [2026-12-20 decision](../../DECISIONS.md).
 
 ### Test before scaling
 
