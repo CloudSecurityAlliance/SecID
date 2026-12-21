@@ -897,6 +897,7 @@ Pins a specific revision of an individual item within a source. Use item version
 |----------|-------------------|---------|
 | Git-backed advisory databases | Yes | GHSA advisory at a specific commit |
 | Advisory revisions | Yes | Red Hat erratum at revision 2 |
+| Publication with revisions printed separately from its number | Yes | NIST SP 800-53 at Revision 5: `sp#800-53@rev5` |
 | Content that gets updated in place | Yes | Wiki-style entries with edit history |
 | Version already baked into the ID | No | arXiv `2303.08774v2` — the `v2` is part of the arXiv ID itself |
 | Source already versions as a whole | No | OWASP Top 10 `@2021` — use source version instead |
@@ -908,6 +909,8 @@ secid:advisory/github.com/advisories/ghsa#GHSA-cxpw-2g23-2vgw@a1b2c3d    # GHSA 
 secid:advisory/redhat.com/errata#RHSA-2026:3102@rev2                       # Erratum at revision 2
 secid:control/cloudsecurityalliance.org/ccm@4.0#IAM-12@draft               # Control at draft stage (both source and item version)
 ```
+
+**Write the version as the source does,** in lowercase, without spaces or abbreviation dots: `Rev. 5` is `@rev5`. Dots inside a version number stay (`@4.0`). See [DECISIONS.md ADR-018](DECISIONS.md).
 
 #### How Parsing Works
 

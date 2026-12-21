@@ -1139,3 +1139,59 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **Remove the older `fips-*` sources.** Rejected: SecIDs already cited would stop resolving.
 
 **Not decided here:** whether SP 800-53 and the rest of the SP series move to the same form.
+
+---
+
+## ADR-018: Versions are written as the source writes them, without spaces or abbreviation dots (`@rev5`) (#598)
+
+**Date:** 2026-12-21
+**Status:** Decided by Kurt (2026-12-21): a version follows the source as closely as possible, and `Rev. 5` is written `@rev5`, without the dot. The detailed rules and the comparison below are the AI's. Answers what the numbered-series entry (#593) left open for the SP series.
+
+**Context:** Registering the NIST SP and IR series raised two questions. Does a revision belong in the number (`800-53r5`) or in the version (`800-53@rev5`)? And how is it spelled, when NIST prints `SP 800-53 Rev. 5` on the cover, uses `800-53r5` in its DOI, and SecID already serves `control/nist.gov/800-53@rev5#AC-2`?
+
+**Decisions:**
+1. **A revision that the source prints separately from the number is a version,** and follows `@`: `secid:reference/nist.gov/sp#800-53@rev5`, `sp#800-57pt1@rev5`.
+2. **An edition that is part of the number stays in the number:** `sp#800-63-4`, `fips#140-3`. SPEC section 5.1b already says this for arXiv.
+3. **Spelling: the source's own word and number.** The word is lowercase, with no space and no abbreviation dot: `Rev. 5` is `rev5`. Where the source has its own short form of a longer word, use that: NIST's `Version 2` is `ver2`. A letter is lowercase too: `Revision A` is `reva`.
+4. **A dot inside a version number stays,** because it carries meaning: `ccm@4.0`, `csf@2.0`.
+5. **The forms the source prints also resolve,** and lead to the same place: `800-53@Rev. 5`, `800-53@Rev.5`, `SP 800-53 Rev. 5`, `800-53r5`.
+6. **Without a version, a number means the publication across its revisions,** and links to the latest.
+
+**`@rev5` or `@Rev.5`:**
+
+| | `@rev5` (chosen) | `@Rev.5` |
+|---|---|---|
+| Consistency | Same as the live `800-53@rev5` | One revision would have two spellings in SecID, or a live SecID would have to change |
+| Closeness to the source | One mark and a capital away from the cover | Closer, but still not exact: NIST prints a space too |
+| Meaning | Nothing is lost. The dot marks an abbreviation, and NIST's own id has none | No extra meaning |
+| Typing and guessing | No choice about capital, dot or space | Three small things to get wrong |
+| Reading | No clash with real version dots | `@Rev.5` next to `@4.0` makes the dot mean two things |
+| Cost | A rule to learn: copying the cover exactly gives the accepted form, not the main one | None for someone copying from the cover, apart from the space |
+
+**Other alternatives considered:**
+- **The revision inside the number (`800-53r5`) as the main form.** For: it is NIST's own id and needs no resolver support. Against: it hides the version from tools that read `@`, and differs from how SecID writes versions elsewhere. Kept as an accepted form.
+- **The exact printed form (`@Rev. 5`).** For: nothing to decide. Against: the space has to be encoded in URLs and is easily lost when copied.
+- **The shortest form (`@r5`).** For: short, and it appears in NIST's ids. Against: less recognizable, and not what is live. Kept as an accepted form.
+
+**Consequences:** The resolver does not read item versions in general yet (CloudSecurityAlliance/SecID-Service#85). Until it does, the registry lists each `@` form as an item, so these SecIDs work now and will keep the same meaning later. Published FIPS SecIDs do not change.
+
+---
+
+## ADR-019: Always return something useful, point to newer versions, and no strict mode (SecID-Service#85, SecID-Service#86)
+
+**Date:** 2026-12-21
+**Status:** Decided by Kurt (2026-12-21): return something whenever possible, including a different or a newer version; no strict mode unless a really good reason comes up. The details are the AI's. Builds on PRINCIPLES.md, "helpful over correct" and the four response outcomes.
+
+**Context:** A search for `secid:control/140@1` (FIPS 140-1) returned FIPS 140-3 as `found`, with no sign that the version was different. The fix could have been to return nothing, to return the other version with a warning, or to offer a separate strict mode.
+
+**Decisions:**
+1. **Return something whenever possible.** A different version helps, as long as the answer says it is different. It is `related`, never `found`, and tells the caller to check that it is the version they need.
+2. **Point to newer versions.** Someone who asks for an old version may not know that it was updated. The version asked for comes first, and newer ones follow, labeled.
+3. **Label every result** with its version and whether it is the latest, as data and not only in the message. Drafts are labeled as drafts.
+4. **One search behavior.** No strict or exact mode.
+
+**Alternatives considered:**
+- **Return nothing for an unknown version.** For: no one can mistake the answer. Against: the caller is left with nothing, although we know the document and its other versions.
+- **A strict mode next to the default.** For: a tool that needs an exact match would not have to filter. Against: it has to be discovered, documented and tested, and whoever uses it misses that a newer version exists. The labels already let a tool filter. Adding it later breaks nothing.
+
+**Consequences:** The caller is responsible for checking the version, and the answer has to make that easy. SecID-Service#86 covers searches that do not name a source. SecID-Service#85 covers newer versions, labels and named sources, and is not built yet.
