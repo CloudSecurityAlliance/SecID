@@ -7227,7 +7227,7 @@
             "type": "docs",
             "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-4.pdf",
             "format": "pdf",
-            "note": "SP 800-63-4, the current revision"
+            "note": "SP 800-63-4, the current edition"
           },
           {
             "type": "website",
@@ -8633,7 +8633,7 @@
             "type": "docs",
             "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63A-4.pdf",
             "format": "pdf",
-            "note": "SP 800-63A-4, the current revision"
+            "note": "SP 800-63A-4, the current edition"
           },
           {
             "type": "website",
@@ -9669,7 +9669,7 @@
             "type": "docs",
             "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63B-4.pdf",
             "format": "pdf",
-            "note": "SP 800-63B-4, the current revision"
+            "note": "SP 800-63B-4, the current edition"
           },
           {
             "type": "website",
@@ -10827,7 +10827,7 @@
             "type": "docs",
             "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63C-4.pdf",
             "format": "pdf",
-            "note": "SP 800-63C-4, the current revision"
+            "note": "SP 800-63C-4, the current edition"
           },
           {
             "type": "website",
@@ -14598,30 +14598,1316 @@
       "description": "NIST Secure Software Development Framework",
       "weight": 100,
       "data": {
-        "official_name": "Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities",
+        "official_name": "Secure Software Development Framework (SSDF): Recommendations for Mitigating the Risk of Software Vulnerabilities",
         "common_name": "SSDF",
         "alternate_names": [
-          "NIST SP 800-218"
+          "NIST SP 800-218",
+          "NIST SSDF"
         ],
-        "description": "Core set of high-level secure software development practices, organized into 4 groups (Prepare the Organization, Protect the Software, Produce Well-Secured Software, Respond to Vulnerabilities), meant to be layered onto any existing SDLC. Includes mappings from Executive Order 14028 Section 4e to specific SSDF tasks.",
-        "notes": "Version 1.1 is current. A companion community profile, SP 800-218A, extends SSDF 1.1 to generative AI/dual-use foundation model development. A draft SP 800-218 Rev. 1 (SSDF v1.2) was in public comment as of 2026, not yet final.",
-        "urls": [
-          {
-            "type": "website",
-            "url": "https://csrc.nist.gov/projects/ssdf"
-          },
-          {
-            "type": "document",
-            "url": "https://csrc.nist.gov/pubs/sp/800/218/final"
-          }
-        ],
+        "description": "Core set of high-level secure software development practices and tasks, in 4 groups (Prepare the Organization, Protect the Software, Produce Well-Secured Software, Respond to Vulnerabilities), meant to be added to any software development life cycle.",
+        "notes": "Practices are PO.1, their tasks PO.1.1. Version 1.1 moved PW.3, PW.3.1, PW.3.2, PW.4.3, PW.4.5 and PW.5.2 and does not use those numbers again; here they link to the place that says where each one went. Use @1.0 for the old text (PW.4.5 was only in a draft). Version 1.2 is a draft (SP 800-218 Rev. 1), which adds PO.6 and PS.4.\n\nThe AI profile is its own source, 800-218a: there PW.3 is another practice. The publication as a document is secid:reference/nist.gov/sp#800-218, and version 1.0 is secid:reference/nist.gov/cswp#13.",
+        "version_required": false,
+        "unversioned_behavior": "current_with_history",
         "versions_available": [
           {
-            "version": "1.1"
+            "version": "1.2-ipd",
+            "aliases": [
+              {
+                "label": "1.2",
+                "on_match": "resolve"
+              },
+              {
+                "label": "rev1-ipd",
+                "on_match": "resolve"
+              }
+            ],
+            "release_date": "2025-12-17",
+            "status": "draft",
+            "note": "SP 800-218 Rev. 1. 21 practices, 49 tasks, 6 moved numbers."
+          },
+          {
+            "version": "1.1",
+            "release_date": "2022-02-03",
+            "status": "current",
+            "note": "SP 800-218. 19 practices, 42 tasks, 6 moved numbers."
+          },
+          {
+            "version": "1.0",
+            "release_date": "2020-04-23",
+            "status": "withdrawn",
+            "note": "NIST Cybersecurity White Paper 13. 19 practices, 38 tasks."
           }
         ],
-        "examples": []
-      }
+        "urls": [
+          {
+            "type": "docs",
+            "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+            "format": "pdf",
+            "note": "Version 1.1, the current edition"
+          },
+          {
+            "type": "bulk_data",
+            "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-218/ver1/json/NIST_SP800-218_ver1_catalog.json",
+            "format": "json",
+            "note": "NIST's OSCAL catalog of version 1.1"
+          },
+          {
+            "type": "website",
+            "url": "https://csrc.nist.gov/projects/ssdf",
+            "format": "html",
+            "note": "NIST's page on the SSDF"
+          }
+        ],
+        "examples": [
+          "PO.1.1",
+          "PW.4",
+          "RV"
+        ]
+      },
+      "children": [
+        {
+          "patterns": [
+            "^(?:PO|PS|PW|RV)$"
+          ],
+          "description": "Group of practices, version 1.1 (e.g. PO)",
+          "weight": 100,
+          "data": {
+            "type": "group",
+            "lookup_table": {
+              "PO": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=14",
+              "PS": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=18",
+              "PW": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=20",
+              "RV": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=25"
+            },
+            "known_values": {
+              "PO": "Prepare the Organization",
+              "PS": "Protect the Software",
+              "PW": "Produce Well-Secured Software",
+              "RV": "Respond to Vulnerabilities"
+            },
+            "examples": [
+              {
+                "input": "PO",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=14"
+              },
+              {
+                "input": "RV",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=25"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^(?:PO\\.(?:1|2|3|4|5)|PS\\.(?:1|2|3)|PW\\.(?:1|2|4|5|6|7|8|9)|RV\\.(?:1|2|3))$"
+          ],
+          "description": "Practice, version 1.1 (e.g. PO.1)",
+          "weight": 100,
+          "data": {
+            "type": "practice",
+            "lookup_table": {
+              "PO.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=14",
+              "PO.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=15",
+              "PO.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=16",
+              "PO.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=17",
+              "PO.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=17",
+              "PS.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=18",
+              "PS.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=19",
+              "PS.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=19",
+              "PW.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=20",
+              "PW.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+              "PW.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+              "PW.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=22",
+              "PW.6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=23",
+              "PW.7": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=23",
+              "PW.8": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=24",
+              "PW.9": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=25",
+              "RV.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=25",
+              "RV.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=26",
+              "RV.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=27"
+            },
+            "known_values": {
+              "PO.1": "Define Security Requirements for Software Development",
+              "PO.2": "Implement Roles and Responsibilities",
+              "PO.3": "Implement Supporting Toolchains",
+              "PO.4": "Define and Use Criteria for Software Security Checks",
+              "PO.5": "Implement and Maintain Secure Environments for Software Development",
+              "PS.1": "Protect All Forms of Code from Unauthorized Access and Tampering",
+              "PS.2": "Provide a Mechanism for Verifying Software Release Integrity",
+              "PS.3": "Archive and Protect Each Software Release",
+              "PW.1": "Design Software to Meet Security Requirements and Mitigate Security Risks",
+              "PW.2": "Review the Software Design to Verify Compliance with Security Requirements and Risk Information",
+              "PW.4": "Reuse Existing, Well-Secured Software When Feasible Instead of Duplicating Functionality",
+              "PW.5": "Create Source Code by Adhering to Secure Coding Practices",
+              "PW.6": "Configure the Compilation, Interpreter, and Build Processes to Improve Executable Security",
+              "PW.7": "Review and/or Analyze Human-Readable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements",
+              "PW.8": "Test Executable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements",
+              "PW.9": "Configure Software to Have Secure Settings by Default",
+              "RV.1": "Identify and Confirm Vulnerabilities on an Ongoing Basis",
+              "RV.2": "Assess, Prioritize, and Remediate Vulnerabilities",
+              "RV.3": "Analyze Vulnerabilities to Identify Their Root Causes"
+            },
+            "examples": [
+              {
+                "input": "PO.1",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=14"
+              },
+              {
+                "input": "RV.3",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=27"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^(?:PO\\.(?:1\\.(?:1|2|3)|2\\.(?:1|2|3)|3\\.(?:1|2|3)|4\\.(?:1|2)|5\\.(?:1|2))|PS\\.(?:1\\.1|2\\.1|3\\.(?:1|2))|PW\\.(?:1\\.(?:1|2|3)|2\\.1|4\\.(?:1|2|4)|5\\.1|6\\.(?:1|2)|7\\.(?:1|2)|8\\.(?:1|2)|9\\.(?:1|2))|RV\\.(?:1\\.(?:1|2|3)|2\\.(?:1|2)|3\\.(?:1|2|3|4)))$"
+          ],
+          "description": "Task, version 1.1 (e.g. PO.1.1)",
+          "weight": 100,
+          "data": {
+            "type": "task",
+            "lookup_table": {
+              "PO.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=14",
+              "PO.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=14",
+              "PO.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=14",
+              "PO.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=15",
+              "PO.2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=15",
+              "PO.2.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=16",
+              "PO.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=16",
+              "PO.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=16",
+              "PO.3.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=16",
+              "PO.4.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=17",
+              "PO.4.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=17",
+              "PO.5.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=17",
+              "PO.5.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=18",
+              "PS.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=18",
+              "PS.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=19",
+              "PS.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=19",
+              "PS.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=19",
+              "PW.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=20",
+              "PW.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=20",
+              "PW.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=20",
+              "PW.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+              "PW.4.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+              "PW.4.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+              "PW.4.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=22",
+              "PW.5.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=22",
+              "PW.6.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=23",
+              "PW.6.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=23",
+              "PW.7.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=23",
+              "PW.7.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=23",
+              "PW.8.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=24",
+              "PW.8.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=24",
+              "PW.9.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=25",
+              "PW.9.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=25",
+              "RV.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=25",
+              "RV.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=25",
+              "RV.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=26",
+              "RV.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=26",
+              "RV.2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=27",
+              "RV.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=27",
+              "RV.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=27",
+              "RV.3.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=27",
+              "RV.3.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=27"
+            },
+            "examples": [
+              {
+                "input": "PO.1.1",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=14"
+              },
+              {
+                "input": "RV.3.4",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=27"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^PW\\.(?:3(?:\\.(?:1|2))?|4\\.(?:3|5)|5\\.2)$"
+          ],
+          "description": "Number that is no longer used, and where it moved, version 1.1 (e.g. PW.3)",
+          "weight": 100,
+          "data": {
+            "type": "moved",
+            "lookup_table": {
+              "PW.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+              "PW.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+              "PW.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+              "PW.4.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+              "PW.4.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=22",
+              "PW.5.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=22"
+            },
+            "known_values": {
+              "PW.3": "Verify Third-Party Software Complies with Security Requirements: Moved to PW.4",
+              "PW.3.1": "Moved to PO.1.3",
+              "PW.3.2": "Moved to PW.4.4",
+              "PW.4.3": "Moved to PW.1.3",
+              "PW.4.5": "Moved to PW.4.1 and PW.4.4",
+              "PW.5.2": "Moved to PW.5.1 as example"
+            },
+            "examples": [
+              {
+                "input": "PW.3",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21"
+              },
+              {
+                "input": "PW.5.2",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=22"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^(?:PO\\.6|PS\\.4)$"
+          ],
+          "description": "Practice, version 1.2, initial public draft (e.g. PO.6)",
+          "weight": 100,
+          "data": {
+            "type": "practice",
+            "lookup_table": {
+              "PO.6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=28",
+              "PS.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=30"
+            },
+            "known_values": {
+              "PO.6": "Define and Implement a Continuous Process Improvement Plan",
+              "PS.4": "Ensure Software Updates Are Robust and Reliable"
+            },
+            "examples": [
+              {
+                "input": "PO.6",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=28"
+              },
+              {
+                "input": "PS.4",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=30"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^(?:PO\\.6\\.(?:1|2|3)|PS\\.4\\.(?:1|2|3|4))$"
+          ],
+          "description": "Task, version 1.2, initial public draft (e.g. PO.6.1)",
+          "weight": 100,
+          "data": {
+            "type": "task",
+            "lookup_table": {
+              "PO.6.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=28",
+              "PO.6.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=28",
+              "PO.6.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=28",
+              "PS.4.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=30",
+              "PS.4.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=31",
+              "PS.4.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=31",
+              "PS.4.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=31"
+            },
+            "examples": [
+              {
+                "input": "PO.6.1",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=28"
+              },
+              {
+                "input": "PS.4.4",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=31"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^1\\.1$"
+          ],
+          "description": "SSDF version 1.1",
+          "weight": 100,
+          "data": {
+            "type": "version",
+            "official_name": "NIST SSDF version 1.1",
+            "note": "SP 800-218. 19 practices, 42 tasks, 6 moved numbers.",
+            "urls": [
+              {
+                "type": "docs",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+                "format": "pdf"
+              }
+            ]
+          },
+          "children": [
+            {
+              "patterns": [
+                "^(?:PO|PS|PW|RV)$"
+              ],
+              "description": "Group of practices, version 1.1 (e.g. PO)",
+              "weight": 100,
+              "data": {
+                "type": "group",
+                "lookup_table": {
+                  "PO": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=14",
+                  "PS": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=18",
+                  "PW": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=20",
+                  "RV": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=25"
+                },
+                "known_values": {
+                  "PO": "Prepare the Organization",
+                  "PS": "Protect the Software",
+                  "PW": "Produce Well-Secured Software",
+                  "RV": "Respond to Vulnerabilities"
+                },
+                "examples": [
+                  {
+                    "input": "PO",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=14",
+                    "version": "1.1"
+                  },
+                  {
+                    "input": "RV",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=25",
+                    "version": "1.1"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^(?:PO\\.(?:1|2|3|4|5)|PS\\.(?:1|2|3)|PW\\.(?:1|2|4|5|6|7|8|9)|RV\\.(?:1|2|3))$"
+              ],
+              "description": "Practice, version 1.1 (e.g. PO.1)",
+              "weight": 100,
+              "data": {
+                "type": "practice",
+                "lookup_table": {
+                  "PO.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=14",
+                  "PO.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=15",
+                  "PO.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=16",
+                  "PO.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=17",
+                  "PO.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=17",
+                  "PS.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=18",
+                  "PS.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=19",
+                  "PS.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=19",
+                  "PW.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=20",
+                  "PW.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+                  "PW.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+                  "PW.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=22",
+                  "PW.6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=23",
+                  "PW.7": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=23",
+                  "PW.8": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=24",
+                  "PW.9": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=25",
+                  "RV.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=25",
+                  "RV.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=26",
+                  "RV.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=27"
+                },
+                "known_values": {
+                  "PO.1": "Define Security Requirements for Software Development",
+                  "PO.2": "Implement Roles and Responsibilities",
+                  "PO.3": "Implement Supporting Toolchains",
+                  "PO.4": "Define and Use Criteria for Software Security Checks",
+                  "PO.5": "Implement and Maintain Secure Environments for Software Development",
+                  "PS.1": "Protect All Forms of Code from Unauthorized Access and Tampering",
+                  "PS.2": "Provide a Mechanism for Verifying Software Release Integrity",
+                  "PS.3": "Archive and Protect Each Software Release",
+                  "PW.1": "Design Software to Meet Security Requirements and Mitigate Security Risks",
+                  "PW.2": "Review the Software Design to Verify Compliance with Security Requirements and Risk Information",
+                  "PW.4": "Reuse Existing, Well-Secured Software When Feasible Instead of Duplicating Functionality",
+                  "PW.5": "Create Source Code by Adhering to Secure Coding Practices",
+                  "PW.6": "Configure the Compilation, Interpreter, and Build Processes to Improve Executable Security",
+                  "PW.7": "Review and/or Analyze Human-Readable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements",
+                  "PW.8": "Test Executable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements",
+                  "PW.9": "Configure Software to Have Secure Settings by Default",
+                  "RV.1": "Identify and Confirm Vulnerabilities on an Ongoing Basis",
+                  "RV.2": "Assess, Prioritize, and Remediate Vulnerabilities",
+                  "RV.3": "Analyze Vulnerabilities to Identify Their Root Causes"
+                },
+                "examples": [
+                  {
+                    "input": "PO.1",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=14",
+                    "version": "1.1"
+                  },
+                  {
+                    "input": "RV.3",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=27",
+                    "version": "1.1"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^(?:PO\\.(?:1\\.(?:1|2|3)|2\\.(?:1|2|3)|3\\.(?:1|2|3)|4\\.(?:1|2)|5\\.(?:1|2))|PS\\.(?:1\\.1|2\\.1|3\\.(?:1|2))|PW\\.(?:1\\.(?:1|2|3)|2\\.1|4\\.(?:1|2|4)|5\\.1|6\\.(?:1|2)|7\\.(?:1|2)|8\\.(?:1|2)|9\\.(?:1|2))|RV\\.(?:1\\.(?:1|2|3)|2\\.(?:1|2)|3\\.(?:1|2|3|4)))$"
+              ],
+              "description": "Task, version 1.1 (e.g. PO.1.1)",
+              "weight": 100,
+              "data": {
+                "type": "task",
+                "lookup_table": {
+                  "PO.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=14",
+                  "PO.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=14",
+                  "PO.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=14",
+                  "PO.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=15",
+                  "PO.2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=15",
+                  "PO.2.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=16",
+                  "PO.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=16",
+                  "PO.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=16",
+                  "PO.3.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=16",
+                  "PO.4.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=17",
+                  "PO.4.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=17",
+                  "PO.5.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=17",
+                  "PO.5.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=18",
+                  "PS.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=18",
+                  "PS.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=19",
+                  "PS.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=19",
+                  "PS.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=19",
+                  "PW.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=20",
+                  "PW.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=20",
+                  "PW.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=20",
+                  "PW.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+                  "PW.4.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+                  "PW.4.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+                  "PW.4.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=22",
+                  "PW.5.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=22",
+                  "PW.6.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=23",
+                  "PW.6.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=23",
+                  "PW.7.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=23",
+                  "PW.7.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=23",
+                  "PW.8.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=24",
+                  "PW.8.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=24",
+                  "PW.9.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=25",
+                  "PW.9.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=25",
+                  "RV.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=25",
+                  "RV.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=25",
+                  "RV.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=26",
+                  "RV.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=26",
+                  "RV.2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=27",
+                  "RV.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=27",
+                  "RV.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=27",
+                  "RV.3.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=27",
+                  "RV.3.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=27"
+                },
+                "examples": [
+                  {
+                    "input": "PO.1.1",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=14",
+                    "version": "1.1"
+                  },
+                  {
+                    "input": "RV.3.4",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=27",
+                    "version": "1.1"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^PW\\.(?:3(?:\\.(?:1|2))?|4\\.(?:3|5)|5\\.2)$"
+              ],
+              "description": "Number that is no longer used, and where it moved, version 1.1 (e.g. PW.3)",
+              "weight": 100,
+              "data": {
+                "type": "moved",
+                "lookup_table": {
+                  "PW.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+                  "PW.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+                  "PW.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+                  "PW.4.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+                  "PW.4.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=22",
+                  "PW.5.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=22"
+                },
+                "known_values": {
+                  "PW.3": "Verify Third-Party Software Complies with Security Requirements: Moved to PW.4",
+                  "PW.3.1": "Moved to PO.1.3",
+                  "PW.3.2": "Moved to PW.4.4",
+                  "PW.4.3": "Moved to PW.1.3",
+                  "PW.4.5": "Moved to PW.4.1 and PW.4.4",
+                  "PW.5.2": "Moved to PW.5.1 as example"
+                },
+                "examples": [
+                  {
+                    "input": "PW.3",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=21",
+                    "version": "1.1"
+                  },
+                  {
+                    "input": "PW.5.2",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=22",
+                    "version": "1.1"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "patterns": [
+            "^1\\.0$"
+          ],
+          "description": "SSDF version 1.0",
+          "weight": 100,
+          "data": {
+            "type": "version",
+            "official_name": "NIST SSDF version 1.0",
+            "note": "NIST Cybersecurity White Paper 13. 19 practices, 38 tasks.",
+            "urls": [
+              {
+                "type": "docs",
+                "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf",
+                "format": "pdf"
+              }
+            ]
+          },
+          "children": [
+            {
+              "patterns": [
+                "^(?:PO|PS|PW|RV)$"
+              ],
+              "description": "Group of practices, version 1.0 (e.g. PO)",
+              "weight": 100,
+              "data": {
+                "type": "group",
+                "lookup_table": {
+                  "PO": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=10",
+                  "PS": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=14",
+                  "PW": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=15",
+                  "RV": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=23"
+                },
+                "known_values": {
+                  "PO": "Prepare the Organization",
+                  "PS": "Protect the Software",
+                  "PW": "Produce Well-Secured Software",
+                  "RV": "Respond to Vulnerabilities"
+                },
+                "examples": [
+                  {
+                    "input": "PO",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=10",
+                    "version": "1.0"
+                  },
+                  {
+                    "input": "RV",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=23",
+                    "version": "1.0"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^(?:PO\\.(?:1|2|3|4)|PS\\.(?:1|2|3)|PW\\.(?:1|2|3|4|5|6|7|8|9)|RV\\.(?:1|2|3))$"
+              ],
+              "description": "Practice, version 1.0 (e.g. PO.1)",
+              "weight": 100,
+              "data": {
+                "type": "practice",
+                "lookup_table": {
+                  "PO.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=10",
+                  "PO.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=11",
+                  "PO.3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=12",
+                  "PO.4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=13",
+                  "PS.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=14",
+                  "PS.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=14",
+                  "PS.3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=14",
+                  "PW.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=15",
+                  "PW.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=16",
+                  "PW.3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=16",
+                  "PW.4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=17",
+                  "PW.5": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=18",
+                  "PW.6": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=19",
+                  "PW.7": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=20",
+                  "PW.8": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=21",
+                  "PW.9": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=22",
+                  "RV.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=23",
+                  "RV.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=24",
+                  "RV.3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=24"
+                },
+                "known_values": {
+                  "PO.1": "Define Security Requirements for Software Development",
+                  "PO.2": "Implement Roles and Responsibilities",
+                  "PO.3": "Implement a Supporting Toolchain",
+                  "PO.4": "Define Criteria for Software Security Checks",
+                  "PS.1": "Protect All Forms of Code from Unauthorized Access and Tampering",
+                  "PS.2": "Provide a Mechanism for Verifying Software Release Integrity",
+                  "PS.3": "Archive and Protect Each Software Release",
+                  "PW.1": "Design Software to Meet Security Requirements and Mitigate Security Risks",
+                  "PW.2": "Review the Software Design to Verify Compliance with Security Requirements and Risk Information",
+                  "PW.3": "Verify Third-Party Software Complies with Security Requirements",
+                  "PW.4": "Reuse Existing, Well-Secured Software When Feasible Instead of Duplicating Functionality",
+                  "PW.5": "Create Source Code Adhering to Secure Coding Practices",
+                  "PW.6": "Configure the Compilation and Build Processes to Improve Executable Security",
+                  "PW.7": "Review and/or Analyze Human-Readable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements",
+                  "PW.8": "Test Executable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements",
+                  "PW.9": "Configure the Software to Have Secure Settings by Default",
+                  "RV.1": "Identify and Confirm Vulnerabilities on an Ongoing Basis",
+                  "RV.2": "Assess, Prioritize, and Remediate Vulnerabilities",
+                  "RV.3": "Analyze Vulnerabilities to Identify Their Root Causes"
+                },
+                "examples": [
+                  {
+                    "input": "PO.1",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=10",
+                    "version": "1.0"
+                  },
+                  {
+                    "input": "RV.3",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=24",
+                    "version": "1.0"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^(?:PO\\.(?:1\\.1|2\\.(?:1|2|3)|3\\.(?:1|2|3)|4\\.(?:1|2))|PS\\.(?:1\\.1|2\\.1|3\\.1)|PW\\.(?:1\\.1|2\\.1|3\\.(?:1|2)|4\\.(?:1|2|3)|5\\.(?:1|2)|6\\.(?:1|2)|7\\.(?:1|2)|8\\.(?:1|2)|9\\.(?:1|2))|RV\\.(?:1\\.(?:1|2|3)|2\\.(?:1|2)|3\\.(?:1|2|3|4)))$"
+              ],
+              "description": "Task, version 1.0 (e.g. PO.1.1)",
+              "weight": 100,
+              "data": {
+                "type": "task",
+                "lookup_table": {
+                  "PO.1.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=10",
+                  "PO.2.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=11",
+                  "PO.2.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=11",
+                  "PO.2.3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=12",
+                  "PO.3.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=12",
+                  "PO.3.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=12",
+                  "PO.3.3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=12",
+                  "PO.4.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=13",
+                  "PO.4.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=13",
+                  "PS.1.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=14",
+                  "PS.2.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=14",
+                  "PS.3.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=14",
+                  "PW.1.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=15",
+                  "PW.2.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=16",
+                  "PW.3.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=16",
+                  "PW.3.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=17",
+                  "PW.4.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=17",
+                  "PW.4.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=18",
+                  "PW.4.3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=18",
+                  "PW.5.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=18",
+                  "PW.5.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=18",
+                  "PW.6.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=19",
+                  "PW.6.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=19",
+                  "PW.7.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=20",
+                  "PW.7.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=20",
+                  "PW.8.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=21",
+                  "PW.8.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=21",
+                  "PW.9.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=22",
+                  "PW.9.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=22",
+                  "RV.1.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=23",
+                  "RV.1.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=23",
+                  "RV.1.3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=23",
+                  "RV.2.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=24",
+                  "RV.2.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=24",
+                  "RV.3.1": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=24",
+                  "RV.3.2": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=24",
+                  "RV.3.3": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=25",
+                  "RV.3.4": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=25"
+                },
+                "examples": [
+                  {
+                    "input": "PO.1.1",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=10",
+                    "version": "1.0"
+                  },
+                  {
+                    "input": "RV.3.4",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04232020.pdf#page=25",
+                    "version": "1.0"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "patterns": [
+            "^1\\.2-ipd$",
+            "^1\\.2$",
+            "^rev1-ipd$"
+          ],
+          "description": "SSDF version 1.2, initial public draft",
+          "weight": 100,
+          "data": {
+            "type": "version",
+            "official_name": "NIST SSDF version 1.2, initial public draft",
+            "note": "SP 800-218 Rev. 1. 21 practices, 49 tasks, 6 moved numbers.",
+            "urls": [
+              {
+                "type": "docs",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf",
+                "format": "pdf"
+              }
+            ]
+          },
+          "children": [
+            {
+              "patterns": [
+                "^(?:PO|PS|PW|RV)$"
+              ],
+              "description": "Group of practices, version 1.2, initial public draft (e.g. PO)",
+              "weight": 100,
+              "data": {
+                "type": "group",
+                "lookup_table": {
+                  "PO": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=17",
+                  "PS": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=29",
+                  "PW": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=32",
+                  "RV": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=44"
+                },
+                "known_values": {
+                  "PO": "Prepare the Organization",
+                  "PS": "Protect the Software",
+                  "PW": "Produce Well-Secured Software",
+                  "RV": "Respond to Vulnerabilities"
+                },
+                "examples": [
+                  {
+                    "input": "PO",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=17",
+                    "version": "1.2-ipd"
+                  },
+                  {
+                    "input": "RV",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=44",
+                    "version": "1.2-ipd"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^(?:PO\\.(?:1|2|3|4|5|6)|PS\\.(?:1|2|3|4)|PW\\.(?:1|2|4|5|6|7|8|9)|RV\\.(?:1|2|3))$"
+              ],
+              "description": "Practice, version 1.2, initial public draft (e.g. PO.1)",
+              "weight": 100,
+              "data": {
+                "type": "practice",
+                "lookup_table": {
+                  "PO.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=17",
+                  "PO.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=20",
+                  "PO.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=22",
+                  "PO.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=24",
+                  "PO.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=25",
+                  "PO.6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=28",
+                  "PS.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=29",
+                  "PS.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=29",
+                  "PS.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=30",
+                  "PS.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=30",
+                  "PW.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=32",
+                  "PW.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=34",
+                  "PW.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=34",
+                  "PW.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=37",
+                  "PW.6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=39",
+                  "PW.7": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=40",
+                  "PW.8": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=41",
+                  "PW.9": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=43",
+                  "RV.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=44",
+                  "RV.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=45",
+                  "RV.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=46"
+                },
+                "known_values": {
+                  "PO.1": "Define Security Requirements for Software Development",
+                  "PO.2": "Implement Roles and Responsibilities",
+                  "PO.3": "Implement Supporting Toolchains",
+                  "PO.4": "Define and Use Criteria for Software Security Checks",
+                  "PO.5": "Implement and Maintain Secure Environments for Software Development",
+                  "PO.6": "Define and Implement a Continuous Process Improvement Plan",
+                  "PS.1": "Protect All Forms of Code from Unauthorized Access and Tampering",
+                  "PS.2": "Provide a Mechanism for Verifying Software Release Integrity",
+                  "PS.3": "Archive and Protect Each Software Release",
+                  "PS.4": "Ensure Software Updates Are Robust and Reliable",
+                  "PW.1": "Design Software to Meet Security Requirements and Mitigate Security Risks",
+                  "PW.2": "Review the Software Design to Verify Compliance with Security Requirements and Risk Information",
+                  "PW.4": "Reuse Existing, Well-Secured Software When Feasible Instead of Duplicating Functionality",
+                  "PW.5": "Create Source Code by Adhering to Secure Coding Practices",
+                  "PW.6": "Configure the Compilation, Interpreter, and Build Processes to Improve Executable Security",
+                  "PW.7": "Review and/or Analyze Human-Readable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements",
+                  "PW.8": "Test Executable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements",
+                  "PW.9": "Configure Software to Have Secure Settings by Default",
+                  "RV.1": "Identify and Confirm Vulnerabilities on an Ongoing Basis",
+                  "RV.2": "Assess, Prioritize, and Remediate Vulnerabilities",
+                  "RV.3": "Analyze Vulnerabilities to Identify Their Root Causes"
+                },
+                "examples": [
+                  {
+                    "input": "PO.1",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=17",
+                    "version": "1.2-ipd"
+                  },
+                  {
+                    "input": "RV.3",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=46",
+                    "version": "1.2-ipd"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^(?:PO\\.(?:1\\.(?:1|2|3)|2\\.(?:1|2|3)|3\\.(?:1|2|3)|4\\.(?:1|2)|5\\.(?:1|2)|6\\.(?:1|2|3))|PS\\.(?:1\\.1|2\\.1|3\\.(?:1|2)|4\\.(?:1|2|3|4))|PW\\.(?:1\\.(?:1|2|3)|2\\.1|4\\.(?:1|2|4)|5\\.1|6\\.(?:1|2)|7\\.(?:1|2)|8\\.(?:1|2)|9\\.(?:1|2))|RV\\.(?:1\\.(?:1|2|3)|2\\.(?:1|2)|3\\.(?:1|2|3|4)))$"
+              ],
+              "description": "Task, version 1.2, initial public draft (e.g. PO.1.1)",
+              "weight": 100,
+              "data": {
+                "type": "task",
+                "lookup_table": {
+                  "PO.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=17",
+                  "PO.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=17",
+                  "PO.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=19",
+                  "PO.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=20",
+                  "PO.2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=21",
+                  "PO.2.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=21",
+                  "PO.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=22",
+                  "PO.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=23",
+                  "PO.3.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=23",
+                  "PO.4.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=24",
+                  "PO.4.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=25",
+                  "PO.5.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=25",
+                  "PO.5.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=27",
+                  "PO.6.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=28",
+                  "PO.6.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=28",
+                  "PO.6.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=28",
+                  "PS.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=29",
+                  "PS.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=29",
+                  "PS.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=30",
+                  "PS.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=30",
+                  "PS.4.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=30",
+                  "PS.4.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=31",
+                  "PS.4.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=31",
+                  "PS.4.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=31",
+                  "PW.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=32",
+                  "PW.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=33",
+                  "PW.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=33",
+                  "PW.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=34",
+                  "PW.4.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=34",
+                  "PW.4.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=35",
+                  "PW.4.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=37",
+                  "PW.5.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=37",
+                  "PW.6.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=39",
+                  "PW.6.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=39",
+                  "PW.7.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=40",
+                  "PW.7.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=40",
+                  "PW.8.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=41",
+                  "PW.8.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=41",
+                  "PW.9.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=43",
+                  "PW.9.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=43",
+                  "RV.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=44",
+                  "RV.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=44",
+                  "RV.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=44",
+                  "RV.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=45",
+                  "RV.2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=46",
+                  "RV.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=46",
+                  "RV.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=47",
+                  "RV.3.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=47",
+                  "RV.3.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=47"
+                },
+                "examples": [
+                  {
+                    "input": "PO.1.1",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=17",
+                    "version": "1.2-ipd"
+                  },
+                  {
+                    "input": "RV.3.4",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=47",
+                    "version": "1.2-ipd"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "^PW\\.(?:3(?:\\.(?:1|2))?|4\\.(?:3|5)|5\\.2)$"
+              ],
+              "description": "Number that is no longer used, and where it moved, version 1.2, initial public draft (e.g. PW.3)",
+              "weight": 100,
+              "data": {
+                "type": "moved",
+                "lookup_table": {
+                  "PW.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=34",
+                  "PW.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=34",
+                  "PW.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=34",
+                  "PW.4.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=36",
+                  "PW.4.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=37",
+                  "PW.5.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=39"
+                },
+                "known_values": {
+                  "PW.3": "Verify Third-Party Software Complies with Security Requirements: Moved to PW.4",
+                  "PW.3.1": "Moved to PO.1.3",
+                  "PW.3.2": "Moved to PW.4.4",
+                  "PW.4.3": "Moved to PW.1.3",
+                  "PW.4.5": "Moved to PW.4.1 and PW.4.4",
+                  "PW.5.2": "Moved to PW.5.1 as example"
+                },
+                "examples": [
+                  {
+                    "input": "PW.3",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=34",
+                    "version": "1.2-ipd"
+                  },
+                  {
+                    "input": "PW.5.2",
+                    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218r1.ipd.pdf#page=39",
+                    "version": "1.2-ipd"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patterns": [
+        "(?i)^800-218a$"
+      ],
+      "description": "NIST SP 800-218A Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile",
+      "weight": 100,
+      "data": {
+        "official_name": "NIST Special Publication 800-218A: Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile",
+        "common_name": "SP 800-218A",
+        "alternate_names": [
+          "NIST 800-218A",
+          "NIST SP 800-218A",
+          "SSDF AI profile"
+        ],
+        "description": "The practices and tasks of SSDF 1.1 for developing AI models, with new and changed ones, and with recommendations, considerations and notes for each task.",
+        "notes": "Tasks are PO.1.2, and PO.1.2.R1 is the first recommendation (R), consideration (C) or note (N) for that task. PW.3, PO.5.3, PS.1.2 and PS.1.3 are not in SSDF 1.1, and PW.3 here is not the PW.3 of SSDF 1.0.\n\nThe publication as a document is secid:reference/nist.gov/sp#800-218A.",
+        "urls": [
+          {
+            "type": "docs",
+            "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf",
+            "format": "pdf",
+            "note": "The 2024 edition"
+          }
+        ],
+        "examples": [
+          "PO.1.2.R1",
+          "PW.3",
+          "PO.5.3"
+        ]
+      },
+      "children": [
+        {
+          "patterns": [
+            "^(?:PO|PS|PW|RV)$"
+          ],
+          "description": "Group of practices, the 2024 edition (e.g. PO)",
+          "weight": 100,
+          "data": {
+            "type": "group",
+            "lookup_table": {
+              "PO": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16",
+              "PS": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=19",
+              "PW": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=21",
+              "RV": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=25"
+            },
+            "known_values": {
+              "PO": "Prepare the Organization",
+              "PS": "Protect the Software",
+              "PW": "Produce Well-Secured Software",
+              "RV": "Respond to Vulnerabilities"
+            },
+            "examples": [
+              {
+                "input": "PO",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16"
+              },
+              {
+                "input": "RV",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=25"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^(?:PO\\.(?:1|2|3|4|5)|PS\\.(?:1|2|3)|PW\\.(?:1|2|3|4|5|6|7|8|9)|RV\\.(?:1|2|3))$"
+          ],
+          "description": "Practice, the 2024 edition (e.g. PO.1)",
+          "weight": 100,
+          "data": {
+            "type": "practice",
+            "lookup_table": {
+              "PO.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16",
+              "PO.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=17",
+              "PO.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=17",
+              "PO.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=18",
+              "PO.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=18",
+              "PS.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=19",
+              "PS.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PW.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=21",
+              "PW.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=22",
+              "PW.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=22",
+              "PW.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=23",
+              "PW.5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.7": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.8": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=25",
+              "PW.9": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=25",
+              "RV.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=25",
+              "RV.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=26",
+              "RV.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=27"
+            },
+            "known_values": {
+              "PO.1": "Define Security Requirements for Software Development",
+              "PO.2": "Implement Roles and Responsibilities",
+              "PO.3": "Implement Supporting Toolchains",
+              "PO.4": "Define and Use Criteria for Software Security Checks",
+              "PO.5": "Implement and Maintain Secure Environments for Software Development",
+              "PS.1": "Protect All Forms of Code and Data from Unauthorized Access and Tampering",
+              "PS.2": "Provide a Mechanism for Verifying Software Release Integrity",
+              "PS.3": "Archive and Protect Each Software Release",
+              "PW.1": "Design Software to Meet Security Requirements and Mitigate Security Risks",
+              "PW.2": "Review the Software Design to Verify Compliance with Security Requirements and Risk Information",
+              "PW.3": "Confirm the Integrity of Training, Testing, Fine-Tuning, and Aligning Data Before Use",
+              "PW.4": "Reuse Existing, Well-Secured Software When Feasible Instead of Duplicating Functionality",
+              "PW.5": "Create Source Code by Adhering to Secure Coding Practices",
+              "PW.6": "Configure the Compilation, Interpreter, and Build Processes to Improve Executable Security",
+              "PW.7": "Review and/or Analyze Human-Readable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements",
+              "PW.8": "Test Executable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements",
+              "PW.9": "Configure Software to Have Secure Settings by Default",
+              "RV.1": "Identify and Confirm Vulnerabilities on an Ongoing Basis",
+              "RV.2": "Assess, Prioritize, and Remediate Vulnerabilities",
+              "RV.3": "Analyze Vulnerabilities to Identify Their Root Causes"
+            },
+            "examples": [
+              {
+                "input": "PO.1",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16"
+              },
+              {
+                "input": "RV.3",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=27"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^(?:PO\\.(?:1\\.(?:1|2|3)|2\\.(?:1|2|3)|3\\.(?:1|2|3)|4\\.(?:1|2)|5\\.(?:1|2|3))|PS\\.(?:1\\.(?:1|2|3)|2\\.1|3\\.(?:1|2))|PW\\.(?:1\\.(?:1|2|3)|2\\.1|3\\.(?:1|2|3)|4\\.(?:1|2|4)|5\\.1|6\\.(?:1|2)|7\\.(?:1|2)|8\\.(?:1|2)|9\\.(?:1|2))|RV\\.(?:1\\.(?:1|2|3)|2\\.(?:1|2)|3\\.(?:1|2|3|4)))$"
+          ],
+          "description": "Task, the 2024 edition (e.g. PO.1.1)",
+          "weight": 100,
+          "data": {
+            "type": "task",
+            "lookup_table": {
+              "PO.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16",
+              "PO.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16",
+              "PO.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16",
+              "PO.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=17",
+              "PO.2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=17",
+              "PO.2.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=17",
+              "PO.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=17",
+              "PO.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=17",
+              "PO.3.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=18",
+              "PO.4.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=18",
+              "PO.4.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=18",
+              "PO.5.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=18",
+              "PO.5.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=19",
+              "PO.5.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=19",
+              "PS.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=19",
+              "PS.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=21",
+              "PW.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=21",
+              "PW.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=22",
+              "PW.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=22",
+              "PW.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=22",
+              "PW.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=22",
+              "PW.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=23",
+              "PW.3.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=23",
+              "PW.4.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=23",
+              "PW.4.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=23",
+              "PW.4.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=23",
+              "PW.5.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.6.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.6.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.7.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.7.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.8.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=25",
+              "PW.8.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=25",
+              "PW.9.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=25",
+              "PW.9.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=25",
+              "RV.1.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=25",
+              "RV.1.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=26",
+              "RV.1.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=26",
+              "RV.2.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=26",
+              "RV.2.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=26",
+              "RV.3.1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=27",
+              "RV.3.2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=27",
+              "RV.3.3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=27",
+              "RV.3.4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=27"
+            },
+            "examples": [
+              {
+                "input": "PO.1.1",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16"
+              },
+              {
+                "input": "RV.3.4",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=27"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^(?:PO\\.(?:1\\.(?:1\\.R(?:1|2)|2\\.R1|3\\.R1)|2\\.(?:1\\.R1|2\\.R1|3\\.R1)|3\\.(?:1\\.R1|2\\.R(?:1|2))|4\\.1\\.R1|5\\.(?:1\\.R(?:1|2|3|4|5|6)|3\\.R(?:1|2)))|PS\\.(?:1\\.(?:1\\.R(?:1|2|3|4)|2\\.R1|3\\.R(?:1|2|3|4))|2\\.1\\.R(?:1|2)|3\\.(?:1\\.R(?:1|2|3)|2\\.R(?:1|2)))|PW\\.(?:1\\.1\\.R1|3\\.(?:1\\.R(?:1|2)|3\\.R1)|4\\.4\\.R(?:1|2)|5\\.1\\.R(?:1|2|3)|7\\.(?:1\\.R1|2\\.R1)|8\\.(?:1\\.R1|2\\.R(?:1|2)))|RV\\.(?:1\\.(?:1\\.R(?:1|2|3)|2\\.R(?:1|2|3)|3\\.R(?:1|2))|2\\.2\\.R(?:1|2)))$"
+          ],
+          "description": "Recommendation for a task, the 2024 edition (e.g. PO.1.1.R1)",
+          "weight": 100,
+          "data": {
+            "type": "recommendation",
+            "lookup_table": {
+              "PO.1.1.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16",
+              "PO.1.1.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16",
+              "PO.1.2.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16",
+              "PO.1.3.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16",
+              "PO.2.1.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=17",
+              "PO.2.2.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=17",
+              "PO.2.3.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=17",
+              "PO.3.1.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=17",
+              "PO.3.2.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=17",
+              "PO.3.2.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=17",
+              "PO.4.1.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=18",
+              "PO.5.1.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=18",
+              "PO.5.1.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=18",
+              "PO.5.1.R3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=18",
+              "PO.5.1.R4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=19",
+              "PO.5.1.R5": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=19",
+              "PO.5.1.R6": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=19",
+              "PO.5.3.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=19",
+              "PO.5.3.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=19",
+              "PS.1.1.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=19",
+              "PS.1.1.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=19",
+              "PS.1.1.R3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=19",
+              "PS.1.1.R4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.1.2.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.1.3.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.1.3.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.1.3.R3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.1.3.R4": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.2.1.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.2.1.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.3.1.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.3.1.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=21",
+              "PS.3.1.R3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=21",
+              "PS.3.2.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=21",
+              "PS.3.2.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=21",
+              "PW.1.1.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=21",
+              "PW.3.1.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=22",
+              "PW.3.1.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=23",
+              "PW.3.3.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=23",
+              "PW.4.4.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=23",
+              "PW.4.4.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.5.1.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.5.1.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.5.1.R3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.7.1.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.7.2.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.8.1.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=25",
+              "PW.8.2.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=25",
+              "PW.8.2.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=25",
+              "RV.1.1.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=25",
+              "RV.1.1.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=26",
+              "RV.1.1.R3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=26",
+              "RV.1.2.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=26",
+              "RV.1.2.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=26",
+              "RV.1.2.R3": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=26",
+              "RV.1.3.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=26",
+              "RV.1.3.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=26",
+              "RV.2.2.R1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=26",
+              "RV.2.2.R2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=27"
+            },
+            "examples": [
+              {
+                "input": "PO.1.1.R1",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16"
+              },
+              {
+                "input": "RV.2.2.R2",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=27"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^(?:PO\\.(?:1\\.2\\.C1|4\\.1\\.C1|5\\.1\\.C1)|PS\\.(?:1\\.(?:1\\.C(?:1|2)|2\\.C1)|3\\.2\\.C1)|PW\\.(?:1\\.1\\.C(?:1|2)|3\\.1\\.C1|4\\.1\\.C1|6\\.(?:1\\.C1|2\\.C1)|7\\.1\\.C1|8\\.1\\.C1)|RV\\.2\\.2\\.C1)$"
+          ],
+          "description": "Consideration for a task, the 2024 edition (e.g. PO.1.2.C1)",
+          "weight": 100,
+          "data": {
+            "type": "consideration",
+            "lookup_table": {
+              "PO.1.2.C1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16",
+              "PO.4.1.C1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=18",
+              "PO.5.1.C1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=18",
+              "PS.1.1.C1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.1.1.C2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.1.2.C1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=20",
+              "PS.3.2.C1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=21",
+              "PW.1.1.C1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=22",
+              "PW.1.1.C2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=22",
+              "PW.3.1.C1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=23",
+              "PW.4.1.C1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=23",
+              "PW.6.1.C1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.6.2.C1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.7.1.C1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=24",
+              "PW.8.1.C1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=25",
+              "RV.2.2.C1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=27"
+            },
+            "examples": [
+              {
+                "input": "PO.1.2.C1",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16"
+              },
+              {
+                "input": "RV.2.2.C1",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=27"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^(?:PO\\.(?:1\\.2\\.N1|2\\.1\\.N1|3\\.(?:1\\.N(?:1|2)|3\\.N1))|PS\\.3\\.1\\.N1|PW\\.(?:3\\.2\\.N1|9\\.2\\.N1)|RV\\.(?:1\\.1\\.N1|2\\.1\\.N1|3\\.1\\.N1))$"
+          ],
+          "description": "Note on a task, the 2024 edition (e.g. PO.1.2.N1)",
+          "weight": 100,
+          "data": {
+            "type": "note",
+            "lookup_table": {
+              "PO.1.2.N1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16",
+              "PO.2.1.N1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=17",
+              "PO.3.1.N1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=17",
+              "PO.3.1.N2": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=17",
+              "PO.3.3.N1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=18",
+              "PS.3.1.N1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=21",
+              "PW.3.2.N1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=23",
+              "PW.9.2.N1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=25",
+              "RV.1.1.N1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=26",
+              "RV.2.1.N1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=26",
+              "RV.3.1.N1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=27"
+            },
+            "examples": [
+              {
+                "input": "PO.1.2.N1",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=16"
+              },
+              {
+                "input": "RV.3.1.N1",
+                "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf#page=27"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "tags": {
