@@ -63472,8 +63472,7 @@
     },
     {
       "patterns": [
-        "(?i)^ai-rmf$",
-        "(?i)^si-rmf$"
+        "(?i)^ai-rmf$"
       ],
       "description": "NIST AI Risk Management Framework",
       "weight": 100,
@@ -63482,8 +63481,7 @@
         "common_name": "AI RMF",
         "alternate_names": [
           "NIST AI RMF",
-          "NIST AI 100-1",
-          "SI RMF"
+          "NIST AI 100-1"
         ],
         "description": "Voluntary framework for managing the risks of AI systems, in four functions: Govern, Map, Measure and Manage.",
         "notes": "GOVERN is a function, GOVERN 1 a category and GOVERN 1.1 a subcategory. The space is part of the id; Govern 1.1 and GOVERN-1.1 work too. An id without a version leads to version 1.0.\n\nVersion 2.0 is a draft of December 2026, open for comments until February 8, 2027. NIST renames the framework in it, to Super Intelligence Risk Management Framework (SI RMF). It keeps the numbers of version 1.0 with new names and texts, so cite an item with its version.\n\nVersion 1.0 is NIST AI 100-1, and the draft is SP 2400-101. The generative AI profile with its risks and actions is ai-600-1. NIST's AI RMF Playbook has suggested actions for each subcategory of version 1.0.",
@@ -65161,6 +65159,31 @@
           ]
         }
       ]
+    },
+    {
+      "patterns": [
+        "(?i)^si-rmf$"
+      ],
+      "description": "NIST Super Intelligence Risk Management Framework (draft of AI RMF 2.0)",
+      "weight": 100,
+      "data": {
+        "official_name": "Super Intelligence Risk Management Framework (SI RMF) 2.0, initial public draft",
+        "common_name": "SI RMF",
+        "alternate_names": [
+          "NIST SP 2400-101"
+        ],
+        "description": "The name of the AI Risk Management Framework in the draft of its version 2.0. Its items are under secid:control/nist.gov/ai-rmf@2.0-ipd, for example secid:control/nist.gov/ai-rmf@2.0-ipd#GOVERN 1.1.",
+        "notes": "A draft of December 9, 2026, open for comments until February 8, 2027. The final version is AI RMF 1.0, secid:control/nist.gov/ai-rmf@1.0.",
+        "urls": [
+          {
+            "type": "docs",
+            "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+            "format": "pdf",
+            "note": "Initial public draft"
+          }
+        ],
+        "examples": []
+      }
     },
     {
       "patterns": [
