@@ -1234,3 +1234,20 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 **Alternatives considered:**
 - **Let the resolver use the items directly below the source.** For: no change to the data. Against: it would confirm an id for a version that does not have it, such as `A.5.1.1` in the 2022 edition.
 - **Drop `version_required` from the three sources.** For: small. Against: ISO reused numbers, so `A.8.2` is another control in each edition, and the version is really needed.
+
+## ADR-022: The NICE Workforce Framework is a `reference` source, versioned by its components (#621)
+
+**Date:** 2026-12-21
+**Status:** Decided by the AI within ADR-020.
+
+**Context:** ADR-020 puts the items of a framework in a source of their own under `control`. The items of the NICE framework (NIST SP 800-181) are work roles, competency areas, and task, knowledge and skill statements. Nobody complies with them: they are a vocabulary for describing work. NIST versions them apart from the publication (Rev. 1 of SP 800-181 has no list; the components are at 2.2.0).
+
+**Decision:**
+- `secid:reference/nist.gov/nice#OG-WRL-001`. A framework whose items are not requirements, controls or outcomes to achieve is a `reference` source. The rest of ADR-020 applies as it is.
+- The versions are those of the components: `2.2.0`, `2.1.0`, `2.0.0`, `1.0.0`, and `2017` for the first edition, as NIST calls them.
+- Items link to NIST's online catalog, or to NIST's own file where the catalog cannot open them.
+
+**Alternatives considered:**
+- **`control`, like the other NIST frameworks.** For: one place for all of them. Against: a client that asks for controls would get job roles.
+- **The publication's revisions as versions (`@rev1`).** For: matches `sp#800-181@rev1`. Against: Rev. 1 defines none of these items, and four sets of components belong to it.
+- **A type of its own for workforce frameworks.** For: exact. Against: one source does not meet the criteria for a new type (TYPES-AND-SUBTYPES.md).
