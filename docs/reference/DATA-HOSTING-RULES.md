@@ -212,6 +212,16 @@ The ledger makes three things cheap:
 
 High-value, high-volume publishers whose in-scope work is spread across mixed series get more of the examination budget. NIST is the first, and MITRE the next. Each repository's `SCOPE.md` says how. NIST, for example, downloads and extracts its whole publication catalogue. It examines the security series first, then the mixed series by yield, and backfills the rest.
 
+### Document families: taste first (2026-12-20)
+
+A **family** is a kind of document from one source: one scheme's certification reports, one numbered series, press releases. Before a family is processed, an AI tastes a small sample (5–10 documents across size and date, plus outliers) and records what the documents are, how many, how important, and whether and how to spend effort on them. Each family gets an effort tier:
+
+- **catalog only:** the reason is recorded once for the family, and every known document keeps its own ledger row;
+- **light:** the generic card plus a model summary and scope decision per document;
+- **full:** a family processor that extracts identifiers, fields and structured contents deterministically, with the model kept for what is unique to each document.
+
+A tasting can include a family on sight, but excluding an uncertain one needs a sample sized by the rule under *Sampling* above (a family clearly out of scope is still judged on sight and recorded as `excluded-set`). Sampled documents keep their own examined status in the ledger; the rest point to the family decision. A sample that finds anything in scope rules out catalog only: the family moves to light or full, or its in-scope part becomes a family of its own. Family definitions, tasting notes and processors live in the source repository's `families/` folder; the tasted documents become the processor's test cases. A document that does not fit its family's profile is flagged. See the [2026-12-20 decision](../../DECISIONS.md).
+
 ### Test before scaling
 
 Before any bulk run, the models are tested on an **answer key** of about 150 deliberately hard documents. They must reach the **95% accuracy bar** for extraction quality, summaries and scope decisions alike. The test is re-run for each new kind of data.
@@ -363,6 +373,7 @@ SecID-Data-<shard>/
 │                   └── rules/          # (or items/) Per-item JSON keyed by subpath ID
 │                       └── <id>.json
 ├── schemas/                            # JSON Schemas validated in CI
+├── families/                           # One entry per document family: recognition, tasting note, tier, processor, tests
 ├── scripts/                            # Deterministic acquisition, extraction, and validation scripts
 ├── indexes/                            # Generated corpus and provenance manifests
 └── docs/                               # Source notes and extraction documentation
