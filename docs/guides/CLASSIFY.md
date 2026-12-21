@@ -197,15 +197,17 @@ secid:control/nist.gov/fips#203/ML-KEM-768
 
 - **What a publication defines follows a slash**, under the publisher's own label. If it names no parts, it gets
   no sub-items.
-- **A revision is the number as printed** (`fips#140-3`). A bare number (`fips#140`) means the publication across
-  its revisions and links to the latest one.
+- **A revision follows the source.** If the source prints it separately, it is a version: `Rev. 5` is `@rev5`
+  (`sp#800-53@rev5`), in lowercase, without the space or the abbreviation dot. If it is part of the number, it stays
+  there (`fips#140-3`, `sp#800-63-4`). A bare number (`fips#140`) means the publication across its revisions and links
+  to the latest one. Reasons: [ADR-018](../../DECISIONS.md).
 - **The series stays in one type**, even when its publications differ in kind. This is publisher packaging again:
   nobody should have to know what FIPS 203 contains to guess where it is filed.
 - **List the whole series**, including publications unrelated to security, so that a missing number means it was
   not found rather than not looked at.
 
-Some series members were registered under their own names before this rule (`800-53`). They stay as they are until
-their series is reviewed.
+Some series members were registered under their own names before this rule (`control/nist.gov/800-53`). They stay as
+they are: they hold the controls, while `reference/nist.gov/sp#800-53` names the document.
 
 ## Boundary tests
 

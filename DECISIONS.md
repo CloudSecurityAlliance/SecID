@@ -1139,3 +1139,38 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **Remove the older `fips-*` sources.** Rejected: SecIDs already cited would stop resolving.
 
 **Not decided here:** whether SP 800-53 and the rest of the SP series move to the same form.
+
+---
+
+## ADR-018: Versions are written as the source writes them, without spaces or abbreviation dots (`@rev5`) (#598)
+
+**Date:** 2026-12-21
+**Status:** Decided by Kurt (2026-12-21): a version follows the source as closely as possible, and `Rev. 5` is written `@rev5`, without the dot. The detailed rules and the comparison below are the AI's. Answers what the numbered-series entry (#593) left open for the SP series.
+
+**Context:** Registering the NIST SP and IR series raised two questions. Does a revision belong in the number (`800-53r5`) or in the version (`800-53@rev5`)? And how is it spelled, when NIST prints `SP 800-53 Rev. 5` on the cover, uses `800-53r5` in its DOI, and SecID already serves `control/nist.gov/800-53@rev5#AC-2`?
+
+**Decisions:**
+1. **A revision that the source prints separately from the number is a version,** and follows `@`: `secid:reference/nist.gov/sp#800-53@rev5`, `sp#800-57pt1@rev5`.
+2. **An edition that is part of the number stays in the number:** `sp#800-63-4`, `fips#140-3`. SPEC section 5.1b already says this for arXiv.
+3. **Spelling: the source's own word and number.** The word is lowercase, with no space and no abbreviation dot: `Rev. 5` is `rev5`. Where the source has its own short form of a longer word, use that: NIST's `Version 2` is `ver2`. The number or letter is as printed (`rev5`, `revA`).
+4. **A dot inside a version number stays,** because it carries meaning: `ccm@4.0`, `csf@2.0`.
+5. **The forms the source prints also resolve,** and lead to the same place: `800-53@Rev. 5`, `800-53@Rev.5`, `SP 800-53 Rev. 5`, `800-53r5`.
+6. **Without a version, a number means the publication across its revisions,** and links to the latest.
+
+**`@rev5` or `@Rev.5`:**
+
+| | `@rev5` (chosen) | `@Rev.5` |
+|---|---|---|
+| Consistency | Same as the live `800-53@rev5` | One revision would have two spellings in SecID, or a live SecID would have to change |
+| Closeness to the source | One mark and a capital away from the cover | Closer, but still not exact: NIST prints a space too |
+| Meaning | Nothing is lost. The dot marks an abbreviation, and NIST's own id has none | No extra meaning |
+| Typing and guessing | No choice about capital, dot or space | Three small things to get wrong |
+| Reading | No clash with real version dots | `@Rev.5` next to `@4.0` makes the dot mean two things |
+| Cost | A rule to learn: copying the cover exactly gives the accepted form, not the main one | None for someone copying from the cover, apart from the space |
+
+**Other alternatives considered:**
+- **The revision inside the number (`800-53r5`) as the main form.** For: it is NIST's own id and needs no resolver support. Against: it hides the version from tools that read `@`, and differs from how SecID writes versions elsewhere. Kept as an accepted form.
+- **The exact printed form (`@Rev. 5`).** For: nothing to decide. Against: the space has to be encoded in URLs and is easily lost when copied.
+- **The shortest form (`@r5`).** For: short, and it appears in NIST's ids. Against: less recognizable, and not what is live. Kept as an accepted form.
+
+**Consequences:** The resolver does not read item versions in general yet (CloudSecurityAlliance/SecID-Service#85). Until it does, the registry lists each `@` form as an item, so these SecIDs work now and will keep the same meaning later. Published FIPS SecIDs do not change.
