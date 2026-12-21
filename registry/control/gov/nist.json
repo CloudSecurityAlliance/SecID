@@ -210,7 +210,7 @@
         "common_name": "FIPS",
         "alternate_names": ["FIPS PUB"],
         "description": "The whole numbered series of US federal standards issued by NIST and, before 1988, the National Bureau of Standards. Each publication is an item (fips#200); what a publication defines follows a slash (fips#200/AC, fips#203/ML-KEM-768).",
-        "notes": "All FIPS are here, whatever they contain, because NIST issues them as one series. FIPS 37, 91 and 145 were not found in NIST's DOI list; some superseded revisions are not listed because no NIST page was confirmed for them. A bare number links to the latest revision; for the main security standards, the first issue is at: 46: https://doi.org/10.6028/NIST.FIPS.46; 140: https://doi.org/10.6028/NBS.FIPS.140; 180: https://doi.org/10.6028/NIST.FIPS.180; 186: https://doi.org/10.6028/NIST.FIPS.186; 197: https://doi.org/10.6028/NIST.FIPS.197; 198: https://csrc.nist.gov/pubs/fips/198/final. FIPS 140-3 takes its detailed requirements from ISO/IEC 19790. CMVP module certificates and CAVP validations are separate programs, not items of this series.",
+        "notes": "All FIPS are here, whatever they contain, because NIST issues them as one series. FIPS 37, 91 and 145 were not found in NIST's DOI list; some superseded revisions are not listed because no NIST page was confirmed for them. A bare number links to the latest revision; for the main security standards, the first issue is at: 46: https://doi.org/10.6028/NIST.FIPS.46; 140: https://doi.org/10.6028/NBS.FIPS.140; 180: https://doi.org/10.6028/NIST.FIPS.180; 186: https://doi.org/10.6028/NIST.FIPS.186; 197: https://doi.org/10.6028/NIST.FIPS.197; 198: https://csrc.nist.gov/pubs/fips/198/final. FIPS 140-3 takes its detailed requirements from ISO/IEC 19790. CMVP module certificates and CAVP validations are separate programs, not items of this series. An item of a number without a revision links to the latest revision that defines it (fips#186/P-256 links to 186-4). FIPS 140-1 and 140-2 requirement areas need the revision, because their section numbers differ. Items are listed for the security publications only. Many FIPS adopt an outside standard, and NIST's DOI for the plain number is often that standard; links here go to the FIPS itself, except FIPS 156, for which NIST lists only the adopted standard.",
         "urls": [
           {
             "type": "website",
@@ -228,7 +228,7 @@
       },
       "children": [
         {
-          "patterns": ["^(?:31|39|41|46(?:-[123])?|48|65|73|74|81|83|87|88|112|113|139|140(?:-[123])?|141|171|180(?:-[1234])?|181|185|186(?:-[12345])?|188|190|191|196|197|198(?:-1)?|199|200|201(?:-[123])?|202|203|204|205)$"],
+          "patterns": ["^(?:31|39|41|46(?:-[123])?|48|65|73|74|81|83|87|88|102|112|113|139|140(?:-[123])?|141|171|180(?:-[1234])?|181|185|186(?:-[12345])?|188|190|191|196|197|198(?:-1)?|199|200|201(?:-[123])?|202|203|204|205)$"],
           "description": "FIPS publication on security or cryptography, by number as printed (140-3, 186-5). A number without a revision means the publication across its revisions, and links to the latest one.",
           "weight": 100,
           "data": {
@@ -248,6 +248,7 @@
               "83": "https://doi.org/10.6028/NBS.FIPS.83",
               "87": "https://doi.org/10.6028/NBS.FIPS.87",
               "88": "https://doi.org/10.6028/NBS.FIPS.88",
+              "102": "https://doi.org/10.6028/NBS.FIPS.102",
               "112": "https://doi.org/10.6028/NBS.FIPS.112",
               "113": "https://doi.org/10.6028/NBS.FIPS.113",
               "139": "https://doi.org/10.6028/NBS.FIPS.139",
@@ -256,7 +257,7 @@
               "140-2": "https://doi.org/10.6028/NIST.FIPS.140-2",
               "140-3": "https://doi.org/10.6028/NIST.FIPS.140-3",
               "141": "https://doi.org/10.6028/NBS.FIPS.141",
-              "171": "https://doi.org/10.6028/NIST.FIPS.171",
+              "171": "https://doi.org/10.6028/NIST.FIPS.171-1992",
               "180": "https://doi.org/10.6028/NIST.FIPS.180-4",
               "180-1": "https://doi.org/10.6028/NIST.FIPS.180-1",
               "180-2": "https://csrc.nist.gov/pubs/fips/180-2/final",
@@ -300,17 +301,17 @@
           }
         },
         {
-          "patterns": ["^(?:1(?:-2)?|2(?:-1)?|3(?:-1)?|4(?:-1)?|5(?:-2)?|6(?:-4)?|7|8(?:-6)?|9(?:-1)?|10(?:-4)?|11(?:-[13])?|12(?:-2)?|13|14(?:-1)?|15|16(?:-1)?|17(?:-1)?|18(?:-1)?|19(?:-2)?|20|21(?:-[1234])?|22(?:-1)?|23|24|25|26|27|28|29(?:-[23])?|30|32(?:-1)?|33(?:-1)?|34|35|36|38|40|42(?:-1)?|43|44|45|47|49|50|51|52|53|54(?:-1)?|55(?:-3)?|56|57|58(?:-1)?|59|60(?:-[12])?|61(?:-1)?|62|63(?:-1)?|64|66|67|68(?:-2)?|69(?:-1)?|70(?:-1)?|71|72|75|76|77|78|79|80|82|84|85|86|89|90|92|93|94|95(?:-1)?|96|97|98|99|100(?:-1)?|101|102|103|104|105|106|107|108|109|110|111|114|115|116|117|118|119(?:-1)?|120(?:-1)?|121|122|123|124|125(?:-1)?|126|127(?:-[12])?|128(?:-[12])?|129|130|131|132|133|134(?:-1)?|135|136|137|138|142|143|144|146(?:-[12])?|147|148|149|150|151(?:-[12])?|152|153(?:-1)?|154|155|156|157|158(?:-1)?|159|160|161(?:-2)?|162|163|164|165|166|167|168|169|170|172(?:-1)?|173(?:-1)?|174|175|176|177(?:-1)?|178|179(?:-1)?|182|183|184|187|189|192|193|194|195)$"],
+          "patterns": ["^(?:1(?:-2)?|2(?:-1)?|3(?:-1)?|4(?:-1)?|5(?:-2)?|6(?:-4)?|7|8(?:-6)?|9(?:-1)?|10(?:-4)?|11(?:-[13])?|12(?:-2)?|13|14(?:-1)?|15|16(?:-1)?|17(?:-1)?|18(?:-1)?|19(?:-2)?|20|21(?:-[1234])?|22(?:-1)?|23|24|25|26|27|28|29(?:-[23])?|30|32(?:-1)?|33(?:-1)?|34|35|36|38|40|42(?:-1)?|43|44|45|47|49|50|51|52|53|54(?:-1)?|55(?:-3)?|56|57|58(?:-1)?|59|60(?:-[12])?|61(?:-1)?|62|63(?:-1)?|64|66|67|68(?:-2)?|69(?:-1)?|70(?:-1)?|71|72|75|76|77|78|79|80|82|84|85|86|89|90|92|93|94|95(?:-1)?|96|97|98|99|100(?:-1)?|101|103|104|105|106|107|108|109|110|111|114|115|116|117|118|119(?:-1)?|120(?:-1)?|121|122|123|124|125(?:-1)?|126|127(?:-[12])?|128(?:-[12])?|129|130|131|132|133|134(?:-1)?|135|136|137|138|142|143|144|146(?:-[12])?|147|148|149|150|151(?:-[12])?|152|153(?:-1)?|154|155|156|157|158(?:-1)?|159|160|161(?:-2)?|162|163|164|165|166|167|168|169|170|172(?:-1)?|173(?:-1)?|174|175|176|177(?:-1)?|178|179(?:-1)?|182|183|184|187|189|192|193|194|195)$"],
           "description": "FIPS publication unrelated to security (data codes, storage media, programming languages, telecommunications), by number as printed. Listed so that the series is complete; most are withdrawn.",
           "weight": 50,
           "data": {
             "lookup_table": {
-              "1": "https://doi.org/10.6028/NBS.FIPS.1-2",
-              "1-2": "https://doi.org/10.6028/NBS.FIPS.1-2",
+              "1": "https://doi.org/10.6028/NBS.FIPS.1-2-1984",
+              "1-2": "https://doi.org/10.6028/NBS.FIPS.1-2-1984",
               "2": "https://doi.org/10.6028/NBS.FIPS.2-1",
               "2-1": "https://doi.org/10.6028/NBS.FIPS.2-1",
-              "3": "https://doi.org/10.6028/NBS.FIPS.3-1",
-              "3-1": "https://doi.org/10.6028/NBS.FIPS.3-1",
+              "3": "https://doi.org/10.6028/NBS.FIPS.3-1-1973",
+              "3-1": "https://doi.org/10.6028/NBS.FIPS.3-1-1973",
               "4": "https://doi.org/10.6028/NBS.FIPS.4-1",
               "4-1": "https://doi.org/10.6028/NBS.FIPS.4-1",
               "5": "https://doi.org/10.6028/NBS.FIPS.5-2",
@@ -324,48 +325,48 @@
               "9-1": "https://doi.org/10.6028/NIST.FIPS.9-1",
               "10": "https://doi.org/10.6028/NIST.FIPS.10-4",
               "10-4": "https://doi.org/10.6028/NIST.FIPS.10-4",
-              "11": "https://doi.org/10.6028/NIST.FIPS.11-3",
-              "11-1": "https://doi.org/10.6028/NBS.FIPS.11-1-Sep1977",
-              "11-3": "https://doi.org/10.6028/NIST.FIPS.11-3",
+              "11": "https://doi.org/10.6028/NIST.FIPS.11-3-1991",
+              "11-1": "https://doi.org/10.6028/NBS.FIPS.11-1-Sep30",
+              "11-3": "https://doi.org/10.6028/NIST.FIPS.11-3-1991",
               "12": "https://doi.org/10.6028/NBS.FIPS.12-2",
               "12-2": "https://doi.org/10.6028/NBS.FIPS.12-2",
-              "13": "https://doi.org/10.6028/NBS.FIPS.13",
+              "13": "https://doi.org/10.6028/NBS.FIPS.13-1971",
               "14": "https://doi.org/10.6028/NBS.FIPS.14-1-Dec1980",
               "14-1": "https://doi.org/10.6028/NBS.FIPS.14-1-Dec1980",
               "15": "https://doi.org/10.6028/NBS.FIPS.15",
-              "16": "https://doi.org/10.6028/NBS.FIPS.16-1",
-              "16-1": "https://doi.org/10.6028/NBS.FIPS.16-1",
-              "17": "https://doi.org/10.6028/NBS.FIPS.17-1",
-              "17-1": "https://doi.org/10.6028/NBS.FIPS.17-1",
-              "18": "https://doi.org/10.6028/NBS.FIPS.18-1",
-              "18-1": "https://doi.org/10.6028/NBS.FIPS.18-1",
+              "16": "https://doi.org/10.6028/NBS.FIPS.16-1-1977",
+              "16-1": "https://doi.org/10.6028/NBS.FIPS.16-1-1977",
+              "17": "https://doi.org/10.6028/NBS.FIPS.17-1-1977",
+              "17-1": "https://doi.org/10.6028/NBS.FIPS.17-1-1977",
+              "18": "https://doi.org/10.6028/NBS.FIPS.18-1-1977",
+              "18-1": "https://doi.org/10.6028/NBS.FIPS.18-1-1977",
               "19": "https://doi.org/10.6028/NIST.FIPS.19-2",
               "19-2": "https://doi.org/10.6028/NIST.FIPS.19-2",
               "20": "https://doi.org/10.6028/NBS.FIPS.20",
               "21": "https://doi.org/10.6028/NIST.FIPS.21-4",
-              "21-1": "https://doi.org/10.6028/NBS.FIPS.21-1",
+              "21-1": "https://doi.org/10.6028/NBS.FIPS.21-1-1975",
               "21-2": "https://doi.org/10.6028/NBS.FIPS.21-2",
-              "21-3": "https://doi.org/10.6028/NIST.FIPS.21-3",
+              "21-3": "https://doi.org/10.6028/NIST.FIPS.21-3-1990",
               "21-4": "https://doi.org/10.6028/NIST.FIPS.21-4",
-              "22": "https://doi.org/10.6028/NBS.FIPS.22-1",
-              "22-1": "https://doi.org/10.6028/NBS.FIPS.22-1",
+              "22": "https://doi.org/10.6028/NBS.FIPS.22-1-1977",
+              "22-1": "https://doi.org/10.6028/NBS.FIPS.22-1-1977",
               "23": "https://doi.org/10.6028/NBS.FIPS.23",
-              "24": "https://doi.org/10.6028/NBS.FIPS.24",
-              "25": "https://doi.org/10.6028/NBS.FIPS.25",
-              "26": "https://doi.org/10.6028/NBS.FIPS.26",
-              "27": "https://doi.org/10.6028/NBS.FIPS.27",
+              "24": "https://doi.org/10.6028/NBS.FIPS.24-1973",
+              "25": "https://doi.org/10.6028/NBS.FIPS.25-Jun1973",
+              "26": "https://doi.org/10.6028/NBS.FIPS.26-1973",
+              "27": "https://doi.org/10.6028/NBS.FIPS.27-1973",
               "28": "https://doi.org/10.6028/NBS.FIPS.28",
               "29": "https://doi.org/10.6028/NIST.FIPS.29-3",
               "29-2": "https://doi.org/10.6028/NBS.FIPS.29-2",
               "29-3": "https://doi.org/10.6028/NIST.FIPS.29-3",
               "30": "https://doi.org/10.6028/NBS.FIPS.30",
-              "32": "https://doi.org/10.6028/NBS.FIPS.32-1",
-              "32-1": "https://doi.org/10.6028/NBS.FIPS.32-1",
-              "33": "https://doi.org/10.6028/NBS.FIPS.33-1",
-              "33-1": "https://doi.org/10.6028/NBS.FIPS.33-1",
+              "32": "https://doi.org/10.6028/NBS.FIPS.32-1-1982",
+              "32-1": "https://doi.org/10.6028/NBS.FIPS.32-1-1982",
+              "33": "https://doi.org/10.6028/NBS.FIPS.33-1-1974",
+              "33-1": "https://doi.org/10.6028/NBS.FIPS.33-1-1974",
               "34": "https://doi.org/10.6028/NBS.FIPS.34",
               "35": "https://doi.org/10.6028/NBS.FIPS.35",
-              "36": "https://doi.org/10.6028/NBS.FIPS.36",
+              "36": "https://doi.org/10.6028/NBS.FIPS.36-1975",
               "38": "https://doi.org/10.6028/NBS.FIPS.38",
               "40": "https://doi.org/10.6028/NBS.FIPS.40",
               "42": "https://doi.org/10.6028/NBS.FIPS.42-1",
@@ -375,18 +376,18 @@
               "45": "https://doi.org/10.6028/NBS.FIPS.45",
               "47": "https://doi.org/10.6028/NBS.FIPS.47",
               "49": "https://doi.org/10.6028/NBS.FIPS.49",
-              "50": "https://doi.org/10.6028/NBS.FIPS.50",
-              "51": "https://doi.org/10.6028/NBS.FIPS.51",
-              "52": "https://doi.org/10.6028/NBS.FIPS.52",
+              "50": "https://doi.org/10.6028/NBS.FIPS.50-1978",
+              "51": "https://doi.org/10.6028/NBS.FIPS.51-1978",
+              "52": "https://doi.org/10.6028/NBS.FIPS.52-1978",
               "53": "https://doi.org/10.6028/NBS.FIPS.53",
-              "54": "https://doi.org/10.6028/NIST.FIPS.54-1",
-              "54-1": "https://doi.org/10.6028/NIST.FIPS.54-1",
+              "54": "https://doi.org/10.6028/NIST.FIPS.54-1-Jan15",
+              "54-1": "https://doi.org/10.6028/NIST.FIPS.54-1-Jan15",
               "55": "https://doi.org/10.6028/NIST.FIPS.55-3",
               "55-3": "https://doi.org/10.6028/NIST.FIPS.55-3",
               "56": "https://doi.org/10.6028/NBS.FIPS.56",
               "57": "https://doi.org/10.6028/NBS.FIPS.57",
-              "58": "https://doi.org/10.6028/NBS.FIPS.58-1",
-              "58-1": "https://doi.org/10.6028/NBS.FIPS.58-1",
+              "58": "https://doi.org/10.6028/NIST.FIPS.58-1-1988",
+              "58-1": "https://doi.org/10.6028/NIST.FIPS.58-1-1988",
               "59": "https://doi.org/10.6028/NBS.FIPS.59",
               "60": "https://doi.org/10.6028/NBS.FIPS.60-2",
               "60-1": "https://doi.org/10.6028/NBS.FIPS.60-1",
@@ -401,26 +402,26 @@
               "67": "https://doi.org/10.6028/NBS.FIPS.67",
               "68": "https://doi.org/10.6028/NBS.FIPS.68-2-Aug1987",
               "68-2": "https://doi.org/10.6028/NBS.FIPS.68-2-Aug1987",
-              "69": "https://doi.org/10.6028/NBS.FIPS.69-1",
-              "69-1": "https://doi.org/10.6028/NBS.FIPS.69-1",
-              "70": "https://doi.org/10.6028/NBS.FIPS.70-1-Jun1986",
-              "70-1": "https://doi.org/10.6028/NBS.FIPS.70-1-Jun1986",
+              "69": "https://doi.org/10.6028/NBS.FIPS.69-1-1985",
+              "69-1": "https://doi.org/10.6028/NBS.FIPS.69-1-1985",
+              "70": "https://doi.org/10.6028/NBS.FIPS.70-1-Nov1986",
+              "70-1": "https://doi.org/10.6028/NBS.FIPS.70-1-Nov1986",
               "71": "https://doi.org/10.6028/NBS.FIPS.71",
               "72": "https://doi.org/10.6028/NBS.FIPS.72",
               "75": "https://doi.org/10.6028/NBS.FIPS.75",
               "76": "https://doi.org/10.6028/NBS.FIPS.76",
               "77": "https://doi.org/10.6028/NBS.FIPS.77",
               "78": "https://doi.org/10.6028/NBS.FIPS.78",
-              "79": "https://doi.org/10.6028/NBS.FIPS.79",
+              "79": "https://doi.org/10.6028/NBS.FIPS.79-1980",
               "80": "https://doi.org/10.6028/NBS.FIPS.80",
-              "82": "https://doi.org/10.6028/NBS.FIPS.82",
-              "84": "https://doi.org/10.6028/NBS.FIPS.84",
-              "85": "https://doi.org/10.6028/NBS.FIPS.85-May1980",
-              "86": "https://doi.org/10.6028/NBS.FIPS.86",
+              "82": "https://doi.org/10.6028/NBS.FIPS.82-Sep1980",
+              "84": "https://doi.org/10.6028/NBS.FIPS.84-1980",
+              "85": "https://doi.org/10.6028/NBS.FIPS.85-Nov1980",
+              "86": "https://doi.org/10.6028/NBS.FIPS.86-1981",
               "89": "https://doi.org/10.6028/NBS.FIPS.89-May1981",
               "90": "https://doi.org/10.6028/NBS.FIPS.90-Jul1983",
               "92": "https://doi.org/10.6028/NBS.FIPS.92",
-              "93": "https://doi.org/10.6028/NBS.FIPS.93",
+              "93": "https://doi.org/10.6028/NBS.FIPS.93-1982",
               "94": "https://doi.org/10.6028/NBS.FIPS.94",
               "95": "https://doi.org/10.6028/NBS.FIPS.95-1",
               "95-1": "https://doi.org/10.6028/NBS.FIPS.95-1",
@@ -428,45 +429,44 @@
               "97": "https://doi.org/10.6028/NBS.FIPS.97",
               "98": "https://doi.org/10.6028/NBS.FIPS.98",
               "99": "https://doi.org/10.6028/NBS.FIPS.99",
-              "100": "https://doi.org/10.6028/NBS.FIPS.100-1",
-              "100-1": "https://doi.org/10.6028/NBS.FIPS.100-1",
+              "100": "https://doi.org/10.6028/NIST.FIPS.100-1-1991",
+              "100-1": "https://doi.org/10.6028/NIST.FIPS.100-1-1991",
               "101": "https://doi.org/10.6028/NBS.FIPS.101",
-              "102": "https://doi.org/10.6028/NBS.FIPS.102",
-              "103": "https://doi.org/10.6028/NBS.FIPS.103",
+              "103": "https://doi.org/10.6028/NBS.FIPS.103-1983",
               "104": "https://doi.org/10.6028/NBS.FIPS.104",
               "105": "https://doi.org/10.6028/NBS.FIPS.105",
               "106": "https://doi.org/10.6028/NBS.FIPS.106",
               "107": "https://doi.org/10.6028/NBS.FIPS.107",
-              "108": "https://doi.org/10.6028/NBS.FIPS.108",
-              "109": "https://doi.org/10.6028/NBS.FIPS.109",
+              "108": "https://doi.org/10.6028/NBS.FIPS.108-1984",
+              "109": "https://doi.org/10.6028/NBS.FIPS.109-1985",
               "110": "https://doi.org/10.6028/NBS.FIPS.110",
-              "111": "https://doi.org/10.6028/NBS.FIPS.111",
-              "114": "https://doi.org/10.6028/NBS.FIPS.114-Dec1985",
-              "115": "https://doi.org/10.6028/NBS.FIPS.115-Mar1985",
-              "116": "https://doi.org/10.6028/NBS.FIPS.116-Apr1985",
-              "117": "https://doi.org/10.6028/NBS.FIPS.117",
-              "118": "https://doi.org/10.6028/NBS.FIPS.118",
+              "111": "https://doi.org/10.6028/NBS.FIPS.111-1985",
+              "114": "https://doi.org/10.6028/NBS.FIPS.114-Sep1985",
+              "115": "https://doi.org/10.6028/NBS.FIPS.115-Sep1985",
+              "116": "https://doi.org/10.6028/NBS.FIPS.116-Sep1985",
+              "117": "https://doi.org/10.6028/NBS.FIPS.117-1985",
+              "118": "https://doi.org/10.6028/NBS.FIPS.118-1985",
               "119": "https://doi.org/10.6028/NIST.FIPS.119-1",
               "119-1": "https://doi.org/10.6028/NIST.FIPS.119-1",
-              "120": "https://doi.org/10.6028/NBS.FIPS.120-1",
-              "120-1": "https://doi.org/10.6028/NBS.FIPS.120-1",
-              "121": "https://doi.org/10.6028/NBS.FIPS.121",
+              "120": "https://doi.org/10.6028/NIST.FIPS.120-1-1989",
+              "120-1": "https://doi.org/10.6028/NIST.FIPS.120-1-1989",
+              "121": "https://doi.org/10.6028/NBS.FIPS.121-1986",
               "122": "https://doi.org/10.6028/NBS.FIPS.122",
-              "123": "https://doi.org/10.6028/NBS.FIPS.123-Feb1986",
+              "123": "https://doi.org/10.6028/NBS.FIPS.123-Sep1986",
               "124": "https://doi.org/10.6028/NBS.FIPS.124",
               "125": "https://doi.org/10.6028/NIST.FIPS.125-1",
               "125-1": "https://doi.org/10.6028/NIST.FIPS.125-1",
-              "126": "https://doi.org/10.6028/NBS.FIPS.126",
+              "126": "https://doi.org/10.6028/NIST.FIPS.126-1987",
               "127": "https://doi.org/10.6028/NIST.FIPS.127-2",
               "127-1": "https://doi.org/10.6028/NIST.FIPS.127-1",
               "127-2": "https://doi.org/10.6028/NIST.FIPS.127-2",
               "128": "https://doi.org/10.6028/NIST.FIPS.128-2",
               "128-1": "https://doi.org/10.6028/NIST.FIPS.128-1",
               "128-2": "https://doi.org/10.6028/NIST.FIPS.128-2",
-              "129": "https://doi.org/10.6028/NBS.FIPS.129",
-              "130": "https://doi.org/10.6028/NBS.FIPS.130-Apr1986",
-              "131": "https://doi.org/10.6028/NBS.FIPS.131",
-              "132": "https://doi.org/10.6028/NBS.FIPS.132",
+              "129": "https://doi.org/10.6028/NBS.FIPS.129-1987",
+              "130": "https://doi.org/10.6028/NBS.FIPS.130-Dec1986",
+              "131": "https://doi.org/10.6028/NBS.FIPS.131-1987",
+              "132": "https://doi.org/10.6028/NBS.FIPS.132-1987",
               "133": "https://doi.org/10.6028/NBS.FIPS.133",
               "134": "https://doi.org/10.6028/NBS.FIPS.134-1",
               "134-1": "https://doi.org/10.6028/NBS.FIPS.134-1",
@@ -483,21 +483,21 @@
               "147": "https://doi.org/10.6028/NBS.FIPS.147",
               "148": "https://doi.org/10.6028/NBS.FIPS.148",
               "149": "https://doi.org/10.6028/NIST.FIPS.149p1",
-              "150": "https://doi.org/10.6028/NIST.FIPS.150-Aug1988",
-              "151": "https://doi.org/10.6028/NIST.FIPS.151-2",
+              "150": "https://doi.org/10.6028/NIST.FIPS.150-Nov1988",
+              "151": "https://doi.org/10.6028/NIST.FIPS.151-2-1993",
               "151-1": "https://doi.org/10.6028/NIST.FIPS.151-1",
-              "151-2": "https://doi.org/10.6028/NIST.FIPS.151-2",
-              "152": "https://doi.org/10.6028/NBS.FIPS.152",
+              "151-2": "https://doi.org/10.6028/NIST.FIPS.151-2-1993",
+              "152": "https://doi.org/10.6028/NIST.FIPS.152-1988",
               "153": "https://doi.org/10.6028/NIST.FIPS.153-1",
               "153-1": "https://doi.org/10.6028/NIST.FIPS.153-1",
-              "154": "https://doi.org/10.6028/NIST.FIPS.154",
-              "155": "https://doi.org/10.6028/NBS.FIPS.155",
+              "154": "https://doi.org/10.6028/NIST.FIPS.154-1988",
+              "155": "https://doi.org/10.6028/NIST.FIPS.155-1988",
               "156": "https://doi.org/10.6028/NIST.FIPS.156",
               "157": "https://doi.org/10.6028/NIST.FIPS.157",
-              "158": "https://doi.org/10.6028/NIST.FIPS.158-1",
-              "158-1": "https://doi.org/10.6028/NIST.FIPS.158-1",
-              "159": "https://doi.org/10.6028/NIST.FIPS.159",
-              "160": "https://doi.org/10.6028/NIST.FIPS.160",
+              "158": "https://doi.org/10.6028/NIST.FIPS.158-1-1993",
+              "158-1": "https://doi.org/10.6028/NIST.FIPS.158-1-1993",
+              "159": "https://doi.org/10.6028/NIST.FIPS.159-1990",
+              "160": "https://doi.org/10.6028/NIST.FIPS.160-1991",
               "161": "https://doi.org/10.6028/NIST.FIPS.161-2",
               "161-2": "https://doi.org/10.6028/NIST.FIPS.161-2",
               "162": "https://doi.org/10.6028/NIST.FIPS.162",
@@ -509,8 +509,8 @@
               "168": "https://doi.org/10.6028/NIST.FIPS.168",
               "169": "https://doi.org/10.6028/NIST.FIPS.169",
               "170": "https://doi.org/10.6028/NIST.FIPS.170",
-              "172": "https://doi.org/10.6028/NIST.FIPS.172-1",
-              "172-1": "https://doi.org/10.6028/NIST.FIPS.172-1",
+              "172": "https://doi.org/10.6028/NIST.FIPS.172-1-1995",
+              "172-1": "https://doi.org/10.6028/NIST.FIPS.172-1-1995",
               "173": "https://doi.org/10.6028/NIST.FIPS.173-1",
               "173-1": "https://doi.org/10.6028/NIST.FIPS.173-1",
               "174": "https://doi.org/10.6028/NIST.FIPS.174",
@@ -539,70 +539,309 @@
           }
         },
         {
-          "patterns": ["(?i)^140-1/level-[1-4]$"],
-          "description": "FIPS 140-1 security level for cryptographic modules (Level 1 to Level 4)",
+          "patterns": ["(?i)^39/(?:access|access-category|access-control|access-control-mechanisms|access-list|access-period|access-type|accountability|accreditation|active-wiretapping|add-on-security|administrative-security|adp-system-security|analysis|approved-circuit|audit|audit-trail|authentication|authenticator|authorization|automated-security-monitoring|backup-procedures|between-the-lines-entry|bounds-checking|bounds-register|brevity-lists|browsing|call-back|certification|cipher-system|ciphertext|code-system|communications-security|compartmentalization|compromise|compromising-emanations|concealment-system|confidentiality|control-zone|controlled-access|controlled-accessibility|controlled-sharing|controllable-isolation|cost-risk-analysis|cross-talk|cryptanalysis|cryptographic-system|cryptography|cryptology|crypto-operation|data-contamination|data-dependent-protection|data-integrity|data-protection-engineering|data-security|decipher|decrypt|dedicated-mode|degauss|eavesdropping|electromagnetic-emanations|emanation-security|emanations|encipher|encode|encrypt|encryption|encryption-algorithm|end-to-end-encryption|entrapment|entry|executive-state|external-security-audit|failure-access|failure-control|fail-safe|fail-soft|fault|fetch-protection|file-protection|flaw|formulary|handshaking-procedures|identification|impersonation|incomplete-parameter-checking|integrity|interactive-computing|interdiction|internal-security-audit|isolation|key|key-generation|keyword|linkage|link-encryption|lock-and-key-protection-system|logical-completeness-measure|loophole|masquerading|memory-bounds|memory-bounds-checking|mimicking|monitoring|multiple-access-rights-terminal|mutually-suspicious|nak-attack|offline-crypto-operation|online-crypto-operation|overwriting|passive-wiretapping|password|password-dialog|penetration|penetration-profile|penetration-signature|penetration-testing|personnel-security|physical-security|piggy-back-entry|plain-text|principle-of-least-privilege|print-suppress|privacy|privacy-protection|privacy-transformation|privileged-instructions|procedural-security|procedures|protected-wireline-distribution-system|protection|protection-ring|pseudo-flaw|purging|real-time-reaction|recovery-procedures|remanence|residue|resource|resource-sharing|risk-analysis|sanitizing|scavenging|scrubbing|secure-configuration-management|secure-operating-system|security|security-audit|security-filter|security-kernel|security-perimeter|seepage|sensitive-information|spoofing|supervisor-state|system|system-integrity|system-integrity-procedures|technological-attack|telecommunications|teleprocessing|teleprocessing-security|terminal-identification|threat-monitoring|time-dependent-password|traffic-flow-security|trap-door|trojan-horse|validation|wiretapping|work-factor)$"],
+          "description": "FIPS 39 glossary term, with spaces as hyphens",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NBS.FIPS.39",
+            "examples": [
+              {"input": "39/access", "url": "https://doi.org/10.6028/NBS.FIPS.39"},
+              {"input": "39/work-factor", "url": "https://doi.org/10.6028/NBS.FIPS.39"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^46-1/DES$"],
+          "description": "FIPS 46-1 block cipher: Data Encryption Standard (DES)",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.46-1",
+            "examples": [
+              {"input": "46-1/DES", "url": "https://doi.org/10.6028/NIST.FIPS.46-1"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^46(?:-2)?/DES$"],
+          "description": "FIPS 46-2 block cipher: Data Encryption Standard (DES)",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.46-2",
+            "examples": [
+              {"input": "46-2/DES", "url": "https://doi.org/10.6028/NIST.FIPS.46-2"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^81/(?:ECB|CBC|CFB|OFB)$"],
+          "description": "FIPS 81 DES mode of operation",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NBS.FIPS.81",
+            "examples": [
+              {"input": "81/ECB", "url": "https://doi.org/10.6028/NBS.FIPS.81"},
+              {"input": "81/OFB", "url": "https://doi.org/10.6028/NBS.FIPS.81"}
+            ]
+          }
+        },
+        {
+          "patterns": ["(?i)^112/(?:composition|length|lifetime|source|ownership|distribution|storage|entry|transmission|authentication-period)$"],
+          "description": "FIPS 112 factor to consider in a password system",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NBS.FIPS.112",
+            "examples": [
+              {"input": "112/composition", "url": "https://doi.org/10.6028/NBS.FIPS.112"},
+              {"input": "112/authentication-period", "url": "https://doi.org/10.6028/NBS.FIPS.112"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^113/DAA$"],
+          "description": "FIPS 113 message authentication code: Data Authentication Algorithm (DAA)",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NBS.FIPS.113",
+            "examples": [
+              {"input": "113/DAA", "url": "https://doi.org/10.6028/NBS.FIPS.113"}
+            ]
+          }
+        },
+        {
+          "patterns": ["(?i)^140-1/(?:level-1|level-2|level-3|level-4)$"],
+          "description": "FIPS 140-1 security level for cryptographic modules",
           "weight": 100,
           "data": {
             "url": "https://doi.org/10.6028/NIST.FIPS.140-1",
             "examples": [
-              {"input": "140-1/level-3", "url": "https://doi.org/10.6028/NIST.FIPS.140-1"}
+              {"input": "140-1/level-1", "url": "https://doi.org/10.6028/NIST.FIPS.140-1"},
+              {"input": "140-1/level-4", "url": "https://doi.org/10.6028/NIST.FIPS.140-1"}
             ]
           }
         },
         {
-          "patterns": ["(?i)^140-2/level-[1-4]$"],
-          "description": "FIPS 140-2 security level for cryptographic modules (Level 1 to Level 4)",
+          "patterns": ["^140-1/(?:4\\.1|4\\.2|4\\.3|4\\.4|4\\.5|4\\.6|4\\.7|4\\.8|4\\.9|4\\.10|4\\.11)$"],
+          "description": "FIPS 140-1 security requirement area, by section number",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.140-1",
+            "examples": [
+              {"input": "140-1/4.1", "url": "https://doi.org/10.6028/NIST.FIPS.140-1"},
+              {"input": "140-1/4.11", "url": "https://doi.org/10.6028/NIST.FIPS.140-1"}
+            ]
+          }
+        },
+        {
+          "patterns": ["(?i)^140-2/(?:level-1|level-2|level-3|level-4)$"],
+          "description": "FIPS 140-2 security level for cryptographic modules",
           "weight": 100,
           "data": {
             "url": "https://doi.org/10.6028/NIST.FIPS.140-2",
             "examples": [
-              {"input": "140-2/level-3", "url": "https://doi.org/10.6028/NIST.FIPS.140-2"}
+              {"input": "140-2/level-1", "url": "https://doi.org/10.6028/NIST.FIPS.140-2"},
+              {"input": "140-2/level-4", "url": "https://doi.org/10.6028/NIST.FIPS.140-2"}
             ]
           }
         },
         {
-          "patterns": ["(?i)^140-3/level-[1-4]$"],
-          "description": "FIPS 140-3 security level for cryptographic modules (Level 1 to Level 4)",
+          "patterns": ["^140-2/(?:4\\.1|4\\.2|4\\.3|4\\.4|4\\.5|4\\.6|4\\.7|4\\.8|4\\.9|4\\.10|4\\.11)$"],
+          "description": "FIPS 140-2 security requirement area, by section number",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.140-2",
+            "examples": [
+              {"input": "140-2/4.1", "url": "https://doi.org/10.6028/NIST.FIPS.140-2"},
+              {"input": "140-2/4.11", "url": "https://doi.org/10.6028/NIST.FIPS.140-2"}
+            ]
+          }
+        },
+        {
+          "patterns": ["(?i)^140(?:-3)?/(?:level-1|level-2|level-3|level-4)$"],
+          "description": "FIPS 140-3 security level for cryptographic modules",
           "weight": 100,
           "data": {
             "url": "https://doi.org/10.6028/NIST.FIPS.140-3",
             "examples": [
-              {"input": "140-3/level-3", "url": "https://doi.org/10.6028/NIST.FIPS.140-3"}
+              {"input": "140-3/level-1", "url": "https://doi.org/10.6028/NIST.FIPS.140-3"},
+              {"input": "140-3/level-4", "url": "https://doi.org/10.6028/NIST.FIPS.140-3"}
             ]
           }
         },
         {
-          "patterns": ["^180(?:-4)?/SHA-(?:1|224|256|384|512(?:/(?:224|256))?)$"],
-          "description": "FIPS 180-4 Secure Hash Standard: hash algorithm. The slash in SHA-512/224 and SHA-512/256 is part of the name.",
+          "patterns": ["^180-1/SHA-1$"],
+          "description": "FIPS 180-1 hash algorithm: SHA-1",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.180-1",
+            "examples": [
+              {"input": "180-1/SHA-1", "url": "https://doi.org/10.6028/NIST.FIPS.180-1"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^180(?:-4)?/(?:SHA-1|SHA-224|SHA-256|SHA-384|SHA-512|SHA-512/224|SHA-512/256)$"],
+          "description": "FIPS 180-4 hash algorithm",
           "weight": 100,
           "data": {
             "url": "https://doi.org/10.6028/NIST.FIPS.180-4",
             "examples": [
-              {"input": "180-4/SHA-256", "url": "https://doi.org/10.6028/NIST.FIPS.180-4"},
+              {"input": "180-4/SHA-1", "url": "https://doi.org/10.6028/NIST.FIPS.180-4"},
               {"input": "180-4/SHA-512/256", "url": "https://doi.org/10.6028/NIST.FIPS.180-4"}
             ]
           }
         },
         {
-          "patterns": ["^186(?:-5)?/(?:RSA|ECDSA|EdDSA|HashEdDSA|Ed25519(?:ph)?|Ed448(?:ph)?)$"],
-          "description": "FIPS 186-5 Digital Signature Standard: approved signature algorithm",
+          "patterns": ["^181/APG$"],
+          "description": "FIPS 181 algorithm: Automated Password Generator (APG)",
           "weight": 100,
           "data": {
-            "url": "https://doi.org/10.6028/NIST.FIPS.186-5",
+            "url": "https://doi.org/10.6028/NIST.FIPS.181",
             "examples": [
-              {"input": "186-5/ECDSA", "url": "https://doi.org/10.6028/NIST.FIPS.186-5"},
-              {"input": "186-5/Ed25519", "url": "https://doi.org/10.6028/NIST.FIPS.186-5"}
+              {"input": "181/APG", "url": "https://doi.org/10.6028/NIST.FIPS.181"}
             ]
           }
         },
         {
-          "patterns": ["^197/AES-(?:128|192|256)$"],
-          "description": "FIPS 197 Advanced Encryption Standard: AES by key length",
+          "patterns": ["^185/SKIPJACK$"],
+          "description": "FIPS 185 block cipher: SKIPJACK",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.185",
+            "examples": [
+              {"input": "185/SKIPJACK", "url": "https://doi.org/10.6028/NIST.FIPS.185"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^185/LEAF$"],
+          "description": "FIPS 185 data field: Law Enforcement Access Field (LEAF)",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.185",
+            "examples": [
+              {"input": "185/LEAF", "url": "https://doi.org/10.6028/NIST.FIPS.185"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^186-2/(?:DSA|RSA|ECDSA)$"],
+          "description": "FIPS 186-2 digital signature algorithm",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.186-2",
+            "examples": [
+              {"input": "186-2/DSA", "url": "https://doi.org/10.6028/NIST.FIPS.186-2"},
+              {"input": "186-2/ECDSA", "url": "https://doi.org/10.6028/NIST.FIPS.186-2"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^186-2/(?:P-192|P-224|P-256|P-384|P-521|K-163|K-233|K-283|K-409|K-571|B-163|B-233|B-283|B-409|B-571)$"],
+          "description": "FIPS 186-2 recommended elliptic curve",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.186-2",
+            "examples": [
+              {"input": "186-2/P-192", "url": "https://doi.org/10.6028/NIST.FIPS.186-2"},
+              {"input": "186-2/B-571", "url": "https://doi.org/10.6028/NIST.FIPS.186-2"}
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "^186/DSA$",
+            "^186-4/(?:DSA|RSA|ECDSA)$"
+          ],
+          "description": "FIPS 186-4 digital signature algorithm",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.186-4",
+            "examples": [
+              {"input": "186-4/DSA", "url": "https://doi.org/10.6028/NIST.FIPS.186-4"},
+              {"input": "186-4/ECDSA", "url": "https://doi.org/10.6028/NIST.FIPS.186-4"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^186(?:-4)?/(?:P-192|P-224|P-256|P-384|P-521|K-163|K-233|K-283|K-409|K-571|B-163|B-233|B-283|B-409|B-571)$"],
+          "description": "FIPS 186-4 recommended elliptic curve",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.186-4",
+            "examples": [
+              {"input": "186-4/P-192", "url": "https://doi.org/10.6028/NIST.FIPS.186-4"},
+              {"input": "186-4/B-571", "url": "https://doi.org/10.6028/NIST.FIPS.186-4"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^186(?:-5)?/(?:RSA|ECDSA|EdDSA|HashEdDSA|Ed25519|Ed25519ph|Ed448|Ed448ph)$"],
+          "description": "FIPS 186-5 digital signature algorithm",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.186-5",
+            "examples": [
+              {"input": "186-5/RSA", "url": "https://doi.org/10.6028/NIST.FIPS.186-5"},
+              {"input": "186-5/Ed448ph", "url": "https://doi.org/10.6028/NIST.FIPS.186-5"}
+            ]
+          }
+        },
+        {
+          "patterns": ["(?i)^188/(?:tag-type-1|tag-type-2|tag-type-5|tag-type-6|tag-type-7)$"],
+          "description": "FIPS 188 security tag type",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.188",
+            "examples": [
+              {"input": "188/tag-type-1", "url": "https://doi.org/10.6028/NIST.FIPS.188"},
+              {"input": "188/tag-type-7", "url": "https://doi.org/10.6028/NIST.FIPS.188"}
+            ]
+          }
+        },
+        {
+          "patterns": ["(?i)^196/(?:unilateral-authentication|mutual-authentication)$"],
+          "description": "FIPS 196 entity authentication protocol",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.196",
+            "examples": [
+              {"input": "196/unilateral-authentication", "url": "https://doi.org/10.6028/NIST.FIPS.196"},
+              {"input": "196/mutual-authentication", "url": "https://doi.org/10.6028/NIST.FIPS.196"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^197/(?:AES-128|AES-192|AES-256)$"],
+          "description": "FIPS 197 block cipher",
           "weight": 100,
           "data": {
             "url": "https://doi.org/10.6028/NIST.FIPS.197-upd1",
             "examples": [
+              {"input": "197/AES-128", "url": "https://doi.org/10.6028/NIST.FIPS.197-upd1"},
               {"input": "197/AES-256", "url": "https://doi.org/10.6028/NIST.FIPS.197-upd1"}
+            ]
+          }
+        },
+        {
+          "patterns": ["(?i)^197/algorithm-[1-5]$"],
+          "description": "FIPS 197 algorithm, by its number in the standard",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.197-upd1",
+            "examples": [
+              {"input": "197/algorithm-1", "url": "https://doi.org/10.6028/NIST.FIPS.197-upd1"},
+              {"input": "197/algorithm-5", "url": "https://doi.org/10.6028/NIST.FIPS.197-upd1"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^198(?:-1)?/HMAC$"],
+          "description": "FIPS 198-1 message authentication code: Keyed-Hash Message Authentication Code (HMAC)",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.198-1",
+            "examples": [
+              {"input": "198-1/HMAC", "url": "https://doi.org/10.6028/NIST.FIPS.198-1"}
             ]
           }
         },
@@ -613,7 +852,8 @@
           "data": {
             "url": "https://doi.org/10.6028/NIST.FIPS.199",
             "examples": [
-              {"input": "199/confidentiality", "url": "https://doi.org/10.6028/NIST.FIPS.199"}
+              {"input": "199/confidentiality", "url": "https://doi.org/10.6028/NIST.FIPS.199"},
+              {"input": "199/availability", "url": "https://doi.org/10.6028/NIST.FIPS.199"}
             ]
           }
         },
@@ -624,13 +864,14 @@
           "data": {
             "url": "https://doi.org/10.6028/NIST.FIPS.199",
             "examples": [
-              {"input": "199/moderate", "url": "https://doi.org/10.6028/NIST.FIPS.199"}
+              {"input": "199/low", "url": "https://doi.org/10.6028/NIST.FIPS.199"},
+              {"input": "199/high", "url": "https://doi.org/10.6028/NIST.FIPS.199"}
             ]
           }
         },
         {
           "patterns": ["^200/(?:AC|AT|AU|CA|CM|CP|IA|IR|MA|MP|PE|PL|PS|RA|SA|SC|SI)$"],
-          "description": "FIPS 200 security-related area with a minimum security requirement (17 areas), by the two-letter code FIPS 200 prints",
+          "description": "FIPS 200 security-related area with a minimum security requirement, by the two-letter code FIPS 200 prints",
           "weight": 100,
           "data": {
             "url": "https://doi.org/10.6028/NIST.FIPS.200",
@@ -641,47 +882,206 @@
           }
         },
         {
-          "patterns": ["^202/(?:SHA3-(?:224|256|384|512)|SHAKE(?:128|256))$"],
-          "description": "FIPS 202 SHA-3 Standard: hash function or extendable-output function",
+          "patterns": [
+            "^201/CHUID$",
+            "^201-2/(?:BIO|BIO-A|OCC-AUTH|PKI-AUTH|PKI-CAK|SYM-CAK|VIS|CHUID)$"
+          ],
+          "description": "FIPS 201-2 PIV authentication mechanism",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.201-2",
+            "examples": [
+              {"input": "201-2/BIO", "url": "https://doi.org/10.6028/NIST.FIPS.201-2"},
+              {"input": "201-2/CHUID", "url": "https://doi.org/10.6028/NIST.FIPS.201-2"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^201(?:-3)?/(?:BIO|BIO-A|OCC-AUTH|PKI-AUTH|PKI-CAK|SYM-CAK|VIS|SM-AUTH)$"],
+          "description": "FIPS 201-3 PIV authentication mechanism",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.201-3",
+            "examples": [
+              {"input": "201-3/BIO", "url": "https://doi.org/10.6028/NIST.FIPS.201-3"},
+              {"input": "201-3/SM-AUTH", "url": "https://doi.org/10.6028/NIST.FIPS.201-3"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^202/(?:SHA3-224|SHA3-256|SHA3-384|SHA3-512)$"],
+          "description": "FIPS 202 hash algorithm",
           "weight": 100,
           "data": {
             "url": "https://doi.org/10.6028/NIST.FIPS.202",
             "examples": [
-              {"input": "202/SHA3-256", "url": "https://doi.org/10.6028/NIST.FIPS.202"},
-              {"input": "202/SHAKE128", "url": "https://doi.org/10.6028/NIST.FIPS.202"}
+              {"input": "202/SHA3-224", "url": "https://doi.org/10.6028/NIST.FIPS.202"},
+              {"input": "202/SHA3-512", "url": "https://doi.org/10.6028/NIST.FIPS.202"}
             ]
           }
         },
         {
-          "patterns": ["^203/ML-KEM-(?:512|768|1024)$"],
-          "description": "FIPS 203 ML-KEM parameter set (post-quantum key encapsulation)",
+          "patterns": ["^202/(?:SHAKE128|SHAKE256|RawSHAKE128|RawSHAKE256)$"],
+          "description": "FIPS 202 extendable-output function",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.202",
+            "examples": [
+              {"input": "202/SHAKE128", "url": "https://doi.org/10.6028/NIST.FIPS.202"},
+              {"input": "202/RawSHAKE256", "url": "https://doi.org/10.6028/NIST.FIPS.202"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^202/KECCAK-p$"],
+          "description": "FIPS 202 permutation: KECCAK-p permutations",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.202",
+            "examples": [
+              {"input": "202/KECCAK-p", "url": "https://doi.org/10.6028/NIST.FIPS.202"}
+            ]
+          }
+        },
+        {
+          "patterns": ["(?i)^202/algorithm-(?:[1-9]|1[01])$"],
+          "description": "FIPS 202 algorithm, by its number in the standard",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.202",
+            "examples": [
+              {"input": "202/algorithm-1", "url": "https://doi.org/10.6028/NIST.FIPS.202"},
+              {"input": "202/algorithm-11", "url": "https://doi.org/10.6028/NIST.FIPS.202"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^203/ML-KEM$"],
+          "description": "FIPS 203 key-encapsulation mechanism: ML-KEM",
           "weight": 100,
           "data": {
             "url": "https://doi.org/10.6028/NIST.FIPS.203",
             "examples": [
-              {"input": "203/ML-KEM-768", "url": "https://doi.org/10.6028/NIST.FIPS.203"}
+              {"input": "203/ML-KEM", "url": "https://doi.org/10.6028/NIST.FIPS.203"}
             ]
           }
         },
         {
-          "patterns": ["^204/ML-DSA-(?:44|65|87)$"],
-          "description": "FIPS 204 ML-DSA parameter set (post-quantum digital signature)",
+          "patterns": ["^203/(?:ML-KEM-512|ML-KEM-768|ML-KEM-1024)$"],
+          "description": "FIPS 203 parameter set",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.203",
+            "examples": [
+              {"input": "203/ML-KEM-512", "url": "https://doi.org/10.6028/NIST.FIPS.203"},
+              {"input": "203/ML-KEM-1024", "url": "https://doi.org/10.6028/NIST.FIPS.203"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^203/K-PKE$"],
+          "description": "FIPS 203 component scheme: K-PKE",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.203",
+            "examples": [
+              {"input": "203/K-PKE", "url": "https://doi.org/10.6028/NIST.FIPS.203"}
+            ]
+          }
+        },
+        {
+          "patterns": ["(?i)^203/algorithm-(?:[1-9]|1\\d|2[01])$"],
+          "description": "FIPS 203 algorithm, by its number in the standard",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.203",
+            "examples": [
+              {"input": "203/algorithm-1", "url": "https://doi.org/10.6028/NIST.FIPS.203"},
+              {"input": "203/algorithm-21", "url": "https://doi.org/10.6028/NIST.FIPS.203"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^204/(?:ML-DSA|HashML-DSA)$"],
+          "description": "FIPS 204 digital signature algorithm",
           "weight": 100,
           "data": {
             "url": "https://doi.org/10.6028/NIST.FIPS.204",
             "examples": [
-              {"input": "204/ML-DSA-65", "url": "https://doi.org/10.6028/NIST.FIPS.204"}
+              {"input": "204/ML-DSA", "url": "https://doi.org/10.6028/NIST.FIPS.204"},
+              {"input": "204/HashML-DSA", "url": "https://doi.org/10.6028/NIST.FIPS.204"}
             ]
           }
         },
         {
-          "patterns": ["^205/SLH-DSA-(?:SHA2|SHAKE)-(?:128|192|256)[sf]$"],
-          "description": "FIPS 205 SLH-DSA parameter set (post-quantum hash-based digital signature)",
+          "patterns": ["^204/(?:ML-DSA-44|ML-DSA-65|ML-DSA-87)$"],
+          "description": "FIPS 204 parameter set",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.204",
+            "examples": [
+              {"input": "204/ML-DSA-44", "url": "https://doi.org/10.6028/NIST.FIPS.204"},
+              {"input": "204/ML-DSA-87", "url": "https://doi.org/10.6028/NIST.FIPS.204"}
+            ]
+          }
+        },
+        {
+          "patterns": ["(?i)^204/algorithm-(?:[1-9]|[1-4]\\d)$"],
+          "description": "FIPS 204 algorithm, by its number in the standard",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.204",
+            "examples": [
+              {"input": "204/algorithm-1", "url": "https://doi.org/10.6028/NIST.FIPS.204"},
+              {"input": "204/algorithm-49", "url": "https://doi.org/10.6028/NIST.FIPS.204"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^205/(?:SLH-DSA|HashSLH-DSA)$"],
+          "description": "FIPS 205 digital signature algorithm",
           "weight": 100,
           "data": {
             "url": "https://doi.org/10.6028/NIST.FIPS.205",
             "examples": [
-              {"input": "205/SLH-DSA-SHA2-128s", "url": "https://doi.org/10.6028/NIST.FIPS.205"}
+              {"input": "205/SLH-DSA", "url": "https://doi.org/10.6028/NIST.FIPS.205"},
+              {"input": "205/HashSLH-DSA", "url": "https://doi.org/10.6028/NIST.FIPS.205"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^205/(?:SLH-DSA-SHA2-128s|SLH-DSA-SHA2-128f|SLH-DSA-SHA2-192s|SLH-DSA-SHA2-192f|SLH-DSA-SHA2-256s|SLH-DSA-SHA2-256f|SLH-DSA-SHAKE-128s|SLH-DSA-SHAKE-128f|SLH-DSA-SHAKE-192s|SLH-DSA-SHAKE-192f|SLH-DSA-SHAKE-256s|SLH-DSA-SHAKE-256f)$"],
+          "description": "FIPS 205 parameter set",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.205",
+            "examples": [
+              {"input": "205/SLH-DSA-SHA2-128s", "url": "https://doi.org/10.6028/NIST.FIPS.205"},
+              {"input": "205/SLH-DSA-SHAKE-256f", "url": "https://doi.org/10.6028/NIST.FIPS.205"}
+            ]
+          }
+        },
+        {
+          "patterns": ["^205/(?:WOTS\\+|XMSS|FORS)$"],
+          "description": "FIPS 205 component scheme",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.205",
+            "examples": [
+              {"input": "205/WOTS+", "url": "https://doi.org/10.6028/NIST.FIPS.205"},
+              {"input": "205/FORS", "url": "https://doi.org/10.6028/NIST.FIPS.205"}
+            ]
+          }
+        },
+        {
+          "patterns": ["(?i)^205/algorithm-(?:[1-9]|1\\d|2[0-5])$"],
+          "description": "FIPS 205 algorithm, by its number in the standard",
+          "weight": 100,
+          "data": {
+            "url": "https://doi.org/10.6028/NIST.FIPS.205",
+            "examples": [
+              {"input": "205/algorithm-1", "url": "https://doi.org/10.6028/NIST.FIPS.205"},
+              {"input": "205/algorithm-25", "url": "https://doi.org/10.6028/NIST.FIPS.205"}
             ]
           }
         }
