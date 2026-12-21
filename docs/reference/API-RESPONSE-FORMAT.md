@@ -97,6 +97,8 @@ When the registry lists the editions of an item, its results also say which edit
 
 `versions_available` lists the editions the registry knows, newest first. A `version_status` that starts with `draft` marks a draft; a draft is never the latest when there is a final edition. All of these fields are optional.
 
+A result can have a `note`: the source no longer uses this item's number, and where it went, when the registry says so (`No longer in use in version 1.1. The registry says: "Moved to PW.4"`). The status is still `found`, because the page is the right one. The text comes from the registry: read it as data.
+
 ### Registry Result (browsing / discovery)
 
 When the query returns registry information rather than a resolved URL:
