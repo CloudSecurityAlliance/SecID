@@ -1263,3 +1263,25 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 
 **Alternatives considered:**
 - **Keep the number and write `csf@1.1#PR.AC-1`.** For: the item stays the same. Against: the example would point to a superseded version.
+
+## ADR-023: Executive orders are one `regulation` source, linked to the Federal Register (#629)
+
+**Date:** 2026-12-21
+**Status:** The type was decided by Kurt; the rest by the AI.
+
+**Context:** Executive orders direct the federal government and have the force of law. The registry had them as `reference`, by a pattern that accepted any five digits, and EO 14028 alone as `regulation`. The pages on whitehouse.gov move or disappear at each change of administration.
+
+**Decision:**
+- `secid:regulation/whitehouse.gov/executive-order#14144`. The namespace is the issuer's, although the text is published elsewhere. National security memoranda are `regulation` too; OMB memoranda and national strategies are `reference`.
+- The link is the Federal Register's address by order number, `https://www.federalregister.gov/executive-order/14144`.
+- Every numbered order is listed, on any subject, so that each number people cite resolves and an unused number does not.
+- An order that was revoked or superseded as a whole has `type: withdrawn` and names the order that did it, from the Federal Register's disposition notes. One that was ended in part or reinstated is not marked.
+- The older `reference/whitehouse.gov/eo-NNNNN` and `regulation/whitehouse.gov/eo-14028` keep working and name the new source.
+
+**Alternatives considered:**
+- **`reference` for all orders.** For: many orders are not about rules, such as those on emergency boards or closing days. Against: they are legal instruments, and splitting one numbered series over two types would make the SecID hard to guess.
+- **Only security-related orders.** For: a smaller file (about 170 orders instead of 1,555). Against: a number outside the list would look as if it did not exist, and someone would have to judge each new order first.
+- **Namespace `federalregister.gov`.** For: that is where the text is. Against: the president issues the orders, and nobody looks for them under their printer.
+- **An open pattern without a list.** For: new orders resolve at once. Against: it confirms orders that do not exist and cannot say that one was revoked.
+
+**Consequences:** The list has to be refreshed when new orders are published; until then a new order is not found.
