@@ -180,7 +180,7 @@
         "common_name": "FIPS (reference)",
         "alternate_names": null,
         "description": "FIPS publications that specify cryptographic algorithms (FIPS 197 AES, FIPS 180 SHA, FIPS 186 DSS, FIPS 198 HMAC, FIPS 201 PIV, FIPS 202 SHA-3, FIPS 203/204/205 post-quantum) or that defer requirement content to external standards (FIPS 140-2 withdrawn, FIPS 140-3 deferring to ISO/IEC 19790). Categorization frameworks with structurable catalogs (FIPS 199, FIPS 200) are registered under control/gov/nist.",
-        "notes": "FIPS 140-2 and 140-3 land here rather than under control because their structurable content is too thin to register as a control catalog (140-3 defers to ISO/IEC 19790:2012(E) which is not redistributable; 140-2 was withdrawn in 2022).",
+        "notes": "FIPS 140-2 and 140-3 land here rather than under control because their structurable content is too thin to register as a control catalog (140-3 defers to ISO/IEC 19790:2012(E) which is not redistributable; 140-2 was withdrawn in 2022). Kept so existing SecIDs keep working; the preferred form for every FIPS is secid:control/nist.gov/fips#<number>, for example fips#203.",
         "urls": [
           {
             "type": "website",

@@ -183,6 +183,30 @@ that names and acronyms are not.
 - **Subpath** — the item identifier, preserved exactly: `RHSA-2026:0932` keeps its colon, `T1059.003` keeps
   its dot, `PR.AC-1` is unchanged. Never lossy-normalise ([principle 7](../../PRINCIPLES.md#7-never-normalize-lossily))
 
+### Numbered series: the series is the name
+
+When a publisher issues a numbered series, register the series once and make each publication an item in it.
+FIPS is the worked case:
+
+```
+secid:control/nist.gov/fips                   the series
+secid:control/nist.gov/fips#200               one publication
+secid:control/nist.gov/fips#200/AC            something that publication defines
+secid:control/nist.gov/fips#203/ML-KEM-768
+```
+
+- **What a publication defines follows a slash**, under the publisher's own label. If it names no parts, it gets
+  no sub-items.
+- **A revision is the number as printed** (`fips#140-3`). A bare number (`fips#140`) means the publication across
+  its revisions and links to the latest one.
+- **The series stays in one type**, even when its publications differ in kind. This is publisher packaging again:
+  nobody should have to know what FIPS 203 contains to guess where it is filed.
+- **List the whole series**, including publications unrelated to security, so that a missing number means it was
+  not found rather than not looked at.
+
+Some series members were registered under their own names before this rule (`800-53`). They stay as they are until
+their series is reviewed.
+
 ## Boundary tests
 
 Each type file carries the authoritative test for its own boundaries, and several are sharper than a
