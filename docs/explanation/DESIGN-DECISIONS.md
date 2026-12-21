@@ -934,14 +934,14 @@ We chose:
 ```
 secid:advisory/mitre.org/cve#CVE-2024-1234
 secid:weakness/mitre.org/cwe#CWE-79
-secid:control/nist.gov/csf@2.0#PR.AC-1
+secid:control/nist.gov/csf@2.0#PR.AA-01
 ```
 
 Over alternatives like:
 ```
 advisory:mitre/cve#CVE-2024-1234
 weakness:mitre/cwe#CWE-79
-control:nist/csf@2.0#PR.AC-1
+control:nist/csf@2.0#PR.AA-01
 ```
 
 ### Why Unified?

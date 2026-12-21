@@ -207,7 +207,7 @@ See [REGISTRY-JSON-FORMAT.md](docs/reference/REGISTRY-JSON-FORMAT.md) for the co
 | `secid:ttp/mitre.org/attack#T1059` | MITRE | ATT&CK framework | T1059 |
 | `secid:ttp/mitre.org/capec#CAPEC-66` | MITRE | CAPEC catalog | CAPEC-66 |
 | `secid:control/cloudsecurityalliance.org/ccm@4.0#IAM-12` | CSA | CCM framework | IAM-12 |
-| `secid:control/nist.gov/csf@2.0#PR.AC-1` | NIST | CSF framework | PR.AC-1 |
+| `secid:control/nist.gov/csf@2.0#PR.AA-01` | NIST | CSF framework | PR.AA-01 |
 | `secid:control/iso.org/27001@2022#A.8.1` | ISO | 27001 standard | A.8.1 |
 | `secid:regulation/europa.eu/gdpr#art-32` | EU | GDPR regulation | Article 32 |
 
@@ -219,7 +219,7 @@ See [REGISTRY-JSON-FORMAT.md](docs/reference/REGISTRY-JSON-FORMAT.md) for the co
 | Vulnerability advisories | `secid:` | `secid:advisory/mitre.org/cve#CVE-2024-1234` |
 | Weakness patterns | `secid:` | `secid:weakness/mitre.org/cwe#CWE-79` |
 | Attack techniques | `secid:` | `secid:ttp/mitre.org/attack#T1059` |
-| Security controls | `secid:` | `secid:control/nist.gov/csf@2.0#PR.AC-1` |
+| Security controls | `secid:` | `secid:control/nist.gov/csf@2.0#PR.AA-01` |
 | Product security capabilities | `secid:` | `secid:capability/aws.amazon.com/s3#server-side-encryption` |
 | Regulations | `secid:` | `secid:regulation/europa.eu/gdpr#art-32` |
 | Entities | `secid:` | `secid:entity/mitre.org/cve` |
@@ -487,7 +487,7 @@ Security requirements (from frameworks) or capabilities (from vendors).
 secid:control/cloudsecurityalliance.org/ccm@4.0#IAM-12              # CSA CCM control
 secid:control/cloudsecurityalliance.org/ccm@4.0#IAM-12/audit        # Audit guidance within control
 secid:control/cloudsecurityalliance.org/aicm@1.1.0#INP-01             # CSA AI Controls Matrix control
-secid:control/nist.gov/csf@2.0#PR.AC-1            # NIST CSF subcategory
+secid:control/nist.gov/csf@2.0#PR.AA-01           # NIST CSF subcategory
 secid:control/cisecurity.org/controls@8.0#1.1            # CIS Control
 secid:control/iso.org/27001@2022#A.8.1            # ISO 27001 Annex A control
 ```
@@ -697,7 +697,7 @@ nvd         # Not "national-vulnerability-database"
 ```
 secid:control/cloudsecurityalliance.org/ccm@4.0#IAM-12    # CSA Cloud Controls Matrix
 secid:control/cloudsecurityalliance.org/aicm@1.1.0#INP-01   # CSA AI Controls Matrix
-secid:control/nist.gov/csf@2.0#PR.AC-1                    # NIST Cybersecurity Framework
+secid:control/nist.gov/csf@2.0#PR.AA-01                   # NIST Cybersecurity Framework
 secid:weakness/owasp.org/top10@2021#A03                    # OWASP Top 10
 secid:weakness/owasp.org/llm-top10@2.0#LLM01              # OWASP LLM Top 10
 ```
@@ -816,7 +816,7 @@ Pins a specific edition of the source (database, framework, standard) itself. Us
 ```
 secid:control/cloudsecurityalliance.org/ccm@4.0#IAM-12           # CCM version 4.0
 secid:control/cisecurity.org/controls@8.0#1.1         # CIS Controls v8
-secid:control/nist.gov/csf@2.0#PR.AC-1         # NIST CSF 2.0
+secid:control/nist.gov/csf@2.0#PR.AA-01        # NIST CSF 2.0
 secid:weakness/owasp.org/top10@2021#A03        # OWASP Top 10 2021 edition
 secid:weakness/owasp.org/llm-top10@2.0#LLM01   # OWASP LLM Top 10 v2
 ```
@@ -1014,9 +1014,9 @@ secid:control/cloudsecurityalliance.org/ccm@4.0#IAM-12/implementation-guidance
 secid:control/cloudsecurityalliance.org/aicm@1.1.0#INP-01/Auditing%20Guidelines
 
 # NIST sections
-secid:control/nist.gov/csf@2.0#PR.AC-1
-secid:control/nist.gov/csf@2.0#PR.AC-1/examples
-secid:control/nist.gov/csf@2.0#PR.AC-1/informative-references
+secid:control/nist.gov/csf@2.0#PR.AA-01
+secid:control/nist.gov/csf@2.0#PR.AA-01/examples
+secid:control/nist.gov/csf@2.0#PR.AA-01/informative-references
 
 # ISO control parts
 secid:control/iso.org/27001@2022#A.8.1
@@ -1288,7 +1288,7 @@ If Red Hat uses `RHSA-2026:0932` with a colon, we use `RHSA-2026:0932` - not `RH
 | CVE | `CVE-2024-1234` (dash separator) | `secid:advisory/mitre.org/cve#CVE-2024-1234` |
 | ATT&CK | `T1059.003` (dot for sub-technique) | `secid:ttp/mitre.org/attack#T1059.003` |
 | ISO controls | `A.8.1` (dots in hierarchy) | `secid:control/iso.org/27001@2022#A.8.1` |
-| NIST CSF | `PR.AC-1` (dots and dashes) | `secid:control/nist.gov/csf@2.0#PR.AC-1` |
+| NIST CSF | `PR.AA-01` (dots and dashes) | `secid:control/nist.gov/csf@2.0#PR.AA-01` |
 | Debian | `DSA-5678-1` (dashes) | `secid:advisory/debian.org/dsa#DSA-5678-1` |
 
 **What we normalize vs what we preserve:**

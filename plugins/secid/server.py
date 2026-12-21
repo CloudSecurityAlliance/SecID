@@ -151,7 +151,7 @@ def resolve(secid: str) -> str:
       secid:advisory/mitre.org/cve#CVE-2021-44228  → CVE record URL
       secid:weakness/mitre.org/cwe#CWE-79          → CWE definition URL
       secid:ttp/mitre.org/attack#T1059.003          → ATT&CK technique URL
-      secid:control/nist.gov/csf@2.0#PR.AC-1        → NIST CSF control
+      secid:control/nist.gov/csf@2.0#PR.AA-01       → NIST CSF control
       secid:methodology/first.org/cvss@4.0           → CVSS v4.0 specification
       secid:advisory/CVE-2021-44228                  → cross-source search
     """

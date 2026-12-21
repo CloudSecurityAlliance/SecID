@@ -191,7 +191,7 @@ sources:
     urls:
       website: "https://www.nist.gov/cyberframework"
     examples:
-      - "secid:control/nist.gov/csf@2.0#PR.AC-1"
+      - "secid:control/nist.gov/csf@2.0#PR.AA-01"
 ---
 ```
 

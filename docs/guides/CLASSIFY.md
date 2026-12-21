@@ -234,7 +234,7 @@ When nothing applies, use `reference`.
 
 | Thing | SecID | Why |
 |---|---|---|
-| NIST CSF 2.0 control PR.AC-1 | `control/nist.gov/csf@2.0#PR.AC-1` | Voluntary framework stating what ought to be true |
+| NIST CSF 2.0 control PR.AA-01 | `control/nist.gov/csf@2.0#PR.AA-01` | Voluntary framework stating what ought to be true |
 | EU AI Act | `regulation/eu/europa/...` | Legally binding within its jurisdiction |
 | CVE-2021-44228 | `advisory/mitre.org/cve#CVE-2021-44228` | A specific vulnerability record |
 | CWE-79 | `weakness/mitre.org/cwe#CWE-79` | A category of mistake |
