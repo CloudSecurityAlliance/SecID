@@ -216,11 +216,11 @@ High-value, high-volume publishers whose in-scope work is spread across mixed se
 
 A **family** is a kind of document from one source: one scheme's certification reports, one numbered series, press releases. Before a family is processed, an AI tastes a small sample (5–10 documents across size and date, plus outliers) and records what the documents are, how many, how important, and whether and how to spend effort on them. Each family gets an effort tier:
 
-- **catalog only:** the reason is recorded once for the family, and every known document keeps its own ledger row pointing to that decision;
+- **catalog only:** the reason is recorded once for the family, and every known document keeps its own ledger row;
 - **light:** the generic card plus a model summary and scope decision per document;
 - **full:** a family processor that extracts identifiers, fields and structured contents deterministically, with the model kept for what is unique to each document.
 
-A tasting can include a family on sight, but excluding one needs a sample sized by the rule under *Sampling* above. Family definitions, tasting notes and processors live in the source repository's `families/` folder; the tasted documents become the processor's test cases. A document that does not fit its family's profile is flagged. See the [2026-12-20 decision](../../DECISIONS.md).
+A tasting can include a family on sight, but excluding an uncertain one needs a sample sized by the rule under *Sampling* above (a family clearly out of scope is still judged on sight and recorded as `excluded-set`). Sampled documents keep their own examined status in the ledger; the rest point to the family decision. Family definitions, tasting notes and processors live in the source repository's `families/` folder; the tasted documents become the processor's test cases. A document that does not fit its family's profile is flagged. See the [2026-12-20 decision](../../DECISIONS.md).
 
 ### Test before scaling
 
