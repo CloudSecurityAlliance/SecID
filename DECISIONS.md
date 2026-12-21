@@ -1111,6 +1111,8 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 6. **Git holds definitions, tools, judgments and processed output; S3 holds raw originals, bulk exports and large intermediates,** each linked to git by hash. Unchanged from ADR-014 and the raw-store rules; stated here because the tools now live beside the data.
 7. **A document that does not fit its family profile is flagged,** for the model or a person. New evidence reopens a family's decision.
 
+**Amended 2026-12-21 (Kurt):** the tasting is done by a frontier model (Claude or Codex), because classifying documents proved too hard for the models that run locally. It needs only a small sample. It also looks the kind of document up on the web (its Wikipedia article and the publisher's own page) and writes a **"what it is" description**: what the documents are, who issues them, what force they have, and how they differ from neighbouring families. Every data set needs that description anyway. It goes in the family's `SOURCE.md`, whose YAML header also carries a machine-readable **`caveats:`** list: known gaps and gotchas, each with what, effect, workaround and tracking issue. First instance: SecID-Data-gov `families/executive-orders/SOURCE.md` (whether each order is still in force is not known). Bulk per-document model runs stay out of scope; software assigns the SecIDs.
+
 **Alternatives considered:**
 - **One generic pipeline for every document.** Rejected: it re-derives per document what one family profile states once, at lower accuracy, and leaves the 95% bar out of reach for structured fields.
 - **Family definitions in the shared tools repository.** Rejected: a family belongs to its source, changes with it, and should be read beside that source's `SCOPE.md` and data.
@@ -1263,3 +1265,26 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 
 **Alternatives considered:**
 - **Keep the number and write `csf@1.1#PR.AC-1`.** For: the item stays the same. Against: the example would point to a superseded version.
+
+## ADR-023: Executive orders are one `regulation` source, linked to the Federal Register (#629)
+
+**Date:** 2026-12-21
+**Status:** The type was decided by Kurt; the rest by the AI.
+
+**Context:** Executive orders direct the federal government and have the force of law. The registry had them as `reference`, by a pattern that accepted any five digits, and EO 14028 alone as `regulation`. The pages on whitehouse.gov move or disappear at each change of administration.
+
+**Decision:**
+- `secid:regulation/whitehouse.gov/executive-order#14144`. The namespace is the issuer's, although the text is published elsewhere. National security memoranda are `regulation` too; OMB memoranda and national strategies are `reference`.
+- The link is the Federal Register's address by order number, `https://www.federalregister.gov/executive-order/14144`.
+- Every numbered order is listed, on any subject, so that each number people cite resolves and an unused number does not.
+- **The registry does not say whether an order is still in force.** Every order is listed the same way, and the source's notes say that status has not been checked. Kurt, 2026-12-21: status can wait; record the gap where the data set is described, in a machine-readable way. The Federal Register's disposition notes turned out to be incomplete: about 47 whole revocations appear only in the later order's text, and some "superseded" notes cover only some sections. The gap is a caveat in the data set's `SOURCE.md` header; the work is SecID-Data-Index#27.
+- The older `reference/whitehouse.gov/eo-NNNNN` and `regulation/whitehouse.gov/eo-14028` keep working and name the new source.
+
+**Alternatives considered:**
+- **`reference` for all orders.** For: many orders are not about rules, such as those on emergency boards or closing days. Against: they are legal instruments, and splitting one numbered series over two types would make the SecID hard to guess.
+- **Only security-related orders.** For: a smaller file (about 170 orders instead of 1,555). Against: a number outside the list would look as if it did not exist, and someone would have to judge each new order first.
+- **Namespace `federalregister.gov`.** For: that is where the text is. Against: the president issues the orders, and nobody looks for them under their printer.
+- **An open pattern without a list.** For: new orders resolve at once. Against: it confirms orders that do not exist and cannot say that one was revoked.
+- **Mark revoked orders from the Federal Register's notes** (the first version of this pull request). For: most of the 333 marked were right. Against: the notes miss about 47 whole revocations and overstate some partial ones, so a missing mark would read as "in force" when it is not known.
+
+**Consequences:** The list has to be refreshed when new orders are published; until then a new order is not found.

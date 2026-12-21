@@ -7,7 +7,7 @@
   "official_name": "White House / Executive Branch (regulation type)",
   "common_name": "White House",
   "alternate_names": null,
-  "notes": "US White House National Security Memoranda and other executive instruments with regulatory effect. The reference-type entry covers Executive Orders and OMB Memoranda; this regulation-type entry covers NSMs and similar directives that function as regulation.",
+  "notes": "Executive orders and national security memoranda. OMB memoranda and national strategies are in the reference-type entry.",
   "wikidata": null,
   "wikipedia": null,
   "urls": [
@@ -17,6 +17,83 @@
     }
   ],
   "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^executive-order$",
+        "(?i)^executive-orders$",
+        "(?i)^eo$"
+      ],
+      "description": "US executive orders",
+      "weight": 100,
+      "data": {
+        "official_name": "Executive Orders of the President of the United States",
+        "common_name": "EO",
+        "alternate_names": [
+          "Executive Order",
+          "E.O.",
+          "Presidential Executive Order"
+        ],
+        "description": "Orders of the US president that direct the federal government (executive agencies and officials). They have the force of law, are published in the Federal Register, and are numbered in one series across presidents. A later order or an act of Congress can amend or revoke them.",
+        "notes": "Every numbered order in the Federal Register, EO 12890 (1994) to EO 14444 (2026-12-17). Earlier orders are not listed yet. Each one links to its page in the Federal Register, the official source; whitehouse.gov pages move at each change of administration.\n\nThis entry does not say whether an order is still in force. Many have been amended, revoked or superseded, in whole or in part. The Federal Register's notes on each page say so, but they are incomplete: some revocations appear only in the text of the later order. Check the order's page, and the orders that cite it, before relying on it.",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.federalregister.gov/presidential-documents/executive-orders"
+          },
+          {
+            "type": "api",
+            "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[type][]=PRESDOCU&conditions[presidential_document_type][]=executive_order",
+            "format": "json"
+          }
+        ],
+        "examples": [
+          "14028",
+          "14144",
+          "13636",
+          "14306"
+        ]
+      },
+      "children": [
+        {
+          "patterns": [
+            "^(?:EO |EO-|E\\.O\\. |Executive Order )?(?:1289\\d|129\\d\\d|130\\d\\d|131\\d\\d|132\\d\\d|133\\d\\d|134\\d\\d|135\\d\\d|136\\d\\d|137\\d\\d|138\\d\\d|139\\d\\d|140\\d\\d|141\\d\\d|142\\d\\d|143\\d\\d|1444[0-4]|144[0-3]\\d)$"
+          ],
+          "weight": 100,
+          "description": "Executive order, by number",
+          "data": {
+            "url": "https://www.federalregister.gov/executive-order/{number}",
+            "variables": {
+              "number": {
+                "extract": "(\\d{5})$",
+                "description": "Number of the order"
+              }
+            },
+            "examples": [
+              {
+                "input": "14028",
+                "url": "https://www.federalregister.gov/executive-order/14028"
+              },
+              {
+                "input": "14144",
+                "url": "https://www.federalregister.gov/executive-order/14144"
+              },
+              {
+                "input": "13636",
+                "url": "https://www.federalregister.gov/executive-order/13636"
+              },
+              {
+                "input": "14306",
+                "url": "https://www.federalregister.gov/executive-order/14306"
+              },
+              {
+                "input": "EO 14110",
+                "url": "https://www.federalregister.gov/executive-order/14110"
+              }
+            ]
+          }
+        }
+      ]
+    },
     {
       "patterns": [
         "(?i)^nsm-ai$",
@@ -106,7 +183,7 @@
         "official_name": "Executive Order 14028 of May 12, 2021: Improving the Nation’s Cybersecurity (86 FR 26633)",
         "common_name": "EO 14028",
         "description": "Presidential Executive Order mandating federal zero-trust architecture adoption, software supply chain security (including SBOM requirements), endpoint detection and response, cloud security modernization, and cyber incident reporting by federal contractors.",
-        "notes": "Status: In force (Signed May 12, 2021; published at 86 FR 26633 on May 17, 2021; verified as of 2026-11-10).",
+        "notes": "Status: In force (Signed May 12, 2021; published at 86 FR 26633 on May 17, 2021; verified as of 2026-11-10). The same order in the full series: secid:regulation/whitehouse.gov/executive-order#14028.",
         "urls": [
           {
             "type": "source",
