@@ -1288,3 +1288,28 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **Mark revoked orders from the Federal Register's notes** (the first version of this pull request). For: most of the 333 marked were right. Against: the notes miss about 47 whole revocations and overstate some partial ones, so a missing mark would read as "in force" when it is not known.
 
 **Consequences:** The list has to be refreshed when new orders are published; until then a new order is not found.
+
+---
+
+## ADR-024: National security directives are one `regulation` source per series; NSPM's two numberings are versions (#631)
+
+**Date:** 2026-12-21
+**Status:** The type was decided by Kurt (national security memoranda are `regulation`, with executive orders). Kurt said to go ahead with these directives (2026-12-21). The rest was decided by the AI, including the two NSPM numberings as versions, proposed earlier on SecID-Data-Index#22.
+
+**Context:** Presidents issue national security directives under a name that changes with each administration: PPD and PSD (Obama), NSPM and SPD (Trump, 2017-2021), NSM and NSSM (Biden), NSPM again (Trump, from 2025). Many are classified, so a number can be known while its text is not. The NSPM numbers started again at 1 in 2025, so NSPM-5 names a 2017 memorandum on Cuba and a 2025 one that reissued it. The registry had only `reference/whitehouse.gov/nsm-N` (any number, no link) and `regulation/whitehouse.gov/nsm-ai`.
+
+**Decision:**
+- One source per series under `regulation/whitehouse.gov`, named by the abbreviation people write: `ppd#21`, `psd#10`, `nspm@2025#12`, `spd#5`, `nsm#25`, `nssm#1`. The item is the number, written `21`, `PPD-21`, `PPD 21` or `PPD21`.
+- **Every number from 1 to the highest known one is listed**, public or not. The series are numbered in order, so a gap is a directive that was never made public. A number without a public text says so (title known, fact sheet only, or nothing known) instead of being not found.
+- **NSPM's two numberings are versions of one source**, `@2017` and `@2025`, both `current`, with `version_required`. A bare `nspm#5` returns both, each labeled with its term (SecID-Service #105).
+- Links go to the official text: the Daily Compilation of Presidential Documents on govinfo.gov, whose header prints the number ("National Security Memorandum/NSM-25"). Otherwise a White House page, or a copy released under the Freedom of Information Act. A leaked classified text is never linked (PPD-20).
+- The registry does not say whether a directive is in force (as for executive orders, ADR-023).
+- The older `reference/whitehouse.gov/nsm-N` and `regulation/whitehouse.gov/nsm-ai` keep working and point to the new sources.
+
+**Alternatives considered:**
+- **One source for all directives** (`directive#PPD-21`). For: one place to look. Against: the series have different names, numbers and presidents. The abbreviation is what people cite, and `PPD-21` would need the series parsed out of the item.
+- **Separate sources for the two NSPM numberings** (`nspm-2017`, `nspm-2025`). For: no version machinery. Against: people write "NSPM-5" without a term, and the answer should show both rather than make them guess the source name.
+- **Only public directives.** For: every SecID has a link. Against: a classified directive is still cited (PPD-20, NSPM-13 of 2017), and not found would wrongly suggest it does not exist.
+- **Numbers up to a guessed limit** (any number, like the old `nsm-\d+`). Against: it confirms numbers that were never issued.
+
+**Consequences:** A new directive is not found until the list is refreshed and the highest number raised. Numbers inferred from the highest known one are a stated assumption (caveat `numbers-inferred` in the data set's `SOURCE.md`).

@@ -94,6 +94,7 @@ When the registry lists the editions of an item, its results also say which edit
 | An older edition or a draft | That edition first, then the latest one with half the weight. `message` names the latest | `found` |
 | No edition | The latest one, labeled | `found` |
 | An edition the registry does not know | The latest one. `message` says to check that it is the one needed | `related` |
+| No version, from a source that requires one | The item from each version that lists it, labeled, latest first (`nspm#5` returns `nspm@2025#5` and `nspm@2017#5`). `message` asks for `@version`. SecID-Service only so far; SecID-Server-API: [#50](https://github.com/CloudSecurityAlliance/SecID-Server-API/issues/50) | `related` when more than one version has or may have it; `found` when exactly one can |
 
 `versions_available` lists the editions the registry knows, newest first. A `version_status` that starts with `draft` marks a draft; a draft is never the latest when there is a final edition. All of these fields are optional.
 
