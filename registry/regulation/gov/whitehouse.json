@@ -96,6 +96,2094 @@
     },
     {
       "patterns": [
+        "(?i)^ppd$",
+        "(?i)^presidential-policy-directive$"
+      ],
+      "description": "US Presidential Policy Directives",
+      "weight": 100,
+      "data": {
+        "official_name": "Presidential Policy Directives",
+        "common_name": "PPD",
+        "alternate_names": [
+          "Presidential Policy Directive"
+        ],
+        "description": "The directives President Obama used for decisions on national security.",
+        "notes": "2009-2017. National security directives are issued by the president to the National Security Council and senior officials. Many are classified: a number can be known while its text is not public, and the answer then says so. Public texts link to the Daily Compilation of Presidential Documents on govinfo.gov (the official record) where it prints them, otherwise to a White House page or a copy released under the Freedom of Information Act. A number below the highest known number is taken to have been issued, because each series is numbered in order. Whether a directive is still in force is not recorded: later directives revoke or replace earlier ones, often in classified form.",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.govinfo.gov/app/collection/cpd"
+          }
+        ],
+        "examples": [
+          "PPD-1",
+          "PPD-2",
+          "PPD-6"
+        ]
+      },
+      "children": [
+        {
+          "patterns": [
+            "(?i)^(?:1|PPD-1|PPD 1|PPD1)$"
+          ],
+          "description": "PPD-1: Organization of the National Security Council System (2009-02-13)",
+          "weight": 100,
+          "data": {
+            "url": "https://irp.fas.org/offdocs/ppd/ppd-1.pdf",
+            "examples": [
+              {
+                "input": "PPD-1",
+                "url": "https://irp.fas.org/offdocs/ppd/ppd-1.pdf"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:2|PPD-2|PPD 2|PPD2)$"
+          ],
+          "description": "PPD-2: Implementation of the National Strategy for Countering Biological Threats (2009-11-23)",
+          "weight": 100,
+          "data": {
+            "url": "https://irp.fas.org/offdocs/ppd/ppd-2.pdf",
+            "examples": [
+              {
+                "input": "PPD-2",
+                "url": "https://irp.fas.org/offdocs/ppd/ppd-2.pdf"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:3|PPD-3|PPD 3|PPD3)$"
+          ],
+          "description": "PPD-3",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:4|PPD-4|PPD 4|PPD4)$"
+          ],
+          "description": "PPD-4: National Space Policy (2010-06-29)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; the White House published a fact sheet about it."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:5|PPD-5|PPD 5|PPD5)$"
+          ],
+          "description": "PPD-5",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:6|PPD-6|PPD 6|PPD6)$"
+          ],
+          "description": "PPD-6: Global Development (2010-09-22)",
+          "weight": 100,
+          "data": {
+            "url": "https://irp.fas.org/offdocs/ppd/ppd-6.pdf",
+            "examples": [
+              {
+                "input": "PPD-6",
+                "url": "https://irp.fas.org/offdocs/ppd/ppd-6.pdf"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:7|PPD-7|PPD 7|PPD7)$"
+          ],
+          "description": "PPD-7: National Terrorism Advisory System (NTAS) (2011-01-26)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:8|PPD-8|PPD 8|PPD8)$"
+          ],
+          "description": "PPD-8: National Preparedness (2011-03-30)",
+          "weight": 100,
+          "data": {
+            "url": "https://irp.fas.org/offdocs/ppd/ppd-8.pdf",
+            "examples": [
+              {
+                "input": "PPD-8",
+                "url": "https://irp.fas.org/offdocs/ppd/ppd-8.pdf"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:9|PPD-9|PPD 9|PPD9)$"
+          ],
+          "description": "PPD-9",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:10|PPD-10|PPD 10|PPD10)$"
+          ],
+          "description": "PPD-10: US Ballistic Missile Defenses",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:11|PPD-11|PPD 11|PPD11)$"
+          ],
+          "description": "PPD-11: [terms of reference for Nuclear Posture Review implementation study]",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:12|PPD-12|PPD 12|PPD12)$"
+          ],
+          "description": "PPD-12",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:13|PPD-13|PPD 13|PPD13)$"
+          ],
+          "description": "PPD-13: Political and Economic Reform in the Middle East and North Africa",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:14|PPD-14|PPD 14|PPD14)$"
+          ],
+          "description": "PPD-14: Procedures Implementing Section 1022 of the National Defense Authorization Act for Fiscal Year 2012 (2012-02-28)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-201200136",
+            "examples": [
+              {
+                "input": "PPD-14",
+                "url": "https://www.govinfo.gov/app/details/DCPD-201200136"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:15|PPD-15|PPD 15|PPD15)$"
+          ],
+          "description": "PPD-15: Implementation of the Treaty on Open Skies (2012-03-01)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:16|PPD-16|PPD 16|PPD16)$"
+          ],
+          "description": "PPD-16: U.S. Strategy for Sub-Saharan Africa (2012-06-14)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:17|PPD-17|PPD 17|PPD17)$"
+          ],
+          "description": "PPD-17: Countering Improvised Explosive Devices (2012-06-14)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:18|PPD-18|PPD 18|PPD18)$"
+          ],
+          "description": "PPD-18: National Strategy for Maritime Security",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:19|PPD-19|PPD 19|PPD19)$"
+          ],
+          "description": "PPD-19: Protecting Whistleblowers with Access to Classified Information (2012-10-10)",
+          "weight": 100,
+          "data": {
+            "url": "https://irp.fas.org/offdocs/ppd/ppd-19.pdf",
+            "examples": [
+              {
+                "input": "PPD-19",
+                "url": "https://irp.fas.org/offdocs/ppd/ppd-19.pdf"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:20|PPD-20|PPD 20|PPD20)$"
+          ],
+          "description": "PPD-20: U.S. Cyber Operations Policy (2012-10-16)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; the White House published a fact sheet about it."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:21|PPD-21|PPD 21|PPD21)$"
+          ],
+          "description": "PPD-21: Critical Infrastructure Security and Resilience (2013-02-12)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-201300092",
+            "examples": [
+              {
+                "input": "PPD-21",
+                "url": "https://www.govinfo.gov/app/details/DCPD-201300092"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:22|PPD-22|PPD 22|PPD22)$"
+          ],
+          "description": "PPD-22: National Special Security Events (2013-03-28)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:23|PPD-23|PPD 23|PPD23)$"
+          ],
+          "description": "PPD-23: Security Sector Assistance (2013-04-05)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; the White House published a fact sheet about it."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:24|PPD-24|PPD 24|PPD24)$"
+          ],
+          "description": "PPD-24: Nuclear Weapons Employment Strategy of the United States (2013-06-19)",
+          "weight": 100,
+          "data": {
+            "url": "https://obamawhitehouse.archives.gov/the-press-office/2013/06/19/fact-sheet-nuclear-weapons-employment-strategy-united-states",
+            "examples": [
+              {
+                "input": "PPD-24",
+                "url": "https://obamawhitehouse.archives.gov/the-press-office/2013/06/19/fact-sheet-nuclear-weapons-employment-strategy-united-states"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:25|PPD-25|PPD 25|PPD25)$"
+          ],
+          "description": "PPD-25: Guideline for U.S. Government Interagency Response to Terrorist Threats or Incidents in the U.S. and Overseas",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; the White House published a fact sheet about it."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:26|PPD-26|PPD 26|PPD26)$"
+          ],
+          "description": "PPD-26: National Space Transportation Policy (2013-11-21)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:27|PPD-27|PPD 27|PPD27)$"
+          ],
+          "description": "PPD-27: United States Conventional Arms Transfer Policy (2014-01-15)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-201400027",
+            "examples": [
+              {
+                "input": "PPD-27",
+                "url": "https://www.govinfo.gov/app/details/DCPD-201400027"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:28|PPD-28|PPD 28|PPD28)$"
+          ],
+          "description": "PPD-28: Signals Intelligence Activities (2014-01-17)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-201400031",
+            "examples": [
+              {
+                "input": "PPD-28",
+                "url": "https://www.govinfo.gov/app/details/DCPD-201400031"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:29|PPD-29|PPD 29|PPD29)$"
+          ],
+          "description": "PPD-29",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:30|PPD-30|PPD 30|PPD30)$"
+          ],
+          "description": "PPD-30: United States Nationals Taken Hostage Abroad and Personnel Recovery Efforts (2015-06-24)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-201500458",
+            "examples": [
+              {
+                "input": "PPD-30",
+                "url": "https://www.govinfo.gov/app/details/DCPD-201500458"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:31|PPD-31|PPD 31|PPD31)$"
+          ],
+          "description": "PPD-31",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:32|PPD-32|PPD 32|PPD32)$"
+          ],
+          "description": "PPD-32",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:33|PPD-33|PPD 33|PPD33)$"
+          ],
+          "description": "PPD-33",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:34|PPD-34|PPD 34|PPD34)$"
+          ],
+          "description": "PPD-34",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:35|PPD-35|PPD 35|PPD35)$"
+          ],
+          "description": "PPD-35: United States Nuclear Weapons Command and Control, Safety, and Security (2015-12-08)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:36|PPD-36|PPD 36|PPD36)$"
+          ],
+          "description": "PPD-36",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:37|PPD-37|PPD 37|PPD37)$"
+          ],
+          "description": "PPD-37",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:38|PPD-38|PPD 38|PPD38)$"
+          ],
+          "description": "PPD-38",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:39|PPD-39|PPD 39|PPD39)$"
+          ],
+          "description": "PPD-39",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:40|PPD-40|PPD 40|PPD40)$"
+          ],
+          "description": "PPD-40: National Continuity Policy (2016-07-15)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:41|PPD-41|PPD 41|PPD41)$"
+          ],
+          "description": "PPD-41: United States Cyber Incident Coordination (2016-07-26)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-201600495",
+            "examples": [
+              {
+                "input": "PPD-41",
+                "url": "https://www.govinfo.gov/app/details/DCPD-201600495"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:42|PPD-42|PPD 42|PPD42)$"
+          ],
+          "description": "PPD-42: Preventing and Countering Weapons of Mass Destruction Proliferation, Terrorism, and Use",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:43|PPD-43|PPD 43|PPD43)$"
+          ],
+          "description": "PPD-43: United States-Cuba Normalization (2016-10-14)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-201600699",
+            "examples": [
+              {
+                "input": "PPD-43",
+                "url": "https://www.govinfo.gov/app/details/DCPD-201600699"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:44|PPD-44|PPD 44|PPD44)$"
+          ],
+          "description": "PPD-44",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        }
+      ]
+    },
+    {
+      "patterns": [
+        "(?i)^psd$",
+        "(?i)^presidential-study-directive$"
+      ],
+      "description": "US Presidential Study Directives",
+      "weight": 100,
+      "data": {
+        "official_name": "Presidential Study Directives",
+        "common_name": "PSD",
+        "alternate_names": [
+          "Presidential Study Directive"
+        ],
+        "description": "The directives President Obama used to start a policy review on national security.",
+        "notes": "2009-2017. National security directives are issued by the president to the National Security Council and senior officials. Many are classified: a number can be known while its text is not public, and the answer then says so. Public texts link to the Daily Compilation of Presidential Documents on govinfo.gov (the official record) where it prints them, otherwise to a White House page or a copy released under the Freedom of Information Act. A number below the highest known number is taken to have been issued, because each series is numbered in order. Whether a directive is still in force is not recorded: later directives revoke or replace earlier ones, often in classified form.",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.govinfo.gov/app/collection/cpd"
+          }
+        ],
+        "examples": [
+          "PSD-1",
+          "PSD-8",
+          "PSD-10"
+        ]
+      },
+      "children": [
+        {
+          "patterns": [
+            "(?i)^(?:1|PSD-1|PSD 1|PSD1)$"
+          ],
+          "description": "PSD-1: Organizing for Homeland Security and Counterterrorism (2009-02-23)",
+          "weight": 100,
+          "data": {
+            "url": "https://irp.fas.org/offdocs/psd/psd-1.pdf",
+            "examples": [
+              {
+                "input": "PSD-1",
+                "url": "https://irp.fas.org/offdocs/psd/psd-1.pdf"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:2|PSD-2|PSD 2|PSD2)$"
+          ],
+          "description": "PSD-2: [on classified space activities]",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:3|PSD-3|PSD 3|PSD3)$"
+          ],
+          "description": "PSD-3: National Space Policy Review (2009-05-14)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:4|PSD-4|PSD 4|PSD4)$"
+          ],
+          "description": "PSD-4: 2010 Nuclear Posture Review (2009-05-21)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:5|PSD-5|PSD 5|PSD5)$"
+          ],
+          "description": "PSD-5",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:6|PSD-6|PSD 6|PSD6)$"
+          ],
+          "description": "PSD-6: 2010 Quadrennial Defense Review (2009-07-30)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:7|PSD-7|PSD 7|PSD7)$"
+          ],
+          "description": "PSD-7: U.S. Global Development Policy (2009-08-31)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:8|PSD-8|PSD 8|PSD8)$"
+          ],
+          "description": "PSD-8: Export Control Reform (2009-12-21)",
+          "weight": 100,
+          "data": {
+            "url": "https://irp.fas.org/offdocs/psd/psd-8.pdf",
+            "examples": [
+              {
+                "input": "PSD-8",
+                "url": "https://irp.fas.org/offdocs/psd/psd-8.pdf"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:9|PSD-9|PSD 9|PSD9)$"
+          ],
+          "description": "PSD-9: Strengthening our Military Families: Meeting America's Commitment (2010-05-11)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; the White House published a fact sheet about it."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:10|PSD-10|PSD 10|PSD10)$"
+          ],
+          "description": "PSD-10: Creation of an Interagency Atrocities Prevention Board and Corresponding Interagency Review (2011-08-04)",
+          "weight": 100,
+          "data": {
+            "url": "https://irp.fas.org/offdocs/psd/psd-10.html",
+            "examples": [
+              {
+                "input": "PSD-10",
+                "url": "https://irp.fas.org/offdocs/psd/psd-10.html"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "patterns": [
+        "(?i)^nspm$",
+        "(?i)^national-security-presidential-memorandum$"
+      ],
+      "description": "US National Security Presidential Memoranda",
+      "weight": 100,
+      "data": {
+        "official_name": "National Security Presidential Memoranda",
+        "common_name": "NSPM",
+        "alternate_names": [
+          "National Security Presidential Memorandum"
+        ],
+        "description": "The directives President Trump uses for decisions on national security. The numbers started again at 1 in 2025, so each number names two memoranda: write @2017 for the first term (2017-2021) and @2025 for the second.",
+        "notes": "2017-2021 and 2025-. National security directives are issued by the president to the National Security Council and senior officials. Many are classified: a number can be known while its text is not public, and the answer then says so. Public texts link to the Daily Compilation of Presidential Documents on govinfo.gov (the official record) where it prints them, otherwise to a White House page or a copy released under the Freedom of Information Act. A number below the highest known number is taken to have been issued, because each series is numbered in order. Whether a directive is still in force is not recorded: later directives revoke or replace earlier ones, often in classified form.",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.govinfo.gov/app/collection/cpd"
+          }
+        ],
+        "examples": [
+          "NSPM-1",
+          "NSPM-2",
+          "NSPM-3"
+        ],
+        "version_required": true,
+        "versions_available": [
+          {
+            "version": "2017",
+            "release_date": "2017-01-20",
+            "status": "current",
+            "note": "First Trump administration, 2017-2021"
+          },
+          {
+            "version": "2025",
+            "release_date": "2025-01-20",
+            "status": "current",
+            "note": "Second Trump administration, from 2025"
+          }
+        ],
+        "version_disambiguation": "The numbers started again in 2025: @2017 is the first Trump administration, @2025 the second."
+      },
+      "children": [
+        {
+          "patterns": [
+            "^2017$"
+          ],
+          "description": "National Security Presidential Memoranda, First Trump administration, 2017-2021",
+          "weight": 100,
+          "data": {
+            "type": "version",
+            "official_name": "National Security Presidential Memoranda, First Trump administration, 2017-2021"
+          },
+          "children": [
+            {
+              "patterns": [
+                "(?i)^(?:1|NSPM-1|NSPM 1|NSPM1)$"
+              ],
+              "description": "NSPM-1: Rebuilding the U.S. Armed Forces (2017-01-27)",
+              "weight": 100,
+              "data": {
+                "url": "https://irp.fas.org/offdocs/nspm/nspm-1.html",
+                "examples": [
+                  {
+                    "input": "NSPM-1",
+                    "url": "https://irp.fas.org/offdocs/nspm/nspm-1.html"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:2|NSPM-2|NSPM 2|NSPM2)$"
+              ],
+              "description": "NSPM-2: Organization of the National Security Council and the Homeland Security Council (2017-01-28)",
+              "weight": 100,
+              "data": {
+                "url": "https://irp.fas.org/offdocs/nspm/nspm-2.pdf",
+                "examples": [
+                  {
+                    "input": "NSPM-2",
+                    "url": "https://irp.fas.org/offdocs/nspm/nspm-2.pdf"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:3|NSPM-3|NSPM 3|NSPM3)$"
+              ],
+              "description": "NSPM-3: Plan to Defeat the Islamic State of Iraq and Syria (2017-01-28)",
+              "weight": 100,
+              "data": {
+                "url": "https://irp.fas.org/offdocs/nspm/nspm-3.pdf",
+                "examples": [
+                  {
+                    "input": "NSPM-3",
+                    "url": "https://irp.fas.org/offdocs/nspm/nspm-3.pdf"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:4|NSPM-4|NSPM 4|NSPM4)$"
+              ],
+              "description": "NSPM-4: Organization of the National Security Council, the Homeland Security Council, and Subcommittees (2017-04-04)",
+              "weight": 100,
+              "data": {
+                "url": "https://irp.fas.org/offdocs/nspm/nspm-4.pdf",
+                "examples": [
+                  {
+                    "input": "NSPM-4",
+                    "url": "https://irp.fas.org/offdocs/nspm/nspm-4.pdf"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:5|NSPM-5|NSPM 5|NSPM5)$"
+              ],
+              "description": "NSPM-5: Strengthening the Policy of the United States Toward Cuba (2017-06-16)",
+              "weight": 100,
+              "data": {
+                "url": "https://irp.fas.org/offdocs/nspm/nspm-5.pdf",
+                "examples": [
+                  {
+                    "input": "NSPM-5",
+                    "url": "https://irp.fas.org/offdocs/nspm/nspm-5.pdf"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:6|NSPM-6|NSPM 6|NSPM6)$"
+              ],
+              "description": "NSPM-6",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:7|NSPM-7|NSPM 7|NSPM7)$"
+              ],
+              "description": "NSPM-7: Integration, Sharing, and Use of National Security Threat Actor Information to Protect Americans (2017-10-04)",
+              "weight": 100,
+              "data": {
+                "url": "https://irp.fas.org/offdocs/nspm/nspm-7.pdf",
+                "examples": [
+                  {
+                    "input": "NSPM-7",
+                    "url": "https://irp.fas.org/offdocs/nspm/nspm-7.pdf"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:8|NSPM-8|NSPM 8|NSPM8)$"
+              ],
+              "description": "NSPM-8",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:9|NSPM-9|NSPM 9|NSPM9)$"
+              ],
+              "description": "NSPM-9: Optimizing the Use of Federal Government Information in Support of the National Vetting Enterprise (2018-02-06)",
+              "weight": 100,
+              "data": {
+                "url": "https://www.govinfo.gov/app/details/DCPD-201800078",
+                "examples": [
+                  {
+                    "input": "NSPM-9",
+                    "url": "https://www.govinfo.gov/app/details/DCPD-201800078"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:10|NSPM-10|NSPM 10|NSPM10)$"
+              ],
+              "description": "NSPM-10: United States Conventional Arms Transfer Policy (2018-04-19)",
+              "weight": 100,
+              "data": {
+                "url": "https://www.govinfo.gov/app/details/DCPD-201800254",
+                "examples": [
+                  {
+                    "input": "NSPM-10",
+                    "url": "https://www.govinfo.gov/app/details/DCPD-201800254"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:11|NSPM-11|NSPM 11|NSPM11)$"
+              ],
+              "description": "NSPM-11: Ceasing United States Participation in the Joint Comprehensive Plan of Action and Taking Additional Action To Counter Iran's Malign Influence and Deny Iran All Paths to a Nuclear Weapon (2018-05-08)",
+              "weight": 100,
+              "data": {
+                "url": "https://www.govinfo.gov/app/details/DCPD-201800311",
+                "examples": [
+                  {
+                    "input": "NSPM-11",
+                    "url": "https://www.govinfo.gov/app/details/DCPD-201800311"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:12|NSPM-12|NSPM 12|NSPM12)$"
+              ],
+              "description": "NSPM-12",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:13|NSPM-13|NSPM 13|NSPM13)$"
+              ],
+              "description": "NSPM-13: United States Cyber Operations Policy",
+              "weight": 100,
+              "data": {
+                "note": "The directive is not public; its title is known from public reporting."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:14|NSPM-14|NSPM 14|NSPM14)$"
+              ],
+              "description": "NSPM-14: Support for National Biodefense (2018-09-18)",
+              "weight": 100,
+              "data": {
+                "url": "https://www.govinfo.gov/app/details/DCPD-201800608",
+                "examples": [
+                  {
+                    "input": "NSPM-14",
+                    "url": "https://www.govinfo.gov/app/details/DCPD-201800608"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:15|NSPM-15|NSPM 15|NSPM15)$"
+              ],
+              "description": "NSPM-15",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:16|NSPM-16|NSPM 16|NSPM16)$"
+              ],
+              "description": "NSPM-16: Promoting Women's Global Development and Prosperity (2019-02-07)",
+              "weight": 100,
+              "data": {
+                "url": "https://www.govinfo.gov/app/details/DCPD-201900068",
+                "examples": [
+                  {
+                    "input": "NSPM-16",
+                    "url": "https://www.govinfo.gov/app/details/DCPD-201900068"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:17|NSPM-17|NSPM 17|NSPM17)$"
+              ],
+              "description": "NSPM-17",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:18|NSPM-18|NSPM 18|NSPM18)$"
+              ],
+              "description": "NSPM-18",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:19|NSPM-19|NSPM 19|NSPM19)$"
+              ],
+              "description": "NSPM-19",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:20|NSPM-20|NSPM 20|NSPM20)$"
+              ],
+              "description": "NSPM-20: Launch of Spacecraft Containing Space Nuclear Systems (2019-08-20)",
+              "weight": 100,
+              "data": {
+                "url": "https://www.govinfo.gov/app/details/DCPD-201900558",
+                "examples": [
+                  {
+                    "input": "NSPM-20",
+                    "url": "https://www.govinfo.gov/app/details/DCPD-201900558"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:21|NSPM-21|NSPM 21|NSPM21)$"
+              ],
+              "description": "NSPM-21: [amending NSPM 13]",
+              "weight": 100,
+              "data": {
+                "note": "The directive is not public; its title is known from public reporting."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:22|NSPM-22|NSPM 22|NSPM22)$"
+              ],
+              "description": "NSPM-22",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:23|NSPM-23|NSPM 23|NSPM23)$"
+              ],
+              "description": "NSPM-23",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:24|NSPM-24|NSPM 24|NSPM24)$"
+              ],
+              "description": "NSPM-24",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:25|NSPM-25|NSPM 25|NSPM25)$"
+              ],
+              "description": "NSPM-25",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:26|NSPM-26|NSPM 26|NSPM26)$"
+              ],
+              "description": "NSPM-26",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:27|NSPM-27|NSPM 27|NSPM27)$"
+              ],
+              "description": "NSPM-27: Status of Presidential Directives on Arms Control",
+              "weight": 100,
+              "data": {
+                "note": "The directive is not public; its title is known from public reporting."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:28|NSPM-28|NSPM 28|NSPM28)$"
+              ],
+              "description": "NSPM-28: The National Operations Security Program (2021-01-13)",
+              "weight": 100,
+              "data": {
+                "note": "The directive is not public; its title is known from public reporting."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:29|NSPM-29|NSPM 29|NSPM29)$"
+              ],
+              "description": "NSPM-29",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:30|NSPM-30|NSPM 30|NSPM30)$"
+              ],
+              "description": "NSPM-30",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:31|NSPM-31|NSPM 31|NSPM31)$"
+              ],
+              "description": "NSPM-31: United States Stockpile Stewardship and Nuclear Testing",
+              "weight": 100,
+              "data": {
+                "note": "The directive is not public; its title is known from public reporting."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:32|NSPM-32|NSPM 32|NSPM32)$"
+              ],
+              "description": "NSPM-32",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:33|NSPM-33|NSPM 33|NSPM33)$"
+              ],
+              "description": "NSPM-33: United States Government-Supported Research and Development National Security Policy (2021-01-14)",
+              "weight": 100,
+              "data": {
+                "url": "https://irp.fas.org/offdocs/nspm/nspm-33.pdf",
+                "examples": [
+                  {
+                    "input": "NSPM-33",
+                    "url": "https://irp.fas.org/offdocs/nspm/nspm-33.pdf"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:34|NSPM-34|NSPM 34|NSPM34)$"
+              ],
+              "description": "NSPM-34: [designating the National and Nuclear Risk Reduction Center]",
+              "weight": 100,
+              "data": {
+                "note": "The directive is not public; its title is known from public reporting."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:35|NSPM-35|NSPM 35|NSPM35)$"
+              ],
+              "description": "NSPM-35: National Technical Nuclear Forensics",
+              "weight": 100,
+              "data": {
+                "note": "The directive is not public; its title is known from public reporting."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:36|NSPM-36|NSPM 36|NSPM36)$"
+              ],
+              "description": "NSPM-36: Guidelines for United States Government Interagency Response to Terrorist Incidents in the United States and Overseas",
+              "weight": 100,
+              "data": {
+                "note": "The directive is not public; its title is known from public reporting."
+              }
+            }
+          ]
+        },
+        {
+          "patterns": [
+            "^2025$"
+          ],
+          "description": "National Security Presidential Memoranda, Second Trump administration, from 2025",
+          "weight": 100,
+          "data": {
+            "type": "version",
+            "official_name": "National Security Presidential Memoranda, Second Trump administration, from 2025"
+          },
+          "children": [
+            {
+              "patterns": [
+                "(?i)^(?:1|NSPM-1|NSPM 1|NSPM1)$"
+              ],
+              "description": "NSPM-1: Organization of the National Security Council and Subcommittees (2025-01-20)",
+              "weight": 100,
+              "data": {
+                "url": "https://www.govinfo.gov/app/details/DCPD-202500151",
+                "examples": [
+                  {
+                    "input": "NSPM-1",
+                    "url": "https://www.govinfo.gov/app/details/DCPD-202500151"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:2|NSPM-2|NSPM 2|NSPM2)$"
+              ],
+              "description": "NSPM-2: Imposing Maximum Pressure on the Government of the Islamic Republic of Iran, Denying Iran All Paths to a Nuclear Weapon, and Countering Iran's Malign Influence (2025-02-04)",
+              "weight": 100,
+              "data": {
+                "url": "https://www.govinfo.gov/app/details/DCPD-202500223",
+                "examples": [
+                  {
+                    "input": "NSPM-2",
+                    "url": "https://www.govinfo.gov/app/details/DCPD-202500223"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:3|NSPM-3|NSPM 3|NSPM3)$"
+              ],
+              "description": "NSPM-3: America First Investment Policy (2025-02-21)",
+              "weight": 100,
+              "data": {
+                "url": "https://irp.fas.org/offdocs/47-nspm/nspm-3.pdf",
+                "examples": [
+                  {
+                    "input": "NSPM-3",
+                    "url": "https://irp.fas.org/offdocs/47-nspm/nspm-3.pdf"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:4|NSPM-4|NSPM 4|NSPM4)$"
+              ],
+              "description": "NSPM-4: Military Mission for Sealing the Southern Border of the United States and Repelling Invasions (2025-04-11)",
+              "weight": 100,
+              "data": {
+                "url": "https://www.govinfo.gov/app/details/DCPD-202500471",
+                "examples": [
+                  {
+                    "input": "NSPM-4",
+                    "url": "https://www.govinfo.gov/app/details/DCPD-202500471"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:5|NSPM-5|NSPM 5|NSPM5)$"
+              ],
+              "description": "NSPM-5: Reissuance of and Amendments to National Security Presidential Memorandum 5 on Strengthening the Policy of the United States Toward Cuba (2025-06-30)",
+              "weight": 100,
+              "data": {
+                "url": "https://www.govinfo.gov/app/details/DCPD-202500726",
+                "examples": [
+                  {
+                    "input": "NSPM-5",
+                    "url": "https://www.govinfo.gov/app/details/DCPD-202500726"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:6|NSPM-6|NSPM 6|NSPM6)$"
+              ],
+              "description": "NSPM-6",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:7|NSPM-7|NSPM 7|NSPM7)$"
+              ],
+              "description": "NSPM-7: Countering Domestic Terrorism and Organized Political Violence (2025-09-25)",
+              "weight": 100,
+              "data": {
+                "url": "https://irp.fas.org/offdocs/47-nspm/nspm-7.pdf",
+                "examples": [
+                  {
+                    "input": "NSPM-7",
+                    "url": "https://irp.fas.org/offdocs/47-nspm/nspm-7.pdf"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:8|NSPM-8|NSPM 8|NSPM8)$"
+              ],
+              "description": "NSPM-8: Use of Available Department of War Funds for Military Pay and Allowances During the Lapse in Annual Appropriations (2025-10-15)",
+              "weight": 100,
+              "data": {
+                "url": "https://www.govinfo.gov/app/details/DCPD-202501017",
+                "examples": [
+                  {
+                    "input": "NSPM-8",
+                    "url": "https://www.govinfo.gov/app/details/DCPD-202501017"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:9|NSPM-9|NSPM 9|NSPM9)$"
+              ],
+              "description": "NSPM-9",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:10|NSPM-10|NSPM 10|NSPM10)$"
+              ],
+              "description": "NSPM-10",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:11|NSPM-11|NSPM 11|NSPM11)$"
+              ],
+              "description": "NSPM-11: Artificial Intelligence in the National Security Enterprise (2026-06-05)",
+              "weight": 100,
+              "data": {
+                "url": "https://www.govinfo.gov/app/details/DCPD-202600387",
+                "examples": [
+                  {
+                    "input": "NSPM-11",
+                    "url": "https://www.govinfo.gov/app/details/DCPD-202600387"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:12|NSPM-12|NSPM 12|NSPM12)$"
+              ],
+              "description": "NSPM-12: National Policy for the Cybersecurity of National Security Systems (2026-06-12)",
+              "weight": 100,
+              "data": {
+                "url": "https://www.govinfo.gov/app/details/DCPD-202600402",
+                "examples": [
+                  {
+                    "input": "NSPM-12",
+                    "url": "https://www.govinfo.gov/app/details/DCPD-202600402"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:13|NSPM-13|NSPM 13|NSPM13)$"
+              ],
+              "description": "NSPM-13: Expanding Capabilities to Combat Transnational Cyber-Enabled Crime (2026-08-12)",
+              "weight": 100,
+              "data": {
+                "url": "https://irp.fas.org/offdocs/47-nspm/nspm-cyber-crime.pdf",
+                "examples": [
+                  {
+                    "input": "NSPM-13",
+                    "url": "https://irp.fas.org/offdocs/47-nspm/nspm-cyber-crime.pdf"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:14|NSPM-14|NSPM 14|NSPM14)$"
+              ],
+              "description": "NSPM-14",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:15|NSPM-15|NSPM 15|NSPM15)$"
+              ],
+              "description": "NSPM-15",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:16|NSPM-16|NSPM 16|NSPM16)$"
+              ],
+              "description": "NSPM-16",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:17|NSPM-17|NSPM 17|NSPM17)$"
+              ],
+              "description": "NSPM-17: National Space Transportation Policy (2026-08-20)",
+              "weight": 100,
+              "data": {
+                "url": "https://www.govinfo.gov/app/details/DCPD-202600548",
+                "examples": [
+                  {
+                    "input": "NSPM-17",
+                    "url": "https://www.govinfo.gov/app/details/DCPD-202600548"
+                  }
+                ]
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:18|NSPM-18|NSPM 18|NSPM18)$"
+              ],
+              "description": "NSPM-18",
+              "weight": 100,
+              "data": {
+                "note": "The number was issued, but the directive is not public and its subject is not known."
+              }
+            },
+            {
+              "patterns": [
+                "(?i)^(?:19|NSPM-19|NSPM 19|NSPM19)$"
+              ],
+              "description": "NSPM-19: Strengthening American Cybersecurity in the Era of Super Intelligence (2026-12-11)",
+              "weight": 100,
+              "data": {
+                "url": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/",
+                "examples": [
+                  {
+                    "input": "NSPM-19",
+                    "url": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patterns": [
+        "(?i)^spd$",
+        "(?i)^space-policy-directive$"
+      ],
+      "description": "US Space Policy Directives",
+      "weight": 100,
+      "data": {
+        "official_name": "Space Policy Directives",
+        "common_name": "SPD",
+        "alternate_names": [
+          "Space Policy Directive"
+        ],
+        "description": "President Trump's directives on space policy.",
+        "notes": "2017-2021. National security directives are issued by the president to the National Security Council and senior officials. Many are classified: a number can be known while its text is not public, and the answer then says so. Public texts link to the Daily Compilation of Presidential Documents on govinfo.gov (the official record) where it prints them, otherwise to a White House page or a copy released under the Freedom of Information Act. A number below the highest known number is taken to have been issued, because each series is numbered in order. Whether a directive is still in force is not recorded: later directives revoke or replace earlier ones, often in classified form.",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.govinfo.gov/app/collection/cpd"
+          }
+        ],
+        "examples": [
+          "SPD-1",
+          "SPD-2",
+          "SPD-3"
+        ]
+      },
+      "children": [
+        {
+          "patterns": [
+            "(?i)^(?:1|SPD-1|SPD 1|SPD1)$"
+          ],
+          "description": "SPD-1: Reinvigorating America's Human Space Exploration Program (2017-12-11)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-201700902",
+            "examples": [
+              {
+                "input": "SPD-1",
+                "url": "https://www.govinfo.gov/app/details/DCPD-201700902"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:2|SPD-2|SPD 2|SPD2)$"
+          ],
+          "description": "SPD-2: Streamlining Regulations on Commercial Use of Space (2018-05-24)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-201800372",
+            "examples": [
+              {
+                "input": "SPD-2",
+                "url": "https://www.govinfo.gov/app/details/DCPD-201800372"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:3|SPD-3|SPD 3|SPD3)$"
+          ],
+          "description": "SPD-3: National Space Traffic Management Policy (2018-06-18)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-201800431",
+            "examples": [
+              {
+                "input": "SPD-3",
+                "url": "https://www.govinfo.gov/app/details/DCPD-201800431"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:4|SPD-4|SPD 4|SPD4)$"
+          ],
+          "description": "SPD-4: Establishment of the United States Space Force (2019-02-19)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-201900088",
+            "examples": [
+              {
+                "input": "SPD-4",
+                "url": "https://www.govinfo.gov/app/details/DCPD-201900088"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:5|SPD-5|SPD 5|SPD5)$"
+          ],
+          "description": "SPD-5: Cybersecurity Principles for Space Systems (2020-09-04)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202000653",
+            "examples": [
+              {
+                "input": "SPD-5",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202000653"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:6|SPD-6|SPD 6|SPD6)$"
+          ],
+          "description": "SPD-6: National Strategy for Space Nuclear Power and Propulsion (2020-12-16)",
+          "weight": 100,
+          "data": {
+            "url": "https://irp.fas.org/offdocs/nspm/spd-6.pdf",
+            "examples": [
+              {
+                "input": "SPD-6",
+                "url": "https://irp.fas.org/offdocs/nspm/spd-6.pdf"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:7|SPD-7|SPD 7|SPD7)$"
+          ],
+          "description": "SPD-7: United States Space-Based Positioning, Navigation, and Timing Policy (2021-01-15)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202100025",
+            "examples": [
+              {
+                "input": "SPD-7",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202100025"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "patterns": [
+        "(?i)^nsm$",
+        "(?i)^national-security-memorandum$"
+      ],
+      "description": "US National Security Memoranda",
+      "weight": 100,
+      "data": {
+        "official_name": "National Security Memoranda",
+        "common_name": "NSM",
+        "alternate_names": [
+          "National Security Memorandum"
+        ],
+        "description": "The directives President Biden used for decisions on national security.",
+        "notes": "2021-2025. National security directives are issued by the president to the National Security Council and senior officials. Many are classified: a number can be known while its text is not public, and the answer then says so. Public texts link to the Daily Compilation of Presidential Documents on govinfo.gov (the official record) where it prints them, otherwise to a White House page or a copy released under the Freedom of Information Act. A number below the highest known number is taken to have been issued, because each series is numbered in order. Whether a directive is still in force is not recorded: later directives revoke or replace earlier ones, often in classified form.",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.govinfo.gov/app/collection/cpd"
+          }
+        ],
+        "examples": [
+          "NSM-1",
+          "NSM-2",
+          "NSM-3"
+        ]
+      },
+      "children": [
+        {
+          "patterns": [
+            "(?i)^(?:1|NSM-1|NSM 1|NSM1)$"
+          ],
+          "description": "NSM-1: United States Global Leadership to Strengthen the International COVID-19 Response and to Advance Global Health Security and Biological Preparedness (2021-01-21)",
+          "weight": 100,
+          "data": {
+            "url": "https://irp.fas.org/offdocs/nsm/nsm-1.pdf",
+            "examples": [
+              {
+                "input": "NSM-1",
+                "url": "https://irp.fas.org/offdocs/nsm/nsm-1.pdf"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:2|NSM-2|NSM 2|NSM2)$"
+          ],
+          "description": "NSM-2: Renewing the National Security Council System (2021-02-04)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202100121",
+            "examples": [
+              {
+                "input": "NSM-2",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202100121"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:3|NSM-3|NSM 3|NSM3)$"
+          ],
+          "description": "NSM-3: Revitalizing America's Foreign Policy and National Security Workforce, Institutions, and Partnerships (2021-02-04)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202100122",
+            "examples": [
+              {
+                "input": "NSM-3",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202100122"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:4|NSM-4|NSM 4|NSM4)$"
+          ],
+          "description": "NSM-4: Advancing the Human Rights of Lesbian, Gay, Bisexual, Transgender, Queer, and Intersex Persons Around the World (2021-02-04)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202100806",
+            "examples": [
+              {
+                "input": "NSM-4",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202100806"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:5|NSM-5|NSM 5|NSM5)$"
+          ],
+          "description": "NSM-5: Improving Cybersecurity for Critical Infrastructure Control Systems (2021-07-28)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202100622",
+            "examples": [
+              {
+                "input": "NSM-5",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202100622"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:6|NSM-6|NSM 6|NSM6)$"
+          ],
+          "description": "NSM-6",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:7|NSM-7|NSM 7|NSM7)$"
+          ],
+          "description": "NSM-7: United States Stockpile Stewardship, Nuclear Testing, and Nuclear Explosion Monitoring",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; its title is known from public reporting."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:8|NSM-8|NSM 8|NSM8)$"
+          ],
+          "description": "NSM-8: Improving the Cybersecurity of National Security, Department of Defense, and Intelligence Community Systems (2022-01-19)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202200025",
+            "examples": [
+              {
+                "input": "NSM-8",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202200025"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:9|NSM-9|NSM 9|NSM9)$"
+          ],
+          "description": "NSM-9",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:10|NSM-10|NSM 10|NSM10)$"
+          ],
+          "description": "NSM-10: Promoting United States Leadership in Quantum Computing While Mitigating Risks to Vulnerable Cryptographic Systems (2022-05-04)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202200355",
+            "examples": [
+              {
+                "input": "NSM-10",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202200355"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:11|NSM-11|NSM 11|NSM11)$"
+          ],
+          "description": "NSM-11: Combating Illegal, Unreported, and Unregulated Fishing and Associated Labor Abuses (2022-06-27)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202200566",
+            "examples": [
+              {
+                "input": "NSM-11",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202200566"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:12|NSM-12|NSM 12|NSM12)$"
+          ],
+          "description": "NSM-12: President's Intelligence Priorities (2022-07-12)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202200612",
+            "examples": [
+              {
+                "input": "NSM-12",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202200612"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:13|NSM-13|NSM 13|NSM13)$"
+          ],
+          "description": "NSM-13",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:14|NSM-14|NSM 14|NSM14)$"
+          ],
+          "description": "NSM-14: Partial Revocation of Presidential Policy Directive 28 (2022-10-07)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202200895",
+            "examples": [
+              {
+                "input": "NSM-14",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202200895"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:15|NSM-15|NSM 15|NSM15)$"
+          ],
+          "description": "NSM-15: Countering Biological Threats, Enhancing Pandemic Preparedness, and Achieving Global Health Security (2022-10-18)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202200938",
+            "examples": [
+              {
+                "input": "NSM-15",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202200938"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:16|NSM-16|NSM 16|NSM16)$"
+          ],
+          "description": "NSM-16: Strengthening the Security and Resilience of United States Food and Agriculture (2022-11-10)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202201030",
+            "examples": [
+              {
+                "input": "NSM-16",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202201030"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:17|NSM-17|NSM 17|NSM17)$"
+          ],
+          "description": "NSM-17",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:18|NSM-18|NSM 18|NSM18)$"
+          ],
+          "description": "NSM-18: United States Conventional Arms Transfer Policy (2023-02-23)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202300133",
+            "examples": [
+              {
+                "input": "NSM-18",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202300133"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:19|NSM-19|NSM 19|NSM19)$"
+          ],
+          "description": "NSM-19: Strategy To Counter Weapons of Mass Destruction Terrorism and Advance Nuclear and Radioactive Material Security (2023-03-02)",
+          "weight": 100,
+          "data": {
+            "note": "The directive is not public; the White House published a fact sheet about it."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:20|NSM-20|NSM 20|NSM20)$"
+          ],
+          "description": "NSM-20: Safeguards and Accountability With Respect to Transferred Defense Articles and Defense Services (2024-02-08)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202400098",
+            "examples": [
+              {
+                "input": "NSM-20",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202400098"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:21|NSM-21|NSM 21|NSM21)$"
+          ],
+          "description": "NSM-21",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:22|NSM-22|NSM 22|NSM22)$"
+          ],
+          "description": "NSM-22: Critical Infrastructure Security and Resilience (2024-04-30)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202400358",
+            "examples": [
+              {
+                "input": "NSM-22",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202400358"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:23|NSM-23|NSM 23|NSM23)$"
+          ],
+          "description": "NSM-23: United States Policy on the Antarctic Region (2024-05-17)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202400429",
+            "examples": [
+              {
+                "input": "NSM-23",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202400429"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:24|NSM-24|NSM 24|NSM24)$"
+          ],
+          "description": "NSM-24: Prioritizing the Strategic Disruption of the Supply Chain for Illicit Fentanyl and Synthetic Opioids Through a Coordinated, Whole-of-Government, Information-Driven Effort (2024-07-31)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202400663",
+            "examples": [
+              {
+                "input": "NSM-24",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202400663"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:25|NSM-25|NSM 25|NSM25)$"
+          ],
+          "description": "NSM-25: Advancing the United States' Leadership in Artificial Intelligence; Harnessing Artificial Intelligence To Fulfill National Security Objectives; and Fostering the Safety, Security, and Trustworthiness of Artificial Intelligence (2024-10-24)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202400945",
+            "examples": [
+              {
+                "input": "NSM-25",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202400945"
+              }
+            ]
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:26|NSM-26|NSM 26|NSM26)$"
+          ],
+          "description": "NSM-26",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:27|NSM-27|NSM 27|NSM27)$"
+          ],
+          "description": "NSM-27",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:28|NSM-28|NSM 28|NSM28)$"
+          ],
+          "description": "NSM-28",
+          "weight": 100,
+          "data": {
+            "note": "The number was issued, but the directive is not public and its subject is not known."
+          }
+        },
+        {
+          "patterns": [
+            "(?i)^(?:29|NSM-29|NSM 29|NSM29)$"
+          ],
+          "description": "NSM-29: Revocation of National Security Presidential Memorandum 5 (2025-01-14)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202500063",
+            "examples": [
+              {
+                "input": "NSM-29",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202500063"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "patterns": [
+        "(?i)^nssm$",
+        "(?i)^national-security-study-memorandum$"
+      ],
+      "description": "US National Security Study Memoranda",
+      "weight": 100,
+      "data": {
+        "official_name": "National Security Study Memoranda",
+        "common_name": "NSSM",
+        "alternate_names": [
+          "National Security Study Memorandum"
+        ],
+        "description": "The directives President Biden used to start a policy review on national security.",
+        "notes": "2021-2025. National security directives are issued by the president to the National Security Council and senior officials. Many are classified: a number can be known while its text is not public, and the answer then says so. Public texts link to the Daily Compilation of Presidential Documents on govinfo.gov (the official record) where it prints them, otherwise to a White House page or a copy released under the Freedom of Information Act. A number below the highest known number is taken to have been issued, because each series is numbered in order. Whether a directive is still in force is not recorded: later directives revoke or replace earlier ones, often in classified form.",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.govinfo.gov/app/collection/cpd"
+          }
+        ],
+        "examples": [
+          "NSSM-1"
+        ]
+      },
+      "children": [
+        {
+          "patterns": [
+            "(?i)^(?:1|NSSM-1|NSSM 1|NSSM1)$"
+          ],
+          "description": "NSSM-1: Establishing the Fight Against Corruption as a Core United States National Security Interest (2021-06-03)",
+          "weight": 100,
+          "data": {
+            "url": "https://www.govinfo.gov/app/details/DCPD-202100467",
+            "examples": [
+              {
+                "input": "NSSM-1",
+                "url": "https://www.govinfo.gov/app/details/DCPD-202100467"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "patterns": [
         "(?i)^nsm-ai$",
         "(?i)^nsm-ai(-framework)?$"
       ],
@@ -106,7 +2194,7 @@
         "common_name": "NSM AI",
         "alternate_names": null,
         "description": "The October 2024 National Security Memorandum on Advancing US Leadership in Artificial Intelligence; harnessing AI to fulfill national security objectives; and fostering the safety, security, and trustworthiness of AI.",
-        "notes": "",
+        "notes": "This is NSM-25 in the full series: secid:regulation/whitehouse.gov/nsm#25.",
         "urls": [
           {
             "type": "website",
