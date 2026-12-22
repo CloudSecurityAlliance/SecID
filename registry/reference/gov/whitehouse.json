@@ -7721,7 +7721,7 @@
           "OMB Circular"
         ],
         "description": "Standing instructions from the Office of Management and Budget to federal agencies, expected to last more than two years. Numbered A-NNN and revised in place: a revision replaces the text under the same number.",
-        "notes": "The circulars that bear on security and privacy: A-130, Managing Information as a Strategic Resource (2016, 2000); A-123, Management's Responsibility for Internal Control (2026, 2016); A-11, Preparation, Submission, and Execution of the Budget (2026, 2024); A-108, Federal Agency Responsibilities for Review, Reporting, and Publication under the Privacy Act (2016). Without a version, the answer is the current revision; @YYYY names one revision (A-130@2000). Other circulars are not listed yet.\n\nThis entry does not say whether a revision is still in force beyond which is the latest. Some circulars, such as A-130 and A-108, are no longer on the current whitehouse.gov circulars page; their links go to the archived White House site.",
+        "notes": "The circulars that bear on security and privacy: A-130, Managing Information as a Strategic Resource (2016, 2000); A-123, Management's Responsibility for Internal Control (2026, 2016); A-11, Preparation, Submission, and Execution of the Budget (2026, 2024); A-108, Federal Agency Responsibilities for Review, Reporting, and Publication under the Privacy Act (2016). Without a version, the answer is the current revision; @YYYY names one revision (A-130@2000). A-11 is reissued every year at the same address, so A-11 is always the current edition and only archived editions have a year (A-11@2024). Other circulars are not listed yet.\n\nThis entry does not say whether a revision is still in force beyond which is the latest. Some circulars, such as A-130 and A-108, are no longer on the current whitehouse.gov circulars page; their links go to the archived White House site.",
         "urls": [
           {
             "type": "website",
@@ -7737,7 +7737,7 @@
       "children": [
         {
           "patterns": [
-            "^(?:A-130|A130|A-130@2016|A130@2016|A-130@2000|A130@2000|A-123|A123|A-123@2026|A123@2026|A-123@2016|A123@2016|A-11|A11|A-11@2026|A11@2026|A-11@2024|A11@2024|A-108|A108|A-108@2016|A108@2016)$"
+            "^(?:A-130|A130|A-130@2016|A130@2016|A-130@2000|A130@2000|A-123|A123|A-123@2026|A123@2026|A-123@2016|A123@2016|A-11|A11|A-11@2024|A11@2024|A-108|A108|A-108@2016|A108@2016)$"
           ],
           "description": "OMB circular, by number, with @YYYY for one revision",
           "weight": 100,
@@ -7757,14 +7757,63 @@
               "A123@2016": "https://bidenwhitehouse.archives.gov/wp-content/uploads/legacy_drupal_files/omb/memoranda/2016/m-16-17.pdf",
               "A-11": "https://www.whitehouse.gov/wp-content/uploads/2025/08/a11.pdf",
               "A11": "https://www.whitehouse.gov/wp-content/uploads/2025/08/a11.pdf",
-              "A-11@2026": "https://www.whitehouse.gov/wp-content/uploads/2025/08/a11.pdf",
-              "A11@2026": "https://www.whitehouse.gov/wp-content/uploads/2025/08/a11.pdf",
               "A-11@2024": "https://bidenwhitehouse.archives.gov/wp-content/uploads/2018/06/a11.pdf",
               "A11@2024": "https://bidenwhitehouse.archives.gov/wp-content/uploads/2018/06/a11.pdf",
               "A-108": "https://bidenwhitehouse.archives.gov/wp-content/uploads/legacy_drupal_files/omb/circulars/A108/omb_circular_a-108.pdf",
               "A108": "https://bidenwhitehouse.archives.gov/wp-content/uploads/legacy_drupal_files/omb/circulars/A108/omb_circular_a-108.pdf",
               "A-108@2016": "https://bidenwhitehouse.archives.gov/wp-content/uploads/legacy_drupal_files/omb/circulars/A108/omb_circular_a-108.pdf",
               "A108@2016": "https://bidenwhitehouse.archives.gov/wp-content/uploads/legacy_drupal_files/omb/circulars/A108/omb_circular_a-108.pdf"
+            },
+            "item_versions": {
+              "A-130": [
+                {
+                  "id": "A-130@2016",
+                  "version": "2016",
+                  "release_date": "2016-07-28",
+                  "status": "current"
+                },
+                {
+                  "id": "A-130@2000",
+                  "version": "2000",
+                  "release_date": "2000-11-28",
+                  "status": "active"
+                }
+              ],
+              "A-123": [
+                {
+                  "id": "A-123@2026",
+                  "version": "2026",
+                  "release_date": "2026-03-10",
+                  "status": "current"
+                },
+                {
+                  "id": "A-123@2016",
+                  "version": "2016",
+                  "release_date": "2016-07-15",
+                  "status": "active"
+                }
+              ],
+              "A-11": [
+                {
+                  "id": "A-11",
+                  "version": "2026",
+                  "release_date": "2026-11-06",
+                  "status": "current"
+                },
+                {
+                  "id": "A-11@2024",
+                  "version": "2024",
+                  "release_date": "2024-07-25",
+                  "status": "active"
+                }
+              ],
+              "A-108": [
+                {
+                  "id": "A-108@2016",
+                  "version": "2016",
+                  "status": "current"
+                }
+              ]
             },
             "examples": [
               {
