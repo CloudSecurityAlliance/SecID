@@ -28,12 +28,12 @@ For assembled knowledge, the comparison is a result in its own right, not just a
 
 That tells a practitioner what they can automate and audit, and it tells us where our coverage is thin.
 
-**Gap reports are a deliverable.** Every vendor gets a coverage report, kept over time:
-- for each pair of surfaces, what one supports and the other lacks. For example, settings in the API that the Terraform provider does not manage (we expect these to exist), MCP tools that reach only part of the API, and SDK methods missing for newer operations;
+**Gap reports are a deliverable.** We maintain a coverage report for each vendor, kept over time:
+- for each pair of surfaces, what one supports and the other lacks. For example, settings in the API that the Terraform provider does not manage (a kind of gap seen in practice), MCP tools that reach only part of the API, and SDK methods missing for newer operations;
 - what the web dashboard offers, as far as the documentation describes it (we do not sign in), against what can be automated;
 - coverage percentages per surface and per product family, and how they change from release to release.
 
-Comparing sources also catches errors in the sources themselves: a setting the docs never mention, a plan table that disagrees with the API's annotation, a deprecated option still in an SDK. Each such finding is recorded with evidence from both sides. Telling a vendor about one of these is a separate decision, made case by case, never automatic.
+Comparing sources also flags possible discrepancies in the sources themselves, for verification: a setting the docs never mention, a plan table that disagrees with the API's annotation, a deprecated option still in an SDK. Some of these are intentional, such as an option kept for compatibility. Each finding is recorded with evidence from both sides, separating a confirmed absence from coverage we could not determine. Telling a vendor about one of these is a separate decision, made case by case, never automatic.
 
 The collection will run as a set of **reusable internal workflows**, one per surface type, built once and reused for every vendor that has that surface (see "Generic adapters" below). They will live in SecID-Data-Tools.
 
