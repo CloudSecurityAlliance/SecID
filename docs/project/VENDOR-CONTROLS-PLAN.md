@@ -68,7 +68,7 @@ All of this goes in the data layer:
    - Crawl the blog archive slowly, within the site's own limits.
    - A rendering service is used only for technical failures, such as a page that needs JavaScript or a generic tool block on a public page. It is never used for an explicit refusal, a CAPTCHA or a paywall.
 2. **Inventory, from every surface independently.**
-   - Extract candidate settings separately from each surface: the API description, Terraform, the CLIs, the MCP servers, and the docs (setting names in headings, settings tables and dashboard instructions).
+   - Extract candidate settings separately from each surface: the API description, Terraform, the CLIs, the MCP servers, the SDKs, the docs (setting names in headings, settings tables and dashboard instructions), the announcements and the independent views.
    - Reconcile them into one list with **explicit many-to-many mappings**. Never join on a shared ID alone, because names, nesting and scope differ between surfaces.
    - Keep every unmatched candidate. A docs-only setting is a finding, not noise.
 3. **Enrich, then classify.**
@@ -79,7 +79,7 @@ All of this goes in the data layer:
 4. **Extract details.** For each setting, pull its description, options, default, recommendation, plan table and dashboard path from its docs pages.
 5. **Exposure matrix.** Fill the matrix from the reconciled mappings. Unclear matches are *unknown*, never guesses.
 6. **Measure, then publish.**
-   - **Recall:** build an **independent answer key** from the vendor's documentation, stratified by product family and by surface. Measure recall (how many real settings we found) separately from precision and field accuracy (whether what we hold is right).
+   - **Recall:** build an **independent answer key**, stratified by product family and by surface. It comes from the vendor's documentation **plus** an independent sample of candidates found only on one surface (API, Terraform, CLI or MCP), so settings that are not documented are measured too. Measure recall (how many real settings we found) separately from precision and field accuracy (whether what we hold is right).
    - **Coverage:** every product family in the docs navigation must be covered or explained.
    - **#639's checks:**
      - every Security Insights setting is found, or the gap is explained;
@@ -88,6 +88,7 @@ All of this goes in the data layer:
 7. **Refresh.**
    - Watch every surface that was inventoried: API description, Terraform, CLIs, MCP servers, SDKs, docs, feeds and scanners.
    - Diff each change against the inventory. New and changed settings go into a "what's new" list and back through steps 2–6.
+   - Removals, renames and deprecations are recorded explicitly, with the date and the source. A setting gone from every surface is marked *withdrawn*, not deleted, and a rename keeps the old name as an alias.
    - Rebuild the whole inventory periodically, so drift a watcher missed is caught.
 
 **Success test:** an analyst or an AI asks, for example, "which Cloudflare security settings need an Enterprise plan, and can I set them with Terraform?" or "what changed this month?", and gets the answer from primary sources.
@@ -101,10 +102,10 @@ All of this goes in the data layer:
    - **Docs-only vendors** are the slowest. Their inventory comes from the docs, so the independent views and the recall answer key matter most for them.
 3. **Generic adapters, built once and tested on Cloudflare first:**
    - an OpenAPI reader;
-   - a Terraform schema dumper (`registry.terraform.io` lists thousands of providers);
+   - a Terraform schema dumper (`registry.terraform.io` lists thousands of providers). Provider plugins are executables, so the dump runs sandboxed: no credentials and no network beyond the download;
    - Pulumi and CloudFormation readers;
    - a CLI help-tree walker, sandboxed, no credentials, `--help` only;
-   - an MCP tool-list reader;
+   - an MCP tool-list reader. It reads the tool definitions from source; any MCP server run locally is sandboxed with no credentials;
    - a docs collector (git, then `llms.txt`, then a slow sitemap crawl);
    - a settings extractor for docs;
    - a feed watcher.
