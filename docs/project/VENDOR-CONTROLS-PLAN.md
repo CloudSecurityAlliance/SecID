@@ -95,7 +95,13 @@ All of this goes in the data layer:
 
 ## Scaling to 100+ vendors
 
-1. **Vendor list.** Start with the 63 cloud providers in §3E. Add the major SaaS, identity, developer-platform and security vendors. Rank them by how widely they are used and by security relevance.
+1. **Order (decided 2026-12-26):**
+   1. **Cloudflare.** It is the easy case, it is dominant in the industry, and SecID relies on it.
+   2. **AWS's matching services:** CloudFront, Route 53 and the other edge, DNS and network-protection services that do the same jobs as Cloudflare. This tests the method on a second vendor in the same domain, where the settings should line up.
+   3. **The top three clouds, in full:** Amazon, Microsoft and Google.
+   4. **Outward:** the other cloud providers in §3E, and especially the **identity providers** (Okta, Microsoft Entra ID, Google, Ping, Auth0 and others), alongside the major SaaS, developer-platform and security vendors, ranked by use and security relevance.
+
+   Together these give the foundation: the edge, the clouds and identity.
 2. **Surface cards first.** Do step 0 for every vendor before collecting from any of them. The cards show the cost:
    - **Git-first vendors** (docs and API description in public repositories, as with Cloudflare) are fast and put no load on the vendor's site.
    - **API-description-only vendors** need their docs collected.
@@ -109,7 +115,7 @@ All of this goes in the data layer:
    - a docs collector (git, then `llms.txt`, then a slow sitemap crawl);
    - a settings extractor for docs;
    - a feed watcher.
-4. **Pilot breadth before rollout.** After Cloudflare, pilot about five vendors of different shapes: AWS (existing entries to reconcile), GitHub, Okta, Microsoft 365 and one docs-only vendor. Fix the adapters and models, then roll out in ranked order.
+4. **Check the method at each stage before moving on.** At each step of the order, fix the adapters and models, then move on. Reconcile the existing AWS, Azure and Google Cloud capability entries when those vendors are reached. Before the outward stage, try one docs-only vendor, so the slowest shape is tested early.
 5. **Quality bar.** Recall and accuracy are both measured against the answer key per vendor. An extraction step runs unattended only after it holds the data program's 95% bar on both.
 
 ## Rules that apply
@@ -126,5 +132,4 @@ These are decided as the work starts:
 - the shape of the SecID names for products and settings;
 - how to store the exposure matrix in the §3E layout;
 - the extraction and classification models;
-- which five vendors to pilot;
 - what to do where a capability list is shown only to signed-in accounts. The default is to read the open-source definitions instead and record the gap.
