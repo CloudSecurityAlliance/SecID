@@ -18,17 +18,17 @@ Vendor facts only; never how any organisation has configured a product. The need
 
 SecID collects two kinds of data, and they are gathered differently:
 
-- **A single primary source.** One authority publishes the complete, authoritative set, for example CVE or CWE. We retrieve that source and nothing else; other copies add nothing.
-- **Assembled knowledge.** No single source is known to be complete. "Every security feature AWS offers" is an example. The API documentation may well list everything, but nobody can show that it does. So we collect from **every** surface (docs, announcements, API description, SDKs, CLIs, MCP servers, infrastructure-as-code) and compare them.
+- **A single primary source.** One authority publishes the complete, authoritative set, for example CVE or CWE. We retrieve that source. Other copies may help with history or provenance, but they add no coverage.
+- **Assembled knowledge.** No single source is known to be complete. "Every security feature AWS offers" is an example. The API documentation may well list everything, but that is unverified. So we collect from **every** surface (docs, announcements, API description, SDKs, CLIs, MCP servers, infrastructure-as-code) and compare them.
 
 For assembled knowledge, the comparison is a result in its own right, not just a check. The exposure matrix shows what is and is not covered on each surface, for example:
 - a setting documented but missing from the API;
 - an API option no MCP tool offers;
-- a dashboard-only feature that cannot be automated.
+- a dashboard-only feature with no supported way to automate it that we could find.
 
 That tells a practitioner what they can automate and audit, and it tells us where our coverage is thin.
 
-The collection runs as a set of **reusable internal workflows**, one per surface type, built once and run for every vendor (see "Generic adapters" below). They live in SecID-Data-Tools.
+The collection will run as a set of **reusable internal workflows**, one per surface type, built once and reused for every vendor that has that surface (see "Generic adapters" below). They will live in SecID-Data-Tools.
 
 ## Where it fits
 
