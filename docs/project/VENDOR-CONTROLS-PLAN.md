@@ -96,8 +96,8 @@ All of this goes in the data layer:
 ## Scaling to 100+ vendors
 
 1. **Order (decided 2026-12-26):**
-   1. **Cloudflare.** It is the easy case, it is dominant in the industry, and SecID relies on it.
-   2. **AWS's matching services:** CloudFront, Route 53 and the other edge, DNS and network-protection services that do the same jobs as Cloudflare. This tests the method on a second vendor in the same domain, where the settings should line up.
+   1. **Cloudflare.** It is the easy case, it is one of the most widely used edge and security platforms, and SecID runs on it.
+   2. **AWS's matching services:** CloudFront, Route 53 and the other edge, DNS and network-protection services that do the same jobs as Cloudflare. This tests the method on a second vendor in the same domain, where comparable capabilities should exist (each is still mapped independently).
    3. **The top three clouds, in full:** Amazon, Microsoft and Google.
    4. **Outward:** the other cloud providers in §3E, and especially the **identity providers** (Okta, Microsoft Entra ID, Google, Ping, Auth0 and others), alongside the major SaaS, developer-platform and security vendors, ranked by use and security relevance.
 
