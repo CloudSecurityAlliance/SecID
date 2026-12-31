@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/google",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "Google",
+  "notes": "GitHub organization google. Each match node is one repository, secid:entity/github.com/google/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/google"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^boringssl$"
+      ],
+      "description": "BoringSSL — Google's fork of OpenSSL, used in Chrome and Android",
+      "weight": 100,
+      "data": {
+        "official_name": "BoringSSL",
+        "description": "Google's fork of OpenSSL, used in Chrome and Android",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/google/boringssl"
+          }
+        ],
+        "purl": [
+          "pkg:github/google/boringssl"
+        ],
+        "cpe": [
+          "cpe:2.3:a:google:boringssl:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "Official mirror of boringssl.googlesource.com.",
+        "examples": [
+          "boringssl"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^conscrypt$"
+      ],
+      "description": "Conscrypt — Java security provider (JCE/JSSE) built on BoringSSL; Android's default TLS provider",
+      "weight": 100,
+      "data": {
+        "official_name": "Conscrypt",
+        "description": "Java security provider (JCE/JSSE) built on BoringSSL; Android's default TLS provider",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/google/conscrypt"
+          }
+        ],
+        "purl": [
+          "pkg:github/google/conscrypt",
+          "pkg:maven/org.conscrypt/conscrypt-android",
+          "pkg:maven/org.conscrypt/conscrypt-openjdk-uber"
+        ],
+        "examples": [
+          "conscrypt"
+        ]
+      }
+    }
+  ]
+}

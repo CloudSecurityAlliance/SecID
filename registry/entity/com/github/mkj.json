@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/mkj",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "mkj",
+  "notes": "GitHub account mkj. Each match node is one repository, secid:entity/github.com/mkj/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/mkj"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^dropbear$"
+      ],
+      "description": "Dropbear SSH — Small SSH server and client for embedded systems",
+      "weight": 100,
+      "data": {
+        "official_name": "Dropbear SSH",
+        "description": "Small SSH server and client for embedded systems",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/mkj/dropbear"
+          }
+        ],
+        "purl": [
+          "pkg:github/mkj/dropbear"
+        ],
+        "cpe": [
+          "cpe:2.3:a:dropbear_ssh_project:dropbear_ssh:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "dropbear"
+        ]
+      }
+    }
+  ]
+}

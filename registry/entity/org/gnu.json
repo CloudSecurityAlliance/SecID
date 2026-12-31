@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "namespace": "gnu.org",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Created for cryptography software entities (ADR-025); CPE names checked via the NVD CPE API on 2026-12-31.",
+  "official_name": "GNU Project",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://www.lysator.liu.se/~nisse/nettle/"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^nettle$"
+      ],
+      "description": "Nettle — Low-level cryptography library, used by GnuTLS",
+      "weight": 100,
+      "data": {
+        "official_name": "Nettle",
+        "description": "Low-level cryptography library, used by GnuTLS",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.lysator.liu.se/~nisse/nettle/"
+          }
+        ],
+        "cpe": [
+          "cpe:2.3:a:nettle_project:nettle:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "nettle"
+        ]
+      }
+    }
+  ],
+  "notes": ""
+}

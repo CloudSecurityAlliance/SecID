@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/mozilla",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "Mozilla",
+  "notes": "GitHub organization mozilla. Each match node is one repository, secid:entity/github.com/mozilla/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/mozilla"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^nss$"
+      ],
+      "description": "Network Security Services (NSS) — Mozilla's cryptography and TLS libraries, used by Firefox and many Linux tools",
+      "weight": 100,
+      "data": {
+        "official_name": "Network Security Services (NSS)",
+        "description": "Mozilla's cryptography and TLS libraries, used by Firefox and many Linux tools",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/mozilla/nss"
+          }
+        ],
+        "purl": [
+          "pkg:github/mozilla/nss"
+        ],
+        "cpe": [
+          "cpe:2.3:a:mozilla:nss:*:*:*:*:*:*:*:*",
+          "cpe:2.3:a:mozilla:network_security_services:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "NVD uses two CPE product names for it.",
+        "examples": [
+          "nss"
+        ]
+      }
+    }
+  ]
+}

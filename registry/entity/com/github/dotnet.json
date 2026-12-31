@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/dotnet",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": ".NET",
+  "notes": "GitHub organization dotnet. Each match node is one repository, secid:entity/github.com/dotnet/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/dotnet"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^runtime$"
+      ],
+      "description": ".NET runtime — .NET runtime and libraries, including System.Security.Cryptography",
+      "weight": 100,
+      "data": {
+        "official_name": ".NET runtime",
+        "description": ".NET runtime and libraries, including System.Security.Cryptography",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/dotnet/runtime"
+          }
+        ],
+        "purl": [
+          "pkg:github/dotnet/runtime"
+        ],
+        "notes": "NVD names .NET as a whole (cpe:2.3:a:microsoft:.net, cpe:2.3:a:microsoft:.net_core), broader than this repository, so they are not listed as aliases.",
+        "examples": [
+          "runtime"
+        ]
+      }
+    }
+  ]
+}

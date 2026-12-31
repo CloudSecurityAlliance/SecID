@@ -3,11 +3,11 @@
   "namespace": "ubuntu.com",
   "type": "entity",
   "status": "draft",
-  "status_notes": "Auto-generated stub from CVE CNA disclosure data. Identity metadata copied from the matching disclosure entry; match_nodes are empty pending human review to add product/service patterns. See companion secid:disclosure/ubuntu.com/cna for the vulnerability-reporting program.",
+  "status_notes": "Auto-generated stub from CVE CNA disclosure data. Identity metadata copied from the matching disclosure entry; product nodes are added as they are researched (cryptography products added 2026-12-31, ADR-025). See companion secid:disclosure/ubuntu.com/cna for the vulnerability-reporting program.",
   "official_name": "Canonical Ltd.",
   "common_name": null,
   "alternate_names": null,
-  "notes": "Organization with a CVE Numbering Authority (CNA) disclosure program. See secid:disclosure/ubuntu.com/cna for vulnerability-reporting channels and contacts. This entity entry was auto-generated to ensure each CNA-vendor has a parallel identity record; the match_nodes array is empty pending human research into the vendor's specific products and services.",
+  "notes": "Organization with a CVE Numbering Authority (CNA) disclosure program. See secid:disclosure/ubuntu.com/cna for vulnerability-reporting channels and contacts. This entity entry was auto-generated to ensure each CNA-vendor has a parallel identity record; product nodes are added as they are researched.",
   "wikidata": null,
   "wikipedia": null,
   "urls": [
@@ -16,5 +16,29 @@
       "url": "https://ubuntu.com"
     }
   ],
-  "match_nodes": []
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^ubuntu$"
+      ],
+      "description": "Ubuntu — Canonical's Linux distribution",
+      "weight": 100,
+      "data": {
+        "official_name": "Ubuntu",
+        "description": "Canonical's Linux distribution",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://ubuntu.com/"
+          }
+        ],
+        "cpe": [
+          "cpe:2.3:o:canonical:ubuntu_linux:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "ubuntu"
+        ]
+      }
+    }
+  ]
 }

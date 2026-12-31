@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "namespace": "gnupg.org",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Created for cryptography software entities (ADR-025); CPE names checked via the NVD CPE API on 2026-12-31.",
+  "official_name": "GnuPG",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://gnupg.org/"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^gnupg$"
+      ],
+      "description": "GNU Privacy Guard (GnuPG) — OpenPGP and S/MIME implementation",
+      "weight": 100,
+      "data": {
+        "official_name": "GNU Privacy Guard (GnuPG)",
+        "description": "OpenPGP and S/MIME implementation",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://gnupg.org/"
+          }
+        ],
+        "cpe": [
+          "cpe:2.3:a:gnupg:gnupg:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "gnupg"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^libgcrypt$"
+      ],
+      "description": "Libgcrypt — General-purpose cryptography library from the GnuPG project",
+      "weight": 100,
+      "data": {
+        "official_name": "Libgcrypt",
+        "description": "General-purpose cryptography library from the GnuPG project",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://gnupg.org/software/libgcrypt/"
+          }
+        ],
+        "cpe": [
+          "cpe:2.3:a:gnupg:libgcrypt:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "libgcrypt"
+        ]
+      }
+    }
+  ],
+  "notes": ""
+}

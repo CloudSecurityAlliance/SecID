@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/nodejs",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "Node.js",
+  "notes": "GitHub organization nodejs. Each match node is one repository, secid:entity/github.com/nodejs/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/nodejs"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^node$"
+      ],
+      "description": "Node.js — JavaScript runtime; its crypto and tls modules use a bundled OpenSSL",
+      "weight": 100,
+      "data": {
+        "official_name": "Node.js",
+        "description": "JavaScript runtime; its crypto and tls modules use a bundled OpenSSL",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/nodejs/node"
+          }
+        ],
+        "purl": [
+          "pkg:github/nodejs/node"
+        ],
+        "cpe": [
+          "cpe:2.3:a:nodejs:node.js:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "node"
+        ]
+      }
+    }
+  ]
+}

@@ -3,24 +3,31 @@
   "namespace": "microsoft.com",
   "type": "entity",
   "status": "draft",
-  "status_notes": null,
-
+  "status_notes": "",
   "official_name": "Microsoft Corporation",
   "common_name": "Microsoft",
   "alternate_names": null,
   "notes": "Technology company providing operating systems, cloud services, productivity software, and security solutions. Acquired GitHub (2018), LinkedIn (2016), Nuance (2022). Operates comprehensive security programs including MSRC (Patch Tuesday releases), Microsoft Threat Intelligence Center (MSTIC), and multiple bug bounty programs. Its cloud computing business is Microsoft Azure (secid:entity/azure.microsoft.com).",
-  "wikidata": ["Q2283"],
+  "wikidata": [
+    "Q2283"
+  ],
   "wikipedia": null,
   "established": 1975,
-
   "urls": [
-    {"type": "website", "url": "https://www.microsoft.com"},
-    {"type": "security", "url": "https://www.microsoft.com/en-us/security"}
+    {
+      "type": "website",
+      "url": "https://www.microsoft.com"
+    },
+    {
+      "type": "security",
+      "url": "https://www.microsoft.com/en-us/security"
+    }
   ],
-
   "match_nodes": [
     {
-      "patterns": ["(?i)^msrc$"],
+      "patterns": [
+        "(?i)^msrc$"
+      ],
       "description": "Microsoft Security Response Center",
       "weight": 100,
       "data": {
@@ -30,87 +37,152 @@
         "issues_type": "advisory",
         "issues_namespace": "microsoft.com",
         "urls": [
-          {"type": "website", "url": "https://msrc.microsoft.com"},
-          {"type": "api", "url": "https://api.msrc.microsoft.com"},
-          {"type": "blog", "url": "https://msrc.microsoft.com/blog"}
+          {
+            "type": "website",
+            "url": "https://msrc.microsoft.com"
+          },
+          {
+            "type": "api",
+            "url": "https://api.msrc.microsoft.com"
+          },
+          {
+            "type": "blog",
+            "url": "https://msrc.microsoft.com/blog"
+          }
         ],
-        "examples": ["msrc"]
+        "examples": [
+          "msrc"
+        ]
       }
     },
     {
-      "patterns": ["(?i)^azure$"],
+      "patterns": [
+        "(?i)^azure$"
+      ],
       "description": "Microsoft Azure",
       "weight": 100,
       "data": {
         "official_name": "Microsoft Azure",
         "description": "Cloud computing platform. Azure security services span identity, network, and data protection.",
         "urls": [
-          {"type": "website", "url": "https://azure.microsoft.com"},
-          {"type": "portal", "url": "https://portal.azure.com"},
-          {"type": "docs", "url": "https://docs.microsoft.com/en-us/azure"},
-          {"type": "security", "url": "https://docs.microsoft.com/en-us/azure/security"}
+          {
+            "type": "website",
+            "url": "https://azure.microsoft.com"
+          },
+          {
+            "type": "portal",
+            "url": "https://portal.azure.com"
+          },
+          {
+            "type": "docs",
+            "url": "https://docs.microsoft.com/en-us/azure"
+          },
+          {
+            "type": "security",
+            "url": "https://docs.microsoft.com/en-us/azure/security"
+          }
         ],
-        "examples": ["azure"]
+        "examples": [
+          "azure"
+        ]
       }
     },
     {
-      "patterns": ["(?i)^windows$"],
+      "patterns": [
+        "(?i)^windows$"
+      ],
       "description": "Microsoft Windows",
       "weight": 100,
       "data": {
         "official_name": "Microsoft Windows",
         "description": "Operating system family",
         "urls": [
-          {"type": "website", "url": "https://www.microsoft.com/en-us/windows"},
-          {"type": "docs", "url": "https://docs.microsoft.com/en-us/windows"},
-          {"type": "security", "url": "https://www.microsoft.com/en-us/windows/comprehensive-security"}
+          {
+            "type": "website",
+            "url": "https://www.microsoft.com/en-us/windows"
+          },
+          {
+            "type": "docs",
+            "url": "https://docs.microsoft.com/en-us/windows"
+          },
+          {
+            "type": "security",
+            "url": "https://www.microsoft.com/en-us/windows/comprehensive-security"
+          }
         ],
-        "examples": ["windows"]
+        "examples": [
+          "windows"
+        ]
       }
     },
     {
-      "patterns": ["(?i)^m365$"],
+      "patterns": [
+        "(?i)^m365$"
+      ],
       "description": "Microsoft 365",
       "weight": 100,
       "data": {
         "official_name": "Microsoft 365",
         "description": "Productivity and collaboration platform",
         "urls": [
-          {"type": "website", "url": "https://www.microsoft.com/en-us/microsoft-365"},
-          {"type": "security", "url": "https://www.microsoft.com/en-us/security/business/microsoft-365-security"}
+          {
+            "type": "website",
+            "url": "https://www.microsoft.com/en-us/microsoft-365"
+          },
+          {
+            "type": "security",
+            "url": "https://www.microsoft.com/en-us/security/business/microsoft-365-security"
+          }
         ],
-        "examples": ["m365"]
+        "examples": [
+          "m365"
+        ]
       }
     },
     {
-      "patterns": ["(?i)^defender$"],
+      "patterns": [
+        "(?i)^defender$"
+      ],
       "description": "Microsoft Defender",
       "weight": 100,
       "data": {
         "official_name": "Microsoft Defender",
         "description": "Security product family spanning endpoint, identity, cloud, and email protection",
         "urls": [
-          {"type": "website", "url": "https://www.microsoft.com/en-us/security/business/microsoft-defender"}
+          {
+            "type": "website",
+            "url": "https://www.microsoft.com/en-us/security/business/microsoft-defender"
+          }
         ],
-        "examples": ["defender"]
+        "examples": [
+          "defender"
+        ]
       }
     },
     {
-      "patterns": ["(?i)^sentinel$"],
+      "patterns": [
+        "(?i)^sentinel$"
+      ],
       "description": "Microsoft Sentinel",
       "weight": 100,
       "data": {
         "official_name": "Microsoft Sentinel",
         "description": "Cloud-native SIEM and SOAR",
         "urls": [
-          {"type": "website", "url": "https://azure.microsoft.com/en-us/products/microsoft-sentinel"}
+          {
+            "type": "website",
+            "url": "https://azure.microsoft.com/en-us/products/microsoft-sentinel"
+          }
         ],
-        "examples": ["sentinel"]
+        "examples": [
+          "sentinel"
+        ]
       }
     },
-
     {
-      "patterns": ["(?i)^entra$"],
+      "patterns": [
+        "(?i)^entra$"
+      ],
       "description": "Microsoft Entra — identity and access management",
       "weight": 100,
       "data": {
@@ -119,16 +191,28 @@
         "description": "Identity and network access product family. Entra ID (formerly Azure Active Directory) is the core cloud identity service used by nearly every Microsoft 365 and Azure tenant. Major attack surface for credential theft and privilege escalation.",
         "notes": "Renamed from Azure Active Directory to Microsoft Entra ID in July 2023. Entra is the umbrella brand covering Entra ID, Entra External ID, Entra Permissions Management, Entra Verified ID, and Entra Internet/Private Access.",
         "urls": [
-          {"type": "website", "url": "https://www.microsoft.com/en-us/security/business/microsoft-entra"},
-          {"type": "docs", "url": "https://learn.microsoft.com/en-us/entra/"},
-          {"type": "portal", "url": "https://entra.microsoft.com"}
+          {
+            "type": "website",
+            "url": "https://www.microsoft.com/en-us/security/business/microsoft-entra"
+          },
+          {
+            "type": "docs",
+            "url": "https://learn.microsoft.com/en-us/entra/"
+          },
+          {
+            "type": "portal",
+            "url": "https://entra.microsoft.com"
+          }
         ],
-        "examples": ["entra"]
+        "examples": [
+          "entra"
+        ]
       }
     },
-
     {
-      "patterns": ["(?i)^intune$"],
+      "patterns": [
+        "(?i)^intune$"
+      ],
       "description": "Microsoft Intune — endpoint management",
       "weight": 100,
       "data": {
@@ -136,15 +220,24 @@
         "common_name": null,
         "description": "Cloud-based endpoint management for mobile devices, desktops, and apps. Enforces security policies, compliance, and conditional access across managed devices.",
         "urls": [
-          {"type": "website", "url": "https://www.microsoft.com/en-us/security/business/endpoint-management/microsoft-intune"},
-          {"type": "docs", "url": "https://learn.microsoft.com/en-us/mem/intune/"}
+          {
+            "type": "website",
+            "url": "https://www.microsoft.com/en-us/security/business/endpoint-management/microsoft-intune"
+          },
+          {
+            "type": "docs",
+            "url": "https://learn.microsoft.com/en-us/mem/intune/"
+          }
         ],
-        "examples": ["intune"]
+        "examples": [
+          "intune"
+        ]
       }
     },
-
     {
-      "patterns": ["(?i)^purview$"],
+      "patterns": [
+        "(?i)^purview$"
+      ],
       "description": "Microsoft Purview — data governance and compliance",
       "weight": 100,
       "data": {
@@ -152,15 +245,24 @@
         "common_name": null,
         "description": "Data governance, risk, and compliance platform. Includes data loss prevention (DLP), information protection, insider risk management, eDiscovery, and audit capabilities.",
         "urls": [
-          {"type": "website", "url": "https://www.microsoft.com/en-us/security/business/microsoft-purview"},
-          {"type": "docs", "url": "https://learn.microsoft.com/en-us/purview/"}
+          {
+            "type": "website",
+            "url": "https://www.microsoft.com/en-us/security/business/microsoft-purview"
+          },
+          {
+            "type": "docs",
+            "url": "https://learn.microsoft.com/en-us/purview/"
+          }
         ],
-        "examples": ["purview"]
+        "examples": [
+          "purview"
+        ]
       }
     },
-
     {
-      "patterns": ["(?i)^teams$"],
+      "patterns": [
+        "(?i)^teams$"
+      ],
       "description": "Microsoft Teams — communication and collaboration",
       "weight": 100,
       "data": {
@@ -168,14 +270,20 @@
         "common_name": null,
         "description": "Communication and collaboration platform with chat, video conferencing, and file sharing. Integrated with M365. Security-relevant due to external federation, guest access, and app permissions.",
         "urls": [
-          {"type": "website", "url": "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software"}
+          {
+            "type": "website",
+            "url": "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software"
+          }
         ],
-        "examples": ["teams"]
+        "examples": [
+          "teams"
+        ]
       }
     },
-
     {
-      "patterns": ["(?i)^exchange$"],
+      "patterns": [
+        "(?i)^exchange$"
+      ],
       "description": "Microsoft Exchange — email server platform",
       "weight": 100,
       "data": {
@@ -183,15 +291,24 @@
         "common_name": null,
         "description": "Email server and calendaring platform. Exchange Server (on-premises) and Exchange Online (cloud). Exchange Server is a frequent target — ProxyLogon (CVE-2021-26855), ProxyShell, ProxyNotShell were among the most exploited vulnerabilities in recent years.",
         "urls": [
-          {"type": "website", "url": "https://www.microsoft.com/en-us/microsoft-365/exchange/email"},
-          {"type": "docs", "url": "https://learn.microsoft.com/en-us/exchange/"}
+          {
+            "type": "website",
+            "url": "https://www.microsoft.com/en-us/microsoft-365/exchange/email"
+          },
+          {
+            "type": "docs",
+            "url": "https://learn.microsoft.com/en-us/exchange/"
+          }
         ],
-        "examples": ["exchange"]
+        "examples": [
+          "exchange"
+        ]
       }
     },
-
     {
-      "patterns": ["(?i)^sharepoint$"],
+      "patterns": [
+        "(?i)^sharepoint$"
+      ],
       "description": "Microsoft SharePoint — document management and collaboration",
       "weight": 100,
       "data": {
@@ -199,15 +316,24 @@
         "common_name": null,
         "description": "Document management, intranet, and collaboration platform. Available on-premises and as SharePoint Online. Security considerations include external sharing, permissions models, and custom app permissions.",
         "urls": [
-          {"type": "website", "url": "https://www.microsoft.com/en-us/microsoft-365/sharepoint/collaboration"},
-          {"type": "docs", "url": "https://learn.microsoft.com/en-us/sharepoint/"}
+          {
+            "type": "website",
+            "url": "https://www.microsoft.com/en-us/microsoft-365/sharepoint/collaboration"
+          },
+          {
+            "type": "docs",
+            "url": "https://learn.microsoft.com/en-us/sharepoint/"
+          }
         ],
-        "examples": ["sharepoint"]
+        "examples": [
+          "sharepoint"
+        ]
       }
     },
-
     {
-      "patterns": ["(?i)^sql-server$"],
+      "patterns": [
+        "(?i)^sql-server$"
+      ],
       "description": "Microsoft SQL Server — relational database",
       "weight": 100,
       "data": {
@@ -215,15 +341,24 @@
         "common_name": "SQL Server",
         "description": "Relational database management system. Available on-premises, in Azure (Azure SQL), and in containers. Regularly patched in Patch Tuesday releases.",
         "urls": [
-          {"type": "website", "url": "https://www.microsoft.com/en-us/sql-server"},
-          {"type": "docs", "url": "https://learn.microsoft.com/en-us/sql/"}
+          {
+            "type": "website",
+            "url": "https://www.microsoft.com/en-us/sql-server"
+          },
+          {
+            "type": "docs",
+            "url": "https://learn.microsoft.com/en-us/sql/"
+          }
         ],
-        "examples": ["sql-server"]
+        "examples": [
+          "sql-server"
+        ]
       }
     },
-
     {
-      "patterns": ["(?i)^copilot$"],
+      "patterns": [
+        "(?i)^copilot$"
+      ],
       "description": "Microsoft Copilot — AI assistant",
       "weight": 100,
       "data": {
@@ -231,14 +366,20 @@
         "common_name": null,
         "description": "AI assistant integrated across Microsoft products (M365, Azure, Windows, GitHub, Security). Security considerations include data access scope, prompt injection, and enterprise data governance.",
         "urls": [
-          {"type": "website", "url": "https://www.microsoft.com/en-us/microsoft-copilot"}
+          {
+            "type": "website",
+            "url": "https://www.microsoft.com/en-us/microsoft-copilot"
+          }
         ],
-        "examples": ["copilot"]
+        "examples": [
+          "copilot"
+        ]
       }
     },
-
     {
-      "patterns": ["(?i)^github$"],
+      "patterns": [
+        "(?i)^github$"
+      ],
       "description": "GitHub — code hosting platform (Microsoft subsidiary)",
       "weight": 100,
       "data": {
@@ -247,15 +388,24 @@
         "description": "Code hosting, CI/CD, and developer collaboration platform. Acquired by Microsoft in 2018. Operates GitHub Security Advisories (GHSA), Dependabot, and code scanning. For GHSA identifiers, see secid:advisory/github.com/advisories.",
         "notes": "GitHub is also registered as secid:entity/github.com with its own namespace. This entry documents it as a Microsoft subsidiary product.",
         "urls": [
-          {"type": "website", "url": "https://github.com"},
-          {"type": "security", "url": "https://github.com/security"}
+          {
+            "type": "website",
+            "url": "https://github.com"
+          },
+          {
+            "type": "security",
+            "url": "https://github.com/security"
+          }
         ],
-        "examples": ["github"]
+        "examples": [
+          "github"
+        ]
       }
     },
-
     {
-      "patterns": ["(?i)^power-platform$"],
+      "patterns": [
+        "(?i)^power-platform$"
+      ],
       "description": "Microsoft Power Platform — low-code application platform",
       "weight": 100,
       "data": {
@@ -263,10 +413,82 @@
         "common_name": null,
         "description": "Low-code platform including Power Apps, Power Automate, Power BI, and Power Virtual Agents. Security considerations include connector permissions, data loss prevention policies, and citizen-developer governance.",
         "urls": [
-          {"type": "website", "url": "https://powerplatform.microsoft.com"},
-          {"type": "docs", "url": "https://learn.microsoft.com/en-us/power-platform/"}
+          {
+            "type": "website",
+            "url": "https://powerplatform.microsoft.com"
+          },
+          {
+            "type": "docs",
+            "url": "https://learn.microsoft.com/en-us/power-platform/"
+          }
         ],
-        "examples": ["power-platform"]
+        "examples": [
+          "power-platform"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^cng$"
+      ],
+      "description": "Cryptography API: Next Generation (CNG) — Windows cryptography API and providers",
+      "weight": 100,
+      "data": {
+        "official_name": "Cryptography API: Next Generation (CNG)",
+        "description": "Windows cryptography API and providers",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://learn.microsoft.com/windows/win32/seccng/cng-portal"
+          }
+        ],
+        "notes": "Built on SymCrypt (secid:entity/github.com/microsoft/symcrypt).",
+        "examples": [
+          "cng"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^schannel$"
+      ],
+      "description": "Schannel — Windows TLS implementation (Secure Channel security support provider)",
+      "weight": 100,
+      "data": {
+        "official_name": "Schannel",
+        "description": "Windows TLS implementation (Secure Channel security support provider)",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://learn.microsoft.com/windows/win32/secauthn/secure-channel"
+          }
+        ],
+        "examples": [
+          "schannel"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^edge$"
+      ],
+      "description": "Microsoft Edge — Microsoft's Chromium-based web browser",
+      "weight": 100,
+      "data": {
+        "official_name": "Microsoft Edge",
+        "description": "Microsoft's Chromium-based web browser",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.microsoft.com/edge"
+          }
+        ],
+        "cpe": [
+          "cpe:2.3:a:microsoft:edge_chromium:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "edge"
+        ]
       }
     }
   ]

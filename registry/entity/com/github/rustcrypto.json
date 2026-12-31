@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/rustcrypto",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "RustCrypto",
+  "notes": "GitHub organization rustcrypto. Each match node is one repository, secid:entity/github.com/rustcrypto/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/rustcrypto"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^kems$"
+      ],
+      "description": "RustCrypto KEMs — Pure-Rust key encapsulation mechanisms, including the ml-kem crate",
+      "weight": 100,
+      "data": {
+        "official_name": "RustCrypto KEMs",
+        "description": "Pure-Rust key encapsulation mechanisms, including the ml-kem crate",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/rustcrypto/kems"
+          }
+        ],
+        "purl": [
+          "pkg:github/rustcrypto/kems",
+          "pkg:cargo/ml-kem"
+        ],
+        "examples": [
+          "kems"
+        ]
+      }
+    }
+  ]
+}

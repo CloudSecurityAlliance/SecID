@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/openssl",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "OpenSSL",
+  "notes": "GitHub organization openssl. Each match node is one repository, secid:entity/github.com/openssl/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/openssl"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^openssl$"
+      ],
+      "description": "OpenSSL — General-purpose TLS and cryptography library and toolkit",
+      "weight": 100,
+      "data": {
+        "official_name": "OpenSSL",
+        "description": "General-purpose TLS and cryptography library and toolkit",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/openssl/openssl"
+          }
+        ],
+        "purl": [
+          "pkg:github/openssl/openssl"
+        ],
+        "cpe": [
+          "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "openssl"
+        ]
+      }
+    }
+  ]
+}

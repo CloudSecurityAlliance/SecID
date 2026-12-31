@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "namespace": "gnutls.org",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Created for cryptography software entities (ADR-025); CPE names checked via the NVD CPE API on 2026-12-31.",
+  "official_name": "GnuTLS",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://gnutls.org/"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^gnutls$"
+      ],
+      "description": "GnuTLS — TLS, DTLS and cryptography library",
+      "weight": 100,
+      "data": {
+        "official_name": "GnuTLS",
+        "description": "TLS, DTLS and cryptography library",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://gnutls.org/"
+          }
+        ],
+        "purl": [
+          "pkg:gitlab/gnutls/gnutls"
+        ],
+        "cpe": [
+          "cpe:2.3:a:gnu:gnutls:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "Developed on GitLab (gitlab.com/gnutls/gnutls); the GitHub copy is a mirror.",
+        "examples": [
+          "gnutls"
+        ]
+      }
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/aws",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "Amazon Web Services",
+  "notes": "GitHub organization aws. Each match node is one repository, secid:entity/github.com/aws/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/aws"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^aws-lc$"
+      ],
+      "description": "AWS-LC — AWS's general-purpose cryptography library, derived from BoringSSL",
+      "weight": 100,
+      "data": {
+        "official_name": "AWS-LC",
+        "description": "AWS's general-purpose cryptography library, derived from BoringSSL",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/aws/aws-lc"
+          }
+        ],
+        "purl": [
+          "pkg:github/aws/aws-lc"
+        ],
+        "cpe": [
+          "cpe:2.3:a:amazon:aws_libcrypto:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "aws-lc"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^aws-lc-rs$"
+      ],
+      "description": "aws-lc-rs — Rust cryptography library using AWS-LC, designed for compatibility with ring's API",
+      "weight": 100,
+      "data": {
+        "official_name": "aws-lc-rs",
+        "description": "Rust cryptography library using AWS-LC, designed for compatibility with ring's API",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/aws/aws-lc-rs"
+          }
+        ],
+        "purl": [
+          "pkg:github/aws/aws-lc-rs",
+          "pkg:cargo/aws-lc-rs"
+        ],
+        "examples": [
+          "aws-lc-rs"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^s2n-tls$"
+      ],
+      "description": "s2n-tls — AWS's C implementation of TLS",
+      "weight": 100,
+      "data": {
+        "official_name": "s2n-tls",
+        "description": "AWS's C implementation of TLS",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/aws/s2n-tls"
+          }
+        ],
+        "purl": [
+          "pkg:github/aws/s2n-tls",
+          "pkg:cargo/s2n-tls"
+        ],
+        "examples": [
+          "s2n-tls"
+        ]
+      }
+    }
+  ]
+}

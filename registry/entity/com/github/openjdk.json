@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/openjdk",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "OpenJDK",
+  "notes": "GitHub organization openjdk. Each match node is one repository, secid:entity/github.com/openjdk/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/openjdk"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^jdk$"
+      ],
+      "description": "OpenJDK — Java Development Kit, including the JCA/JCE providers (SunJCE, SunPKCS11) and JSSE",
+      "weight": 100,
+      "data": {
+        "official_name": "OpenJDK",
+        "description": "Java Development Kit, including the JCA/JCE providers (SunJCE, SunPKCS11) and JSSE",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/openjdk/jdk"
+          }
+        ],
+        "purl": [
+          "pkg:github/openjdk/jdk"
+        ],
+        "cpe": [
+          "cpe:2.3:a:oracle:openjdk:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "jdk"
+        ]
+      }
+    }
+  ]
+}

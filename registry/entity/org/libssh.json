@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "namespace": "libssh.org",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Created for cryptography software entities (ADR-025); CPE names checked via the NVD CPE API on 2026-12-31.",
+  "official_name": "libssh",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://www.libssh.org/"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^libssh$"
+      ],
+      "description": "libssh — Multiplatform C library implementing SSHv2, client and server",
+      "weight": 100,
+      "data": {
+        "official_name": "libssh",
+        "description": "Multiplatform C library implementing SSHv2, client and server",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.libssh.org/"
+          }
+        ],
+        "purl": [
+          "pkg:generic/libssh?vcs_url=git%2Bhttps:%2F%2Fgit.libssh.org%2Fprojects%2Flibssh.git"
+        ],
+        "cpe": [
+          "cpe:2.3:a:libssh:libssh:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "libssh"
+        ]
+      }
+    }
+  ],
+  "notes": ""
+}

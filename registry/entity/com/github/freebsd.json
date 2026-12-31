@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/freebsd",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "FreeBSD",
+  "notes": "GitHub organization freebsd. Each match node is one repository, secid:entity/github.com/freebsd/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/freebsd"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^freebsd-src$"
+      ],
+      "description": "FreeBSD — The FreeBSD operating system source tree",
+      "weight": 100,
+      "data": {
+        "official_name": "FreeBSD",
+        "description": "The FreeBSD operating system source tree",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/freebsd/freebsd-src"
+          }
+        ],
+        "purl": [
+          "pkg:github/freebsd/freebsd-src"
+        ],
+        "cpe": [
+          "cpe:2.3:o:freebsd:freebsd:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "Official publish-only mirror.",
+        "examples": [
+          "freebsd-src"
+        ]
+      }
+    }
+  ]
+}

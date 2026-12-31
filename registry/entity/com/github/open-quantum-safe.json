@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/open-quantum-safe",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "Open Quantum Safe",
+  "notes": "GitHub organization open-quantum-safe. Each match node is one repository, secid:entity/github.com/open-quantum-safe/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/open-quantum-safe"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^liboqs$"
+      ],
+      "description": "liboqs — C library of quantum-resistant algorithms for prototyping and experimentation",
+      "weight": 100,
+      "data": {
+        "official_name": "liboqs",
+        "description": "C library of quantum-resistant algorithms for prototyping and experimentation",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/open-quantum-safe/liboqs"
+          }
+        ],
+        "purl": [
+          "pkg:github/open-quantum-safe/liboqs"
+        ],
+        "cpe": [
+          "cpe:2.3:a:openquantumsafe:liboqs:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "liboqs"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^oqs-provider$"
+      ],
+      "description": "oqs-provider — OpenSSL 3 provider adding post-quantum algorithms from liboqs",
+      "weight": 100,
+      "data": {
+        "official_name": "oqs-provider",
+        "description": "OpenSSL 3 provider adding post-quantum algorithms from liboqs",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/open-quantum-safe/oqs-provider"
+          }
+        ],
+        "purl": [
+          "pkg:github/open-quantum-safe/oqs-provider"
+        ],
+        "examples": [
+          "oqs-provider"
+        ]
+      }
+    }
+  ]
+}

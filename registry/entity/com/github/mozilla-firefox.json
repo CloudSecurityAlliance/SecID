@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/mozilla-firefox",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "Mozilla Firefox",
+  "notes": "GitHub organization mozilla-firefox. Each match node is one repository, secid:entity/github.com/mozilla-firefox/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/mozilla-firefox"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^firefox$"
+      ],
+      "description": "Firefox — Mozilla's web browser",
+      "weight": 100,
+      "data": {
+        "official_name": "Firefox",
+        "description": "Mozilla's web browser",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/mozilla-firefox/firefox"
+          }
+        ],
+        "purl": [
+          "pkg:github/mozilla-firefox/firefox"
+        ],
+        "cpe": [
+          "cpe:2.3:a:mozilla:firefox:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "Official repository. Uses NSS (secid:entity/github.com/mozilla/nss).",
+        "examples": [
+          "firefox"
+        ]
+      }
+    }
+  ]
+}

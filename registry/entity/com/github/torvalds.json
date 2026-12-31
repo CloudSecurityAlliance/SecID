@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/torvalds",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "Linus Torvalds (Linux kernel)",
+  "notes": "GitHub account torvalds. Each match node is one repository, secid:entity/github.com/torvalds/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/torvalds"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^linux$"
+      ],
+      "description": "Linux kernel — The Linux kernel, including its crypto API, kTLS and in-kernel WireGuard",
+      "weight": 100,
+      "data": {
+        "official_name": "Linux kernel",
+        "description": "The Linux kernel, including its crypto API, kTLS and in-kernel WireGuard",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/torvalds/linux"
+          }
+        ],
+        "purl": [
+          "pkg:github/torvalds/linux"
+        ],
+        "cpe": [
+          "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "The kernel source tree as published by its maintainer.",
+        "examples": [
+          "linux"
+        ]
+      }
+    }
+  ]
+}
