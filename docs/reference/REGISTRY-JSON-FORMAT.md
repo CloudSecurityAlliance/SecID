@@ -1574,7 +1574,9 @@ Entity match_nodes may include these additional fields in `data`:
 - **`null` or `[]` means "looked, none exists"** (a SaaS product with no CPE); leaving the field out means "not yet researched", as everywhere in the registry.
 - **Syntax** follows the specifications: canonical PURLs (ECMA-427), CPE 2.3 formatted strings (NISTIR 7695). **SecID adds:** no PURL `@version`; CPE part `a`, `o` or `h`, a concrete vendor and product, version `*` or `-`.
 
-`scripts/check-entity-identifiers.py` enforces all of this in CI.
+`scripts/check-entity-identifiers.py` checks the syntax and SecID's restrictions in CI. Whether an identifier really names the same thing (the project's own package, not a repackaging) cannot be checked mechanically: reviewers check it.
+
+Resolvers do not search these fields yet: today a PURL or CPE is found by reading the entity, not by looking it up. Reverse lookup (a PURL or CPE in, the entity out) is future resolver work.
 
 ### Naming products and services (ADR-025)
 

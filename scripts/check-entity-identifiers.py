@@ -59,20 +59,48 @@ FIELDS = ("purl", "cpe")
 # --- PURL -----------------------------------------------------------------
 
 PURL_TYPE = re.compile(r"^[a-z][a-z0-9.-]*$")
-PCT_SEGMENT = re.compile(r"^(?:[A-Za-z0-9._~!$&'()*+,;=:@-]|%[0-9A-Fa-f]{2})+$")
+# Canonical PURL: everything but these characters is percent-encoded.
+PURL_PATH_CHARS = r"[A-Za-z0-9._~:-]"
+PURL_QVAL_CHARS = r"[A-Za-z0-9._~:/-]"
+PCT = r"%[0-9A-Fa-f]{2}"
+PATH_SEGMENT = re.compile(rf"^(?:{PURL_PATH_CHARS}|{PCT})+$")
+QUAL_VALUE = re.compile(rf"^(?:{PURL_QVAL_CHARS}|{PCT})+$")
 QUAL_KEY = re.compile(r"^[a-z][a-z0-9._-]*$")
 NS_REQUIRED = {"github", "gitlab", "bitbucket", "maven", "deb", "rpm", "apk",
-               "golang", "swift", "composer", "alpm", "qpkg"}
+               "golang", "swift", "composer", "alpm", "qpkg", "huggingface"}
 NS_FORBIDDEN = {"pypi", "nuget", "cargo", "gem", "pub", "hackage", "cocoapods",
-                "conda", "cran"}
+                "conda", "cran", "oci"}
+# Types whose type definition makes namespace and name case-insensitive,
+# canonically lower-case.
+LOWER_CASE = {"github", "gitlab", "bitbucket", "pypi", "deb", "apk", "composer"}
 
 
-def _segment_problem(seg, what):
+def _decode(seg):
+    """Percent-decode a segment; None if it is not valid UTF-8."""
+    raw = bytearray()
+    i = 0
+    while i < len(seg):
+        if seg[i] == "%":
+            raw.append(int(seg[i + 1:i + 3], 16))
+            i += 3
+        else:
+            raw.extend(seg[i].encode())
+            i += 1
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+
+
+def _segment_problem(seg, what, allow_slash=False):
     if not seg:
         return f"has an empty {what} segment"
-    if not PCT_SEGMENT.match(seg):
-        return f"{what} segment {seg!r} is not validly percent-encoded"
-    if re.search(r"%2[Ff]", seg):
+    if not PATH_SEGMENT.match(seg):
+        return f"{what} segment {seg!r} is not canonically percent-encoded"
+    decoded = _decode(seg)
+    if decoded is None:
+        return f"{what} segment {seg!r} is not valid UTF-8"
+    if "/" in decoded and not allow_slash:
         return f"{what} segment {seg!r} contains an encoded '/'"
     return None
 
@@ -83,7 +111,7 @@ def purl_problem(p):
     if not p.startswith("pkg:") or p.startswith("pkg:/"):
         return "not a canonical PURL (expected pkg:<type>/<name>)"
     body = p[4:]
-    body, _, subpath = body.partition("#")
+    body, has_sub, subpath = body.partition("#")
     body, has_q, quals = body.partition("?")
     if "/" not in body:
         return "has no name"
@@ -93,15 +121,20 @@ def purl_problem(p):
     if "@" in rest:
         return "carries a version (drop @...; versions belong in the data rows)"
     segs = rest.split("/")
-    for seg in segs:
-        problem = _segment_problem(seg, "path")
+    namespace, name = segs[:-1], segs[-1]
+    for seg in namespace:
+        problem = _segment_problem(seg, "namespace")
         if problem:
             return problem
-    namespace = segs[:-1]
+    problem = _segment_problem(name, "name", allow_slash=True)
+    if problem:
+        return problem
     if ptype in NS_REQUIRED and not namespace:
         return f"type {ptype} requires a namespace"
     if ptype in NS_FORBIDDEN and namespace:
         return f"type {ptype} has no namespace"
+    if ptype in LOWER_CASE and rest != rest.lower():
+        return f"type {ptype} is canonically lower-case"
     if has_q:
         keys = set()
         for pair in quals.split("&"):
@@ -113,12 +146,15 @@ def purl_problem(p):
             if key in keys:
                 return f"qualifier {key} appears twice"
             keys.add(key)
-            if not re.fullmatch(r"(?:[^%]|%[0-9A-Fa-f]{2})+", val):
-                return f"qualifier {key} value is not validly percent-encoded"
-    if subpath:
+            if not QUAL_VALUE.match(val) or _decode(val) is None:
+                return f"qualifier {key} value is not canonically percent-encoded"
+    if has_sub:
         for seg in subpath.strip("/").split("/"):
-            if seg in ("", ".", ".."):
-                return "subpath has an empty, '.' or '..' segment"
+            problem = _segment_problem(seg, "subpath")
+            if problem:
+                return problem
+            if _decode(seg) in (".", ".."):
+                return "subpath has a '.' or '..' segment"
     return None
 
 
@@ -127,10 +163,11 @@ def purl_problem(p):
 # Split on colons not escaped by a backslash (an even run of backslashes
 # before a colon is literal backslashes, then a separator).
 CPE_SPLIT = re.compile(r"(?<!\\)(?:\\\\)*:")
-CPE_PUNCT = re.escape("\\!\"#$%&'()*+,/:;<=>?@[]^`{|}~-.")
+# Quotable punctuation; '-' and '.' are written bare in a formatted string.
+CPE_PUNCT = re.escape("\\!\"#$%&'()*+,/:;<=>?@[]^`{|}~")
 CPE_BODY = rf"(?:[A-Za-z0-9._-]|\\[{CPE_PUNCT}])+"
 CPE_AVSTRING = re.compile(rf"^(?:\*|-|(?:\*|\?+)?{CPE_BODY}(?:\*|\?+)?)$")
-CPE_LANG = re.compile(r"^(?:\*|-|[A-Za-z]{2,3}(?:\\-(?:[A-Za-z]{2}|[0-9]{3}))?)$")
+CPE_LANG = re.compile(r"^(?:\*|-|[A-Za-z]{2,3}(?:-(?:[A-Za-z]{2}|[0-9]{3}))?)$")
 CPE_ATTRS = ("part", "vendor", "product", "version", "update", "edition",
              "language", "sw_edition", "target_sw", "target_hw", "other")
 
@@ -142,6 +179,19 @@ def split_cpe(s):
         start = m.end()
     parts.append(s[start:])
     return parts
+
+
+def has_unescaped_wildcard(v):
+    """True if v has a '*' or '?' not escaped by a backslash (counting escapes in order)."""
+    i = 0
+    while i < len(v):
+        if v[i] == "\\":
+            i += 2
+            continue
+        if v[i] in "*?":
+            return True
+        i += 1
+    return False
 
 
 def cpe_problem(c):
@@ -162,7 +212,7 @@ def cpe_problem(c):
         return f"part {attrs['part']!r} must be a, o or h"
     for name in ("vendor", "product"):
         v = attrs[name]
-        if v in ("*", "-") or re.search(r"(?<!\\)[*?]", v):
+        if v in ("*", "-") or has_unescaped_wildcard(v):
             return f"{name} must be concrete (no wildcard or '-')"
     if attrs["version"] not in ("*", "-"):
         return "carries a version (use *; versions belong in the data rows)"
@@ -232,10 +282,11 @@ def carries_fields(doc):
 
 
 def registry_files():
-    # Namespace files only: skip registry/<type>.json descriptions and _deferred/_template.
+    # Every registry file except _deferred/_template, including root-level ones:
+    # a namespace file misplaced at the root must not escape the check (it is
+    # not under registry/entity/, so any purl/cpe on it fails).
     return sorted(p for p in REGISTRY.rglob("*.json")
-                  if p.parent != REGISTRY
-                  and not any(part.startswith("_") for part in p.relative_to(REGISTRY).parts))
+                  if not any(part.startswith("_") for part in p.relative_to(REGISTRY).parts))
 
 
 # --- Self-test ----------------------------------------------------------------
@@ -248,6 +299,9 @@ GOOD_PURLS = [
     "pkg:generic/libssh?vcs_url=git%2Bhttps://git.libssh.org/projects/libssh.git",
     "pkg:golang/golang.org/x/crypto",
     "pkg:generic/foo#src/lib",
+    "pkg:generic/foo%2Fbar",                # decoded slash allowed in a name
+    "pkg:huggingface/google/bert",
+    "pkg:oci/debian?repository_url=docker.io/library",
 ]
 BAD_PURLS = [
     "https://github.com/openssl/openssl",   # a URL
@@ -266,13 +320,25 @@ BAD_PURLS = [
     "pkg:generic/x?Arch=x",                 # upper-case qualifier key
     "pkg:generic/x?arch=x&arch=y",          # duplicate qualifier
     "pkg:generic/x#../lib",                 # '..' in subpath
+    "pkg:generic/x#%GG",                    # bad encoding in subpath
+    "pkg:generic/x#%2E%2E/lib",             # decoded '..' in subpath
+    "pkg:generic/x#src%2Flib",              # encoded slash in subpath
+    "pkg:generic/%FF",                      # invalid UTF-8
+    "pkg:generic/foo+bar",                  # unencoded '+'
+    "pkg:generic/x?key=\u00e9",              # unencoded non-ASCII
+    "pkg:github/OpenSSL/OpenSSL",           # github is canonically lower-case
+    "pkg:oci/acme/image",                   # oci has no namespace
+    "pkg:huggingface/bert",                 # huggingface needs a namespace
+    "pkg:maven/org%2Fbouncycastle/bcprov",  # encoded slash in namespace
 ]
 GOOD_CPES = [
     "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
     "cpe:2.3:o:microsoft:windows_11:-:*:*:*:*:*:*:*",
     "cpe:2.3:a:acme:foo\\:bar:*:*:*:*:*:*:*:*",      # escaped colon
     "cpe:2.3:a:acme:foo\\+bar:*:*:*:*:*:*:*:*",      # escaped punctuation
-    "cpe:2.3:h:acme:hsm-9000:*:*:*:en\\-us:*:*:*:*",  # language tag
+    "cpe:2.3:h:acme:hsm-9000:*:*:*:en-US:*:*:*:*",    # language tag
+    "cpe:2.3:a:acme:foo\\!bar:*:*:*:*:*:*:*:*",       # escaped '!'
+    "cpe:2.3:a:acme:foo\\\\bar:*:*:*:*:*:*:*:*",      # escaped backslash
     "cpe:2.3:a:acme:foo:*:*:*:*:*:*:x64*:*",          # trailing wildcard in a free attribute
 ]
 BAD_CPES = [
@@ -289,6 +355,9 @@ BAD_CPES = [
     "cpe:2.3:a:acme:foo+bar:*:*:*:*:*:*:*:*",         # unescaped punctuation
     "cpe:2.3:a:acme:foo:*:u*1:*:*:*:*:*:*",           # interior wildcard
     "cpe:2.3:a:acme:foo:*:*:*:english:*:*:*:*",       # not a language tag
+    "cpe:2.3:a:acme:foo:*:*:*:en\\-US:*:*:*:*",       # escaped hyphen in language
+    "cpe:2.3:a:acme:foo\\\\*:*:*:*:*:*:*:*:*",        # escaped backslash, then a bare wildcard
+    "cpe:2.3:a:acme:foo\\.bar:*:*:*:*:*:*:*:*",       # '.' is not quotable
 ]
 
 
