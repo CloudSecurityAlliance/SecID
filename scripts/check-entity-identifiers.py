@@ -1,35 +1,52 @@
 #!/usr/bin/env python3
-"""Check the PURLs and CPEs that entity records carry for their products.
+"""Check the PURLs and CPEs that entity records carry for their products (ADR-025).
 
 An entity product node may list the standard identifiers that name the same
 software or service (#650):
 
     "data": {
-      "purl": ["pkg:github/openssl/openssl", "pkg:deb/debian/openssl"],
+      "purl": ["pkg:github/openssl/openssl"],
       "cpe":  ["cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*"]
     }
 
 They let a user who arrives with a PURL from an SBOM, or a CPE from a scanner,
-find the SecID entity. They name the product, not a release: version ranges
-belong in the data repositories, next to the claims they qualify. So:
+find the SecID entity. Only identifiers for the same thing belong here: the
+project's own repository and the packages it publishes itself. A distribution's
+repackaging can differ from upstream, so it is a relationship, not an alias.
+They name the product, not a release; version ranges belong in the data
+repositories next to the claims they qualify.
 
-- ``purl`` and ``cpe`` are arrays of unique, non-empty strings.
-- A PURL starts ``pkg:<type>/``, has a lower-case type and a name, and carries
-  no ``@version``. A literal ``@`` in a PURL is always a version separator;
-  an npm scope is percent-encoded (``pkg:npm/%40scope/name``).
-- A CPE is a CPE 2.3 formatted string: ``cpe:2.3:`` then a part (``a``, ``o``,
-  ``h``) and ten more colon-separated components, 13 in all, with the version
-  component ``*`` (any) or ``-`` (not applicable).
+Rules (syntax from the specifications, plus SecID's own restrictions):
 
-Only entity files are checked; the fields mean nothing on other types, and a
-non-entity file that carries them fails, so they cannot drift there unnoticed.
+- ``purl`` / ``cpe`` is an array of unique strings. ``null`` or ``[]`` means
+  "looked, none exists" (the registry's null-vs-absent convention); leaving
+  the field out means "not yet researched".
+- PURL (ECMA-427 / purl-spec), canonical form only: ``pkg:`` then a type of
+  lower-case letters, digits, ``.`` and ``-``; namespace segments and a name
+  that are non-empty and validly percent-encoded, with no encoded ``/`` in a
+  segment; qualifiers as unique lower-case ``key=value`` pairs; a subpath
+  with no empty, ``.`` or ``..`` segments. Types that require a namespace
+  (github, gitlab, bitbucket, maven, deb, rpm, apk, golang, swift, composer,
+  alpm, qpkg) must have one; types that forbid one (pypi, nuget, cargo, gem,
+  pub, hackage, cocoapods, conda, cran) must not. SecID restriction: no
+  ``@version``.
+- CPE 2.3 formatted string (NISTIR 7695 section 6.2): 13 components; each
+  attribute is ``*``, ``-``, or a value of letters, digits, ``_``, ``-``,
+  ``.`` and backslash-escaped punctuation, with ``*`` or ``?`` wildcards only
+  at either end; the language attribute is a language tag. SecID
+  restrictions: part ``a``, ``o`` or ``h``; a concrete vendor and product (no
+  wildcard or ``-``); version ``*`` or ``-``.
+
+Only entity files are checked, judged by both the directory (registry/entity/)
+and the declared type. The fields are refused anywhere else, so they cannot
+drift onto other types unnoticed.
 
 Usage:
     python3 scripts/check-entity-identifiers.py            # check registry/
     python3 scripts/check-entity-identifiers.py PATH ...   # check specific files
     python3 scripts/check-entity-identifiers.py --self-test
 
-Exit status: 0 clean, 1 violations found.
+Exit status: 0 clean, 1 violations found or a file could not be read.
 """
 import json
 import re
@@ -39,59 +56,140 @@ from pathlib import Path
 REGISTRY = Path(__file__).resolve().parent.parent / "registry"
 FIELDS = ("purl", "cpe")
 
-PURL_HEAD = re.compile(r"^pkg:([a-z][a-z0-9.+-]*)/(.+)$")
-# Split a CPE 2.3 formatted string on colons not escaped by a backslash.
-# An escaped backslash before a colon (\\:) is a literal backslash then a separator.
+# --- PURL -----------------------------------------------------------------
+
+PURL_TYPE = re.compile(r"^[a-z][a-z0-9.-]*$")
+PCT_SEGMENT = re.compile(r"^(?:[A-Za-z0-9._~!$&'()*+,;=:@-]|%[0-9A-Fa-f]{2})+$")
+QUAL_KEY = re.compile(r"^[a-z][a-z0-9._-]*$")
+NS_REQUIRED = {"github", "gitlab", "bitbucket", "maven", "deb", "rpm", "apk",
+               "golang", "swift", "composer", "alpm", "qpkg"}
+NS_FORBIDDEN = {"pypi", "nuget", "cargo", "gem", "pub", "hackage", "cocoapods",
+                "conda", "cran"}
+
+
+def _segment_problem(seg, what):
+    if not seg:
+        return f"has an empty {what} segment"
+    if not PCT_SEGMENT.match(seg):
+        return f"{what} segment {seg!r} is not validly percent-encoded"
+    if re.search(r"%2[Ff]", seg):
+        return f"{what} segment {seg!r} contains an encoded '/'"
+    return None
+
+
+def purl_problem(p):
+    if any(c.isspace() for c in p):
+        return "contains whitespace"
+    if not p.startswith("pkg:") or p.startswith("pkg:/"):
+        return "not a canonical PURL (expected pkg:<type>/<name>)"
+    body = p[4:]
+    body, _, subpath = body.partition("#")
+    body, has_q, quals = body.partition("?")
+    if "/" not in body:
+        return "has no name"
+    ptype, rest = body.split("/", 1)
+    if not PURL_TYPE.match(ptype):
+        return f"type {ptype!r} is not lower-case letters, digits, '.' and '-'"
+    if "@" in rest:
+        return "carries a version (drop @...; versions belong in the data rows)"
+    segs = rest.split("/")
+    for seg in segs:
+        problem = _segment_problem(seg, "path")
+        if problem:
+            return problem
+    namespace = segs[:-1]
+    if ptype in NS_REQUIRED and not namespace:
+        return f"type {ptype} requires a namespace"
+    if ptype in NS_FORBIDDEN and namespace:
+        return f"type {ptype} has no namespace"
+    if has_q:
+        keys = set()
+        for pair in quals.split("&"):
+            key, eq, val = pair.partition("=")
+            if not eq or not val:
+                return f"qualifier {pair!r} is not key=value"
+            if not QUAL_KEY.match(key):
+                return f"qualifier key {key!r} is not lower-case"
+            if key in keys:
+                return f"qualifier {key} appears twice"
+            keys.add(key)
+            if not re.fullmatch(r"(?:[^%]|%[0-9A-Fa-f]{2})+", val):
+                return f"qualifier {key} value is not validly percent-encoded"
+    if subpath:
+        for seg in subpath.strip("/").split("/"):
+            if seg in ("", ".", ".."):
+                return "subpath has an empty, '.' or '..' segment"
+    return None
+
+
+# --- CPE ------------------------------------------------------------------
+
+# Split on colons not escaped by a backslash (an even run of backslashes
+# before a colon is literal backslashes, then a separator).
 CPE_SPLIT = re.compile(r"(?<!\\)(?:\\\\)*:")
+CPE_PUNCT = re.escape("\\!\"#$%&'()*+,/:;<=>?@[]^`{|}~-.")
+CPE_BODY = rf"(?:[A-Za-z0-9._-]|\\[{CPE_PUNCT}])+"
+CPE_AVSTRING = re.compile(rf"^(?:\*|-|(?:\*|\?+)?{CPE_BODY}(?:\*|\?+)?)$")
+CPE_LANG = re.compile(r"^(?:\*|-|[A-Za-z]{2,3}(?:\\-(?:[A-Za-z]{2}|[0-9]{3}))?)$")
+CPE_ATTRS = ("part", "vendor", "product", "version", "update", "edition",
+             "language", "sw_edition", "target_sw", "target_hw", "other")
 
 
 def split_cpe(s):
     parts, start = [], 0
     for m in CPE_SPLIT.finditer(s):
-        end = m.end() - 1          # position of the separating colon
-        parts.append(s[start:end])
+        parts.append(s[start:m.end() - 1])
         start = m.end()
     parts.append(s[start:])
     return parts
 
 
-def purl_problem(p):
-    m = PURL_HEAD.match(p)
-    if not m:
-        return "not a PURL (expected pkg:<lower-case type>/<name>)"
-    rest = m.group(2).split("#", 1)[0].split("?", 1)[0]
-    if "@" in rest:
-        return "carries a version (drop @...; versions belong in the data rows)"
-    if not rest.strip("/") or rest.endswith("/"):
-        return "has no name"
-    if any(c.isspace() for c in p):
-        return "contains whitespace"
-    return None
-
-
 def cpe_problem(c):
-    if not c.startswith("cpe:2.3:"):
-        return "not a CPE 2.3 formatted string (expected cpe:2.3:...)"
     if any(ch.isspace() for ch in c):
         return "contains whitespace"
+    if not c.startswith("cpe:2.3:"):
+        return "not a CPE 2.3 formatted string (expected cpe:2.3:...)"
     parts = split_cpe(c)
     if len(parts) != 13:
         return f"has {len(parts)} components, CPE 2.3 needs 13"
-    if parts[2] not in ("a", "o", "h"):
-        return f"part {parts[2]!r} is not a, o or h"
-    if not parts[3] or not parts[4] or parts[4] in ("*", "-"):
-        return "needs a vendor and a product"
-    if parts[5] not in ("*", "-"):
-        return "carries a version (use * ; versions belong in the data rows)"
+    attrs = dict(zip(CPE_ATTRS, parts[2:]))
+    for name, val in attrs.items():
+        ok = CPE_LANG.match(val) if name == "language" else CPE_AVSTRING.match(val)
+        if not ok:
+            return f"{name} {val!r} is not a valid CPE 2.3 value"
+    # SecID's own restrictions (ADR-025).
+    if attrs["part"] not in ("a", "o", "h"):
+        return f"part {attrs['part']!r} must be a, o or h"
+    for name in ("vendor", "product"):
+        v = attrs[name]
+        if v in ("*", "-") or re.search(r"(?<!\\)[*?]", v):
+            return f"{name} must be concrete (no wildcard or '-')"
+    if attrs["version"] not in ("*", "-"):
+        return "carries a version (use *; versions belong in the data rows)"
     return None
 
 
 CHECKS = {"purl": purl_problem, "cpe": cpe_problem}
 
+# --- Walking registry files -------------------------------------------------
 
-def violations(doc):
+
+def is_entity_file(doc, path=None):
+    """Entity only when the declared type and, for registry files, the directory agree."""
+    if doc.get("type") != "entity":
+        return False
+    if path is not None:
+        try:
+            rel = Path(path).resolve().relative_to(REGISTRY)
+        except ValueError:
+            return True        # a file outside registry/: trust the declared type
+        return rel.parts[0] == "entity"
+    return True
+
+
+def violations(doc, path=None):
     """Yield (node_path, message) for every bad purl/cpe field in a registry doc."""
-    is_entity = doc.get("type") == "entity"
+    entity = is_entity_file(doc, path)
 
     def walk(nodes, trail):
         for i, node in enumerate(nodes or []):
@@ -102,12 +200,14 @@ def violations(doc):
             for field in FIELDS:
                 if field not in data:
                     continue
-                if not is_entity:
-                    yield where, f"data.{field} is only defined on entity records"
+                if not entity:
+                    yield where, f"data.{field} is only defined on entity records in registry/entity/"
                     continue
                 vals = data[field]
-                if not isinstance(vals, list) or not vals:
-                    yield where, f"data.{field} must be a non-empty array of strings"
+                if vals is None:
+                    continue           # looked, none exists
+                if not isinstance(vals, list):
+                    yield where, f"data.{field} must be an array of strings or null"
                     continue
                 seen = set()
                 for v in vals:
@@ -138,64 +238,122 @@ def registry_files():
                   and not any(part.startswith("_") for part in p.relative_to(REGISTRY).parts))
 
 
+# --- Self-test ----------------------------------------------------------------
+
+GOOD_PURLS = [
+    "pkg:github/openssl/openssl",
+    "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+    "pkg:npm/%40noble/post-quantum",
+    "pkg:pypi/cryptography",
+    "pkg:generic/libssh?vcs_url=git%2Bhttps://git.libssh.org/projects/libssh.git",
+    "pkg:golang/golang.org/x/crypto",
+    "pkg:generic/foo#src/lib",
+]
+BAD_PURLS = [
+    "https://github.com/openssl/openssl",   # a URL
+    "pkg://github/openssl/openssl",         # not canonical
+    "pkg:GitHub/openssl/openssl",           # upper-case type
+    "pkg:git+hub/a/b",                      # '+' in type
+    "pkg:github/openssl/openssl@3.5.0",     # versioned
+    "pkg:github/openssl/openssl/",          # trailing empty segment
+    "pkg:github/",                          # no name
+    "pkg:github/openssl",                   # github needs a namespace
+    "pkg:pypi/pyca/cryptography",           # pypi has no namespace
+    "pkg:generic/a%GG",                     # bad percent-encoding
+    "pkg:generic/a%2Fb/c",                  # encoded slash
+    "pkg:generic/a//b/c",                   # empty interior segment
+    "pkg:generic/x?broken",                 # qualifier without '='
+    "pkg:generic/x?Arch=x",                 # upper-case qualifier key
+    "pkg:generic/x?arch=x&arch=y",          # duplicate qualifier
+    "pkg:generic/x#../lib",                 # '..' in subpath
+]
+GOOD_CPES = [
+    "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
+    "cpe:2.3:o:microsoft:windows_11:-:*:*:*:*:*:*:*",
+    "cpe:2.3:a:acme:foo\\:bar:*:*:*:*:*:*:*:*",      # escaped colon
+    "cpe:2.3:a:acme:foo\\+bar:*:*:*:*:*:*:*:*",      # escaped punctuation
+    "cpe:2.3:h:acme:hsm-9000:*:*:*:en\\-us:*:*:*:*",  # language tag
+    "cpe:2.3:a:acme:foo:*:*:*:*:*:*:x64*:*",          # trailing wildcard in a free attribute
+]
+BAD_CPES = [
+    "cpe:/a:openssl:openssl",                         # CPE 2.2 URI form
+    "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",  # versioned
+    "cpe:2.3:x:openssl:openssl:*:*:*:*:*:*:*:*",      # bad part
+    "cpe:2.3:*:acme:foo:*:*:*:*:*:*:*:*",             # logical part (SecID restriction)
+    "cpe:2.3:a:openssl:openssl:*:*:*:*",              # too few components
+    "cpe:2.3:a:openssl:*:*:*:*:*:*:*:*:*",            # no product
+    "cpe:2.3:a:*:foo:*:*:*:*:*:*:*:*",                # no vendor
+    "cpe:2.3:a:acme:fo*:*:*:*:*:*:*:*:*",             # wildcard in product
+    "cpe:2.3:a:acme:foo:*::*:*:*:*:*:*",              # empty component
+    "cpe:2.3:a:acme:f\\q:*:*:*:*:*:*:*:*",            # illegal escape
+    "cpe:2.3:a:acme:foo+bar:*:*:*:*:*:*:*:*",         # unescaped punctuation
+    "cpe:2.3:a:acme:foo:*:u*1:*:*:*:*:*:*",           # interior wildcard
+    "cpe:2.3:a:acme:foo:*:*:*:english:*:*:*:*",       # not a language tag
+]
+
+
 def _doc(data, type_="entity"):
     return {"type": type_, "match_nodes": [{"patterns": ["(?i)^x$"], "data": data}]}
 
 
 def self_test():
-    good = [
-        {"purl": ["pkg:github/openssl/openssl", "pkg:deb/debian/openssl?arch=source"]},
-        {"purl": ["pkg:npm/%40scope/name", "pkg:generic/libssh?vcs_url=git%2Bhttps://git.libssh.org/projects/libssh.git"]},
-        {"cpe": ["cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*"]},
-        {"cpe": ["cpe:2.3:o:microsoft:windows_11:-:*:*:*:*:*:*:*"]},
-        {"cpe": ["cpe:2.3:a:acme:foo\\:bar:*:*:*:*:*:*:*:*"]},   # escaped colon in product
-        {},
+    failures = []
+    for p in GOOD_PURLS:
+        if purl_problem(p):
+            failures.append(f"good PURL rejected: {p}: {purl_problem(p)}")
+    for p in BAD_PURLS:
+        if not purl_problem(p):
+            failures.append(f"bad PURL accepted: {p}")
+    for c in GOOD_CPES:
+        if cpe_problem(c):
+            failures.append(f"good CPE rejected: {c}: {cpe_problem(c)}")
+    for c in BAD_CPES:
+        if not cpe_problem(c):
+            failures.append(f"bad CPE accepted: {c}")
+    cases = [
+        ({"purl": None, "cpe": []}, "entity", None, 0),               # looked, none
+        ({"purl": "pkg:github/a/b"}, "entity", None, 1),               # not an array
+        ({"purl": ["pkg:github/a/b", "pkg:github/a/b"]}, "entity", None, 1),  # duplicate
+        ({"cpe": [7]}, "entity", None, 1),                             # non-string
+        ({"purl": ["pkg:github/a/b"]}, "reference", None, 1),          # wrong type
+        ({"purl": ["pkg:github/a/b"]}, "entity",
+         REGISTRY / "reference" / "org" / "example.json", 1),          # wrong directory
+        ({"purl": ["pkg:github/a/b"]}, "entity",
+         REGISTRY / "entity" / "com" / "github" / "a.json", 0),        # right directory
     ]
-    bad = [
-        {"purl": "pkg:github/openssl/openssl"},                 # not an array
-        {"purl": []},                                           # empty array
-        {"purl": ["https://github.com/openssl/openssl"]},       # a URL, not a PURL
-        {"purl": ["pkg:GitHub/openssl/openssl"]},               # upper-case type
-        {"purl": ["pkg:github/openssl/openssl@3.5.0"]},         # versioned
-        {"purl": ["pkg:github/"]},                              # no name
-        {"purl": ["pkg:github/a/b", "pkg:github/a/b"]},         # duplicate
-        {"cpe": ["cpe:/a:openssl:openssl"]},                    # CPE 2.2 URI form
-        {"cpe": ["cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*"]},  # versioned
-        {"cpe": ["cpe:2.3:x:openssl:openssl:*:*:*:*:*:*:*:*"]}, # bad part
-        {"cpe": ["cpe:2.3:a:openssl:openssl:*:*:*:*"]},         # too few components
-        {"cpe": ["cpe:2.3:a:openssl:*:*:*:*:*:*:*:*:*"]},       # no product
-    ]
-    ok = all(not list(violations(_doc(d))) for d in good)
-    ok = ok and all(len(list(violations(_doc(d)))) >= 1 for d in bad)
-    # The fields are refused outside entity files.
-    ok = ok and len(list(violations(_doc({"purl": ["pkg:github/a/b"]}, "reference")))) == 1
-    # Nested product nodes are checked too.
+    for data, type_, path, want in cases:
+        got = len(list(violations(_doc(data, type_), path)))
+        if got != want:
+            failures.append(f"{data} type={type_} path={path}: {got} violation(s), want {want}")
     nested = {"type": "entity", "match_nodes": [{"patterns": ["(?i)^x$"], "data": {}, "children": [
         {"patterns": ["(?i)^y$"], "data": {"purl": ["pkg:github/a/b@1"]}}]}]}
-    ok = ok and len(list(violations(nested))) == 1
-    print("self-test:", "PASS" if ok else "FAIL")
-    return 0 if ok else 1
+    if len(list(violations(nested))) != 1:
+        failures.append("nested product node not checked")
+    for f in failures:
+        print("  " + f)
+    print("self-test:", "FAIL" if failures else "PASS")
+    return 1 if failures else 0
 
 
 def main(argv):
     if "--self-test" in argv:
         return self_test()
     files = [Path(a) for a in argv] or registry_files()
-    total = carriers = 0
+    total = carriers = unreadable = 0
     for f in files:
         try:
             doc = json.loads(f.read_text())
-        except Exception as e:  # malformed JSON is the schema validator's job
-            print(f"SKIP {f}: {e}")
+        except Exception as e:
+            unreadable += 1
+            print(f"FAIL {f}: cannot read: {e}")
             continue
-        found = list(violations(doc))
-        for where, msg in found:
+        for where, msg in violations(doc, f):
             total += 1
             print(f"FAIL {f}: {where}\n     {msg}")
         if carries_fields(doc):
             carriers += 1
-    if total:
-        print(f"\n{total} problem(s) in entity purl/cpe fields.")
+    if total or unreadable:
+        print(f"\n{total} problem(s) in entity purl/cpe fields; {unreadable} unreadable file(s).")
         return 1
     print(f"OK: {len(files)} file(s); {carriers} carry purl/cpe fields, all well-formed.")
     return 0

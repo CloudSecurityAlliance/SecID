@@ -3,7 +3,7 @@
   "type": "entity",
   "official_name": "Entity",
   "description": "Organizations, products, services, and platforms — stable identity anchors for things in the security ecosystem.",
-  "purpose": "Identify vendors, products, and services when PURL or SPDX identifiers aren't applicable. Includes organizations (MITRE, Red Hat, Cisco), products (OpenShift, iOS, Firepower), and services. Entity match_nodes use literal patterns since names are fixed strings.",
+  "purpose": "Identify vendors, products, and services. Includes organizations (MITRE, Red Hat, Cisco), products (OpenShift, iOS, Firepower, OpenSSL), and services. Open-source software is named by its repository (secid:entity/github.com/openssl/openssl); a product node lists the PURLs and CPEs that name the same thing in data.purl and data.cpe (ADR-025). Entity match_nodes use literal patterns since names are fixed strings.",
   "format": "secid:entity/<namespace>/<name>[#subpath]",
   "examples": [
     "secid:entity/redhat.com/openshift",
