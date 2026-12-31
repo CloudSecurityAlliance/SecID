@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/openvpn",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "OpenVPN",
+  "notes": "GitHub organization openvpn. Each match node is one repository, secid:entity/github.com/openvpn/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/openvpn"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^openvpn$"
+      ],
+      "description": "OpenVPN — TLS-based VPN daemon",
+      "weight": 100,
+      "data": {
+        "official_name": "OpenVPN",
+        "description": "TLS-based VPN daemon",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/openvpn/openvpn"
+          }
+        ],
+        "purl": [
+          "pkg:github/openvpn/openvpn"
+        ],
+        "cpe": [
+          "cpe:2.3:a:openvpn:openvpn:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "openvpn"
+        ]
+      }
+    }
+  ]
+}

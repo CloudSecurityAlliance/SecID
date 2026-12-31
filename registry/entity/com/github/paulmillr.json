@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/paulmillr",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "paulmillr",
+  "notes": "GitHub account paulmillr. Each match node is one repository, secid:entity/github.com/paulmillr/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/paulmillr"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^noble-post-quantum$"
+      ],
+      "description": "noble-post-quantum — JavaScript implementation of post-quantum public-key cryptography",
+      "weight": 100,
+      "data": {
+        "official_name": "noble-post-quantum",
+        "description": "JavaScript implementation of post-quantum public-key cryptography",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/paulmillr/noble-post-quantum"
+          }
+        ],
+        "purl": [
+          "pkg:github/paulmillr/noble-post-quantum",
+          "pkg:npm/%40noble/post-quantum"
+        ],
+        "examples": [
+          "noble-post-quantum"
+        ]
+      }
+    }
+  ]
+}

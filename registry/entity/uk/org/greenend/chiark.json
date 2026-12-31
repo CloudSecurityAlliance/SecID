@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "namespace": "chiark.greenend.org.uk",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Created for cryptography software entities (ADR-025); CPE names checked via the NVD CPE API on 2026-12-31.",
+  "official_name": "PuTTY (Simon Tatham's software)",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://www.chiark.greenend.org.uk/~sgtatham/putty/"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^putty$"
+      ],
+      "description": "PuTTY — SSH and Telnet client for Windows and Unix",
+      "weight": 100,
+      "data": {
+        "official_name": "PuTTY",
+        "description": "SSH and Telnet client for Windows and Unix",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.chiark.greenend.org.uk/~sgtatham/putty/"
+          }
+        ],
+        "cpe": [
+          "cpe:2.3:a:putty:putty:*:*:*:*:*:*:*:*",
+          "cpe:2.3:a:simon_tatham:putty:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "PuTTY's official site; putty.org is not affiliated. NVD uses two CPE vendor names.",
+        "examples": [
+          "putty"
+        ]
+      }
+    }
+  ],
+  "notes": ""
+}

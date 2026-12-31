@@ -547,7 +547,7 @@ The identifier grammar, type list, and registry format are stable. The resolver 
 | Component | Status |
 |-----------|--------|
 | Identifier grammar + 10 types | **v1.0 frozen** |
-| Registry namespaces (YAML + JSON, 2,298 namespaces) | **Live** — auto-deploys to production resolver |
+| Registry namespaces (YAML + JSON, 2,342 namespaces) | **Live** — auto-deploys to production resolver |
 | [REST API + MCP server](https://github.com/CloudSecurityAlliance/SecID-Service) | **Live** at [secid.cloudsecurityalliance.org](https://secid.cloudsecurityalliance.org/) |
 | [Client SDKs](https://github.com/CloudSecurityAlliance/SecID-Client-SDK) (Python, TypeScript, Go) | In progress |
 | Registry validation skill | **Active** |
@@ -569,9 +569,9 @@ The identifier grammar, type list, and registry format are stable. The resolver 
 | Methodology | 25 |
 | Disclosure | 501 |
 | Regulation | 94 |
-| Entity | 1017 |
+| Entity | 1061 |
 | Reference | 287 |
-| **Total** | **2298** |
+| **Total** | **2342** |
 
 <!-- REGISTRY-COUNTS-END -->
 

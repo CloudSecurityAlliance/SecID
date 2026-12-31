@@ -3,7 +3,7 @@
   "namespace": "aws.amazon.com",
   "type": "entity",
   "status": "draft",
-  "status_notes": "Auto-generated stub from the CSA public member list (csa-website-members-2026-06-08). Identity is the member's name and primary domain; match_nodes are empty pending human review to add product/service patterns. CSA membership itself is a relationship-layer fact and is intentionally not encoded on this record.",
+  "status_notes": "Auto-generated stub from the CSA public member list (csa-website-members-2026-06-08). Identity is the member's name and primary domain; product nodes are added as they are researched (cryptography products added 2026-12-31, ADR-025). CSA membership itself is a relationship-layer fact and is intentionally not encoded on this record.",
   "official_name": "Amazon Web Services",
   "common_name": "AWS",
   "alternate_names": null,
@@ -16,5 +16,27 @@
       "url": "https://aws.amazon.com"
     }
   ],
-  "match_nodes": []
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^amazon-linux$"
+      ],
+      "description": "Amazon Linux — AWS's Linux distribution (Amazon Linux 2, Amazon Linux 2023)",
+      "weight": 100,
+      "data": {
+        "official_name": "Amazon Linux",
+        "description": "AWS's Linux distribution (Amazon Linux 2, Amazon Linux 2023)",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://aws.amazon.com/linux/"
+          }
+        ],
+        "notes": "NVD's CPE o:amazon:linux_2 names only Amazon Linux 2, so it is not listed for the product as a whole.",
+        "examples": [
+          "amazon-linux"
+        ]
+      }
+    }
+  ]
 }

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/cloudflare",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "Cloudflare",
+  "notes": "GitHub organization cloudflare. Each match node is one repository, secid:entity/github.com/cloudflare/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/cloudflare"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^circl$"
+      ],
+      "description": "CIRCL — Cloudflare's Go library of post-quantum and elliptic-curve cryptography",
+      "weight": 100,
+      "data": {
+        "official_name": "CIRCL",
+        "description": "Cloudflare's Go library of post-quantum and elliptic-curve cryptography",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/cloudflare/circl"
+          }
+        ],
+        "purl": [
+          "pkg:github/cloudflare/circl",
+          "pkg:golang/github.com/cloudflare/circl"
+        ],
+        "cpe": [
+          "cpe:2.3:a:cloudflare:circl:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "circl"
+        ]
+      }
+    }
+  ]
+}

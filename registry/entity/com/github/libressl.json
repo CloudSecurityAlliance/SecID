@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/libressl",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "LibreSSL",
+  "notes": "GitHub organization libressl. Each match node is one repository, secid:entity/github.com/libressl/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/libressl"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^portable$"
+      ],
+      "description": "LibreSSL Portable — OpenBSD's fork of OpenSSL, packaged for other systems (libcrypto, libssl, libtls)",
+      "weight": 100,
+      "data": {
+        "official_name": "LibreSSL Portable",
+        "description": "OpenBSD's fork of OpenSSL, packaged for other systems (libcrypto, libssl, libtls)",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/libressl/portable"
+          }
+        ],
+        "purl": [
+          "pkg:github/libressl/portable"
+        ],
+        "cpe": [
+          "cpe:2.3:a:openbsd:libressl:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "The portable build of LibreSSL; the source of record is OpenBSD's tree (secid:entity/github.com/openbsd/src).",
+        "examples": [
+          "portable"
+        ]
+      }
+    }
+  ]
+}

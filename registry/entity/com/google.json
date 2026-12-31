@@ -3,23 +3,30 @@
   "namespace": "google.com",
   "type": "entity",
   "status": "draft",
-  "status_notes": null,
-
+  "status_notes": "",
   "official_name": "Google LLC",
   "common_name": "Google",
   "alternate_names": null,
   "notes": "Google operates several security initiatives including the Open Source Vulnerabilities database (OSV), Project Zero security research team, and oss-fuzz continuous fuzzing for open source software. Its cloud computing business is Google Cloud (secid:entity/cloud.google.com).",
-  "wikidata": ["Q95"],
-  "wikipedia": null,
-
-  "urls": [
-    {"type": "website", "url": "https://www.google.com"},
-    {"type": "security", "url": "https://security.google"}
+  "wikidata": [
+    "Q95"
   ],
-
+  "wikipedia": null,
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://www.google.com"
+    },
+    {
+      "type": "security",
+      "url": "https://security.google"
+    }
+  ],
   "match_nodes": [
     {
-      "patterns": ["(?i)^osv$"],
+      "patterns": [
+        "(?i)^osv$"
+      ],
       "description": "Open Source Vulnerabilities",
       "weight": 100,
       "data": {
@@ -29,11 +36,70 @@
         "issues_type": "advisory",
         "issues_namespace": "osv",
         "urls": [
-          {"type": "website", "url": "https://osv.dev"},
-          {"type": "api", "url": "https://api.osv.dev"},
-          {"type": "github", "url": "https://github.com/google/osv.dev"}
+          {
+            "type": "website",
+            "url": "https://osv.dev"
+          },
+          {
+            "type": "api",
+            "url": "https://api.osv.dev"
+          },
+          {
+            "type": "github",
+            "url": "https://github.com/google/osv.dev"
+          }
         ],
-        "examples": ["osv"]
+        "examples": [
+          "osv"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^android$"
+      ],
+      "description": "Android — Google's mobile operating system",
+      "weight": 100,
+      "data": {
+        "official_name": "Android",
+        "description": "Google's mobile operating system",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.android.com/"
+          }
+        ],
+        "cpe": [
+          "cpe:2.3:o:google:android:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "Uses BoringSSL and Conscrypt.",
+        "examples": [
+          "android"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^chrome$"
+      ],
+      "description": "Google Chrome — Google's web browser",
+      "weight": 100,
+      "data": {
+        "official_name": "Google Chrome",
+        "description": "Google's web browser",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.google.com/chrome/"
+          }
+        ],
+        "cpe": [
+          "cpe:2.3:a:google:chrome:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "Uses BoringSSL.",
+        "examples": [
+          "chrome"
+        ]
       }
     }
   ]

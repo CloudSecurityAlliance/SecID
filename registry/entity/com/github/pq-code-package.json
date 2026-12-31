@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/pq-code-package",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "Post-Quantum Cryptography Alliance code package",
+  "notes": "GitHub organization pq-code-package. Each match node is one repository, secid:entity/github.com/pq-code-package/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/pq-code-package"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^mlkem-native$"
+      ],
+      "description": "mlkem-native — Portable C90 implementation of ML-KEM (FIPS 203)",
+      "weight": 100,
+      "data": {
+        "official_name": "mlkem-native",
+        "description": "Portable C90 implementation of ML-KEM (FIPS 203)",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/pq-code-package/mlkem-native"
+          }
+        ],
+        "purl": [
+          "pkg:github/pq-code-package/mlkem-native"
+        ],
+        "examples": [
+          "mlkem-native"
+        ]
+      }
+    }
+  ]
+}

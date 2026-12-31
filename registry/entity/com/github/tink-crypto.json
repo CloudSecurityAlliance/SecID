@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/tink-crypto",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "Tink",
+  "notes": "GitHub organization tink-crypto. Each match node is one repository, secid:entity/github.com/tink-crypto/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/tink-crypto"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^tink-java$"
+      ],
+      "description": "Tink for Java — Google's multi-language cryptography library, Java implementation",
+      "weight": 100,
+      "data": {
+        "official_name": "Tink for Java",
+        "description": "Google's multi-language cryptography library, Java implementation",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/tink-crypto/tink-java"
+          }
+        ],
+        "purl": [
+          "pkg:github/tink-crypto/tink-java",
+          "pkg:maven/com.google.crypto.tink/tink"
+        ],
+        "notes": "NVD's CPE cpe:2.3:a:google:tink covers Tink in every language, so it is not listed as an alias of this one repository.",
+        "examples": [
+          "tink-java"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^tink-cc$"
+      ],
+      "description": "Tink for C++ — Google's multi-language cryptography library, C++ implementation",
+      "weight": 100,
+      "data": {
+        "official_name": "Tink for C++",
+        "description": "Google's multi-language cryptography library, C++ implementation",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/tink-crypto/tink-cc"
+          }
+        ],
+        "purl": [
+          "pkg:github/tink-crypto/tink-cc"
+        ],
+        "notes": "NVD's CPE cpe:2.3:a:google:tink covers Tink in every language, so it is not listed as an alias of this one repository.",
+        "examples": [
+          "tink-cc"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^tink-go$"
+      ],
+      "description": "Tink for Go — Google's multi-language cryptography library, Go implementation",
+      "weight": 100,
+      "data": {
+        "official_name": "Tink for Go",
+        "description": "Google's multi-language cryptography library, Go implementation",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/tink-crypto/tink-go"
+          }
+        ],
+        "purl": [
+          "pkg:github/tink-crypto/tink-go"
+        ],
+        "notes": "NVD's CPE cpe:2.3:a:google:tink covers Tink in every language, so it is not listed as an alias of this one repository.",
+        "examples": [
+          "tink-go"
+        ]
+      }
+    }
+  ]
+}

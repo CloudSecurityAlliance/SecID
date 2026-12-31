@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/wireguard",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "WireGuard",
+  "notes": "GitHub organization wireguard. Each match node is one repository, secid:entity/github.com/wireguard/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/wireguard"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^wireguard-tools$"
+      ],
+      "description": "WireGuard tools — Userspace tools for configuring WireGuard (wg, wg-quick)",
+      "weight": 100,
+      "data": {
+        "official_name": "WireGuard tools",
+        "description": "Userspace tools for configuring WireGuard (wg, wg-quick)",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/wireguard/wireguard-tools"
+          }
+        ],
+        "purl": [
+          "pkg:github/wireguard/wireguard-tools"
+        ],
+        "notes": "Official mirror of git.zx2c4.com. NVD's CPE cpe:2.3:a:wireguard:wireguard names WireGuard as a whole, so it is not listed as an alias of the tools.",
+        "examples": [
+          "wireguard-tools"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^wireguard-go$"
+      ],
+      "description": "wireguard-go — WireGuard implemented in Go, for userspace",
+      "weight": 100,
+      "data": {
+        "official_name": "wireguard-go",
+        "description": "WireGuard implemented in Go, for userspace",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/wireguard/wireguard-go"
+          }
+        ],
+        "purl": [
+          "pkg:github/wireguard/wireguard-go"
+        ],
+        "notes": "Official mirror of git.zx2c4.com.",
+        "examples": [
+          "wireguard-go"
+        ]
+      }
+    }
+  ]
+}

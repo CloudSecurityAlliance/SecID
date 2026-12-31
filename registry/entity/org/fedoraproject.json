@@ -3,11 +3,11 @@
   "namespace": "fedoraproject.org",
   "type": "entity",
   "status": "draft",
-  "status_notes": "Auto-generated stub from CVE CNA disclosure data. Identity metadata copied from the matching disclosure entry; match_nodes are empty pending human review to add product/service patterns. See companion secid:disclosure/fedoraproject.org/cna for the vulnerability-reporting program.",
+  "status_notes": "Auto-generated stub from CVE CNA disclosure data. Identity metadata copied from the matching disclosure entry; product nodes are added as they are researched (cryptography products added 2026-12-31, ADR-025). See companion secid:disclosure/fedoraproject.org/cna for the vulnerability-reporting program.",
   "official_name": "Fedora Project",
   "common_name": null,
   "alternate_names": null,
-  "notes": "Organization with a CVE Numbering Authority (CNA) disclosure program. See secid:disclosure/fedoraproject.org/cna for vulnerability-reporting channels and contacts. This entity entry was auto-generated to ensure each CNA-vendor has a parallel identity record; the match_nodes array is empty pending human research into the vendor's specific products and services.",
+  "notes": "Organization with a CVE Numbering Authority (CNA) disclosure program. See secid:disclosure/fedoraproject.org/cna for vulnerability-reporting channels and contacts. This entity entry was auto-generated to ensure each CNA-vendor has a parallel identity record; product nodes are added as they are researched.",
   "wikidata": null,
   "wikipedia": null,
   "urls": [
@@ -16,5 +16,29 @@
       "url": "https://fedoraproject.org"
     }
   ],
-  "match_nodes": []
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^fedora$"
+      ],
+      "description": "Fedora Linux — Community Linux distribution sponsored by Red Hat",
+      "weight": 100,
+      "data": {
+        "official_name": "Fedora Linux",
+        "description": "Community Linux distribution sponsored by Red Hat",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://fedoraproject.org/"
+          }
+        ],
+        "cpe": [
+          "cpe:2.3:o:fedoraproject:fedora:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "fedora"
+        ]
+      }
+    }
+  ]
 }

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/strongswan",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "strongSwan",
+  "notes": "GitHub organization strongswan. Each match node is one repository, secid:entity/github.com/strongswan/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/strongswan"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^strongswan$"
+      ],
+      "description": "strongSwan — IPsec-based VPN (IKEv2)",
+      "weight": 100,
+      "data": {
+        "official_name": "strongSwan",
+        "description": "IPsec-based VPN (IKEv2)",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/strongswan/strongswan"
+          }
+        ],
+        "purl": [
+          "pkg:github/strongswan/strongswan"
+        ],
+        "cpe": [
+          "cpe:2.3:a:strongswan:strongswan:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "strongswan"
+        ]
+      }
+    }
+  ]
+}

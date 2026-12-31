@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/apple",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "Apple",
+  "notes": "GitHub organization apple. Each match node is one repository, secid:entity/github.com/apple/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/apple"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^swift-crypto$"
+      ],
+      "description": "Swift Crypto — Open-source implementation of much of Apple CryptoKit's API for Swift",
+      "weight": 100,
+      "data": {
+        "official_name": "Swift Crypto",
+        "description": "Open-source implementation of much of Apple CryptoKit's API for Swift",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/apple/swift-crypto"
+          }
+        ],
+        "purl": [
+          "pkg:github/apple/swift-crypto",
+          "pkg:swift/github.com/apple/swift-crypto"
+        ],
+        "cpe": [
+          "cpe:2.3:a:apple:swift-crypto:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "swift-crypto"
+        ]
+      }
+    }
+  ]
+}

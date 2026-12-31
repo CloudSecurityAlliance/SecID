@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/openssh",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "OpenSSH",
+  "notes": "GitHub organization openssh. Each match node is one repository, secid:entity/github.com/openssh/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/openssh"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^openssh-portable$"
+      ],
+      "description": "OpenSSH (portable) — OpenSSH, the SSH client and server, portable release",
+      "weight": 100,
+      "data": {
+        "official_name": "OpenSSH (portable)",
+        "description": "OpenSSH, the SSH client and server, portable release",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/openssh/openssh-portable"
+          }
+        ],
+        "purl": [
+          "pkg:github/openssh/openssh-portable"
+        ],
+        "cpe": [
+          "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "Official mirror; OpenSSH itself is developed in OpenBSD's tree.",
+        "examples": [
+          "openssh-portable"
+        ]
+      }
+    }
+  ]
+}

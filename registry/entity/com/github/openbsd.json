@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/openbsd",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "OpenBSD",
+  "notes": "GitHub organization openbsd. Each match node is one repository, secid:entity/github.com/openbsd/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/openbsd"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^src$"
+      ],
+      "description": "OpenBSD — The OpenBSD operating system source tree, including LibreSSL and OpenSSH",
+      "weight": 100,
+      "data": {
+        "official_name": "OpenBSD",
+        "description": "The OpenBSD operating system source tree, including LibreSSL and OpenSSH",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/openbsd/src"
+          }
+        ],
+        "purl": [
+          "pkg:github/openbsd/src"
+        ],
+        "cpe": [
+          "cpe:2.3:o:openbsd:openbsd:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "Read-only git conversion of OpenBSD's CVS repository.",
+        "examples": [
+          "src"
+        ]
+      }
+    }
+  ]
+}

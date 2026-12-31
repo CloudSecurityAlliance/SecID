@@ -3,11 +3,11 @@
   "namespace": "apple.com",
   "type": "entity",
   "status": "draft",
-  "status_notes": "Auto-generated stub from CVE CNA disclosure data. Identity metadata copied from the matching disclosure entry; match_nodes are empty pending human review to add product/service patterns. See companion secid:disclosure/apple.com/cna for the vulnerability-reporting program.",
+  "status_notes": "Auto-generated stub from CVE CNA disclosure data. Identity metadata copied from the matching disclosure entry; product nodes are added as they are researched (cryptography products added 2026-12-31, ADR-025). See companion secid:disclosure/apple.com/cna for the vulnerability-reporting program.",
   "official_name": "Apple Inc.",
   "common_name": null,
   "alternate_names": null,
-  "notes": "Organization with a CVE Numbering Authority (CNA) disclosure program. See secid:disclosure/apple.com/cna for vulnerability-reporting channels and contacts. This entity entry was auto-generated to ensure each CNA-vendor has a parallel identity record; the match_nodes array is empty pending human research into the vendor's specific products and services.",
+  "notes": "Organization with a CVE Numbering Authority (CNA) disclosure program. See secid:disclosure/apple.com/cna for vulnerability-reporting channels and contacts. This entity entry was auto-generated to ensure each CNA-vendor has a parallel identity record; product nodes are added as they are researched.",
   "wikidata": null,
   "wikipedia": null,
   "urls": [
@@ -16,5 +16,118 @@
       "url": "https://apple.com"
     }
   ],
-  "match_nodes": []
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^macos$"
+      ],
+      "description": "macOS — Apple's desktop operating system",
+      "weight": 100,
+      "data": {
+        "official_name": "macOS",
+        "description": "Apple's desktop operating system",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.apple.com/macos/"
+          }
+        ],
+        "cpe": [
+          "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+          "cpe:2.3:o:apple:mac_os_x:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "NVD names releases before Big Sur mac_os_x.",
+        "examples": [
+          "macos"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^ios$"
+      ],
+      "description": "iOS — Apple's mobile operating system",
+      "weight": 100,
+      "data": {
+        "official_name": "iOS",
+        "description": "Apple's mobile operating system",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.apple.com/ios/"
+          }
+        ],
+        "cpe": [
+          "cpe:2.3:o:apple:iphone_os:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "ios"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^corecrypto$"
+      ],
+      "description": "corecrypto — Apple's core cryptography library, under CommonCrypto, CryptoKit and the Security framework",
+      "weight": 100,
+      "data": {
+        "official_name": "corecrypto",
+        "description": "Apple's core cryptography library, under CommonCrypto, CryptoKit and the Security framework",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://developer.apple.com/security/"
+          }
+        ],
+        "examples": [
+          "corecrypto"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^cryptokit$"
+      ],
+      "description": "CryptoKit — Apple's Swift cryptography framework",
+      "weight": 100,
+      "data": {
+        "official_name": "CryptoKit",
+        "description": "Apple's Swift cryptography framework",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://developer.apple.com/documentation/cryptokit"
+          }
+        ],
+        "notes": "The open-source API counterpart is secid:entity/github.com/apple/swift-crypto.",
+        "examples": [
+          "cryptokit"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^safari$"
+      ],
+      "description": "Safari — Apple's web browser",
+      "weight": 100,
+      "data": {
+        "official_name": "Safari",
+        "description": "Apple's web browser",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://www.apple.com/safari/"
+          }
+        ],
+        "cpe": [
+          "cpe:2.3:a:apple:safari:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "safari"
+        ]
+      }
+    }
+  ]
 }

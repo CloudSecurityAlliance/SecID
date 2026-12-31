@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/weidai11",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "weidai11",
+  "notes": "GitHub account weidai11. Each match node is one repository, secid:entity/github.com/weidai11/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/weidai11"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^cryptopp$"
+      ],
+      "description": "Crypto++ — C++ class library of cryptographic schemes",
+      "weight": 100,
+      "data": {
+        "official_name": "Crypto++",
+        "description": "C++ class library of cryptographic schemes",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/weidai11/cryptopp"
+          }
+        ],
+        "purl": [
+          "pkg:github/weidai11/cryptopp"
+        ],
+        "cpe": [
+          "cpe:2.3:a:cryptopp:crypto\\+\\+:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "cryptopp"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/bcgit",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "Legion of the Bouncy Castle",
+  "notes": "GitHub organization bcgit. Each match node is one repository, secid:entity/github.com/bcgit/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/bcgit"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^bc-java$"
+      ],
+      "description": "Bouncy Castle Java — Bouncy Castle cryptography APIs and JCA/JCE provider for Java",
+      "weight": 100,
+      "data": {
+        "official_name": "Bouncy Castle Java",
+        "description": "Bouncy Castle cryptography APIs and JCA/JCE provider for Java",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/bcgit/bc-java"
+          }
+        ],
+        "purl": [
+          "pkg:github/bcgit/bc-java",
+          "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+          "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+          "pkg:maven/org.bouncycastle/bctls-jdk18on",
+          "pkg:maven/org.bouncycastle/bcpg-jdk18on",
+          "pkg:maven/org.bouncycastle/bcutil-jdk18on",
+          "pkg:maven/org.bouncycastle/bcprov-jdk15on"
+        ],
+        "cpe": [
+          "cpe:2.3:a:bouncycastle:bc-java:*:*:*:*:*:*:*:*",
+          "cpe:2.3:a:bouncycastle:legion-of-the-bouncy-castle-java-crytography-api:*:*:*:*:*:*:*:*",
+          "cpe:2.3:a:bouncycastle:bouncy_castle_for_java:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "Official mirror of bouncycastle.org's repository. NVD uses three CPE product names for it. The FIPS edition is a separate product (secid:entity/bouncycastle.org/bc-fips-java).",
+        "examples": [
+          "bc-java"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^bc-csharp$"
+      ],
+      "description": "Bouncy Castle C# (.NET) — Bouncy Castle cryptography library for .NET",
+      "weight": 100,
+      "data": {
+        "official_name": "Bouncy Castle C# (.NET)",
+        "description": "Bouncy Castle cryptography library for .NET",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/bcgit/bc-csharp"
+          }
+        ],
+        "purl": [
+          "pkg:github/bcgit/bc-csharp",
+          "pkg:nuget/BouncyCastle.Cryptography"
+        ],
+        "cpe": [
+          "cpe:2.3:a:bouncycastle:bc-csharp:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "Official mirror of bouncycastle.org's repository.",
+        "examples": [
+          "bc-csharp"
+        ]
+      }
+    }
+  ]
+}

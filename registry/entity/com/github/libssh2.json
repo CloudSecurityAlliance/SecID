@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/libssh2",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "libssh2",
+  "notes": "GitHub organization libssh2. Each match node is one repository, secid:entity/github.com/libssh2/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/libssh2"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^libssh2$"
+      ],
+      "description": "libssh2 — Client-side C library implementing SSH2",
+      "weight": 100,
+      "data": {
+        "official_name": "libssh2",
+        "description": "Client-side C library implementing SSH2",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/libssh2/libssh2"
+          }
+        ],
+        "purl": [
+          "pkg:github/libssh2/libssh2"
+        ],
+        "cpe": [
+          "cpe:2.3:a:libssh2:libssh2:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "libssh2"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/mbed-tls",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "Mbed TLS (Trusted Firmware)",
+  "notes": "GitHub organization mbed-tls. Each match node is one repository, secid:entity/github.com/mbed-tls/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/mbed-tls"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^mbedtls$"
+      ],
+      "description": "Mbed TLS — Portable TLS and X.509 library",
+      "weight": 100,
+      "data": {
+        "official_name": "Mbed TLS",
+        "description": "Portable TLS and X.509 library",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/mbed-tls/mbedtls"
+          }
+        ],
+        "purl": [
+          "pkg:github/mbed-tls/mbedtls"
+        ],
+        "cpe": [
+          "cpe:2.3:a:arm:mbed_tls:*:*:*:*:*:*:*:*",
+          "cpe:2.3:a:trustedfirmware:mbed_tls:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "mbedtls"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^tf-psa-crypto$"
+      ],
+      "description": "TF-PSA-Crypto — Implementation of the PSA Cryptography API, split out of Mbed TLS",
+      "weight": 100,
+      "data": {
+        "official_name": "TF-PSA-Crypto",
+        "description": "Implementation of the PSA Cryptography API, split out of Mbed TLS",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/mbed-tls/tf-psa-crypto"
+          }
+        ],
+        "purl": [
+          "pkg:github/mbed-tls/tf-psa-crypto"
+        ],
+        "examples": [
+          "tf-psa-crypto"
+        ]
+      }
+    }
+  ]
+}

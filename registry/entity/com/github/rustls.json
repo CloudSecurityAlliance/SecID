@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/rustls",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "rustls",
+  "notes": "GitHub organization rustls. Each match node is one repository, secid:entity/github.com/rustls/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/rustls"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^rustls$"
+      ],
+      "description": "rustls — TLS library written in Rust",
+      "weight": 100,
+      "data": {
+        "official_name": "rustls",
+        "description": "TLS library written in Rust",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/rustls/rustls"
+          }
+        ],
+        "purl": [
+          "pkg:github/rustls/rustls",
+          "pkg:cargo/rustls"
+        ],
+        "cpe": [
+          "cpe:2.3:a:rustls_project:rustls:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "rustls"
+        ]
+      }
+    }
+  ]
+}

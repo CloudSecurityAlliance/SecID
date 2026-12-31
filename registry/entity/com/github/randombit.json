@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/randombit",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "randombit",
+  "notes": "GitHub account randombit. Each match node is one repository, secid:entity/github.com/randombit/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/randombit"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^botan$"
+      ],
+      "description": "Botan — C++ cryptography and TLS library",
+      "weight": 100,
+      "data": {
+        "official_name": "Botan",
+        "description": "C++ cryptography and TLS library",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/randombit/botan"
+          }
+        ],
+        "purl": [
+          "pkg:github/randombit/botan"
+        ],
+        "cpe": [
+          "cpe:2.3:a:botan_project:botan:*:*:*:*:*:*:*:*"
+        ],
+        "examples": [
+          "botan"
+        ]
+      }
+    }
+  ]
+}

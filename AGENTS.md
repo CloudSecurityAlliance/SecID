@@ -21,7 +21,7 @@ Examples:
 
 ## Current Status: v1.0 (Live)
 
-The resolver is live at secid.cloudsecurityalliance.org with 2,298 namespaces across 10 types. The grammar, type list, and registry format are frozen for v1.0. Post-1.0 work continues on the Relationship Data Layer and Data Enrichment Layer (parallel research tracks).
+The resolver is live at secid.cloudsecurityalliance.org with 2,342 namespaces across 10 types. The grammar, type list, and registry format are frozen for v1.0. Post-1.0 work continues on the Relationship Data Layer and Data Enrichment Layer (parallel research tracks).
 
 **SecID's goal** (GOALS.md) is to list and link everything security-related and make it easy for AI to use, in four levels: link everything; rules and guidance for getting a copy; rules and guidance for processing it; processed copies of everything, as far as possible. **SecID 2.0 is in design.** v1.0 answers *where is it*. v2.0 answers *what is it* — the content itself, gathered and structured (available only internally for now), plus the toolchain that produces and verifies it. Every identifier is public in SecID-Links. Running SecID yourself (formerly v3.0) is a possible product, not a goal. Crucially for registry work: **2.0 adds nothing to the registry format.** The registry keeps holding identity, resolution, and disambiguation, and refers out to separate `SecID-Data-*` repositories (ADR-010).
 
@@ -134,7 +134,7 @@ For automated and agent code reviews (`codex review`, Claude Code Review via [`R
 
 ## Registry File Format
 
-**JSON (`.json`) is authoritative. YAML+Markdown (`.md`) is legacy and optional.** The resolver (SecID-Service, via the KV upload), the JSON Schema, and every CI gate read only `.json`; nothing reads `.md`. Every namespace has a `.json` file (all 2,298 namespaces). Only 122 legacy entries also have a `.md` companion — the rest are JSON-only, including everything bulk-generated (CNA disclosure entries, entity stubs). When a namespace has both and they disagree, the `.json` is what users get. See [REGISTRY-JSON-FORMAT.md](docs/reference/REGISTRY-JSON-FORMAT.md) for the format and [schemas/registry-namespace.schema.json](schemas/registry-namespace.schema.json) for validation.
+**JSON (`.json`) is authoritative. YAML+Markdown (`.md`) is legacy and optional.** The resolver (SecID-Service, via the KV upload), the JSON Schema, and every CI gate read only `.json`; nothing reads `.md`. Every namespace has a `.json` file (all 2,342 namespaces). Only 122 legacy entries also have a `.md` companion — the rest are JSON-only, including everything bulk-generated (CNA disclosure entries, entity stubs). When a namespace has both and they disagree, the `.json` is what users get. See [REGISTRY-JSON-FORMAT.md](docs/reference/REGISTRY-JSON-FORMAT.md) for the format and [schemas/registry-namespace.schema.json](schemas/registry-namespace.schema.json) for validation.
 
 One file per namespace containing all sources from that organization. There is no JSON template yet; the per-type `registry/<type>/_template.md` files describe the legacy YAML format. The practical starting point for a new `.json` file is an existing file of the same type (see "Key reference files" below).
 
@@ -298,9 +298,9 @@ Every registry namespace has a `.json` file; it is the only format the resolver 
 | Methodology | 25 |
 | Disclosure | 501 |
 | Regulation | 94 |
-| Entity | 1017 |
+| Entity | 1061 |
 | Reference | 287 |
-| **Total** | **2298** |
+| **Total** | **2342** |
 
 <!-- REGISTRY-COUNTS-END -->
 

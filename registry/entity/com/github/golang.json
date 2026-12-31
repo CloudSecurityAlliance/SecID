@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "namespace": "github.com/golang",
+  "type": "entity",
+  "status": "draft",
+  "status_notes": "Products named by their GitHub repository (ADR-025). Repositories checked via the GitHub API and CPE names via the NVD CPE API on 2026-12-31.",
+  "official_name": "The Go Programming Language",
+  "notes": "GitHub organization golang. Each match node is one repository, secid:entity/github.com/golang/<repo>, listing the PURLs and CPEs that name the same software.",
+  "urls": [
+    {
+      "type": "website",
+      "url": "https://github.com/golang"
+    }
+  ],
+  "match_nodes": [
+    {
+      "patterns": [
+        "(?i)^go$"
+      ],
+      "description": "Go — Go toolchain and standard library, including crypto/* (crypto/tls, crypto/mlkem)",
+      "weight": 100,
+      "data": {
+        "official_name": "Go",
+        "description": "Go toolchain and standard library, including crypto/* (crypto/tls, crypto/mlkem)",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/golang/go"
+          }
+        ],
+        "purl": [
+          "pkg:github/golang/go"
+        ],
+        "cpe": [
+          "cpe:2.3:a:golang:go:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "Official mirror of go.googlesource.com.",
+        "examples": [
+          "go"
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "(?i)^crypto$"
+      ],
+      "description": "Go supplementary cryptography libraries — golang.org/x/crypto: SSH, additional primitives",
+      "weight": 100,
+      "data": {
+        "official_name": "Go supplementary cryptography libraries",
+        "description": "golang.org/x/crypto: SSH, additional primitives",
+        "urls": [
+          {
+            "type": "website",
+            "url": "https://github.com/golang/crypto"
+          }
+        ],
+        "purl": [
+          "pkg:github/golang/crypto",
+          "pkg:golang/golang.org/x/crypto"
+        ],
+        "cpe": [
+          "cpe:2.3:a:golang:crypto:*:*:*:*:*:*:*:*"
+        ],
+        "notes": "Official mirror of go.googlesource.com.",
+        "examples": [
+          "crypto"
+        ]
+      }
+    }
+  ]
+}
