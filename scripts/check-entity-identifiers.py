@@ -61,18 +61,21 @@ FIELDS = ("purl", "cpe")
 PURL_TYPE = re.compile(r"^[a-z][a-z0-9.-]*$")
 # Canonical PURL: everything but these characters is percent-encoded.
 PURL_PATH_CHARS = r"[A-Za-z0-9._~:-]"
-PURL_QVAL_CHARS = r"[A-Za-z0-9._~:/-]"
+PURL_QVAL_CHARS = r"[A-Za-z0-9._~:-]"     # '/' in a qualifier value is encoded
 PCT = r"%[0-9A-Fa-f]{2}"
 PATH_SEGMENT = re.compile(rf"^(?:{PURL_PATH_CHARS}|{PCT})+$")
 QUAL_VALUE = re.compile(rf"^(?:{PURL_QVAL_CHARS}|{PCT})+$")
 QUAL_KEY = re.compile(r"^[a-z][a-z0-9._-]*$")
 NS_REQUIRED = {"github", "gitlab", "bitbucket", "maven", "deb", "rpm", "apk",
-               "golang", "swift", "composer", "alpm", "qpkg", "huggingface"}
+               "golang", "swift", "composer", "alpm", "qpkg", "huggingface", "git"}
+# Types whose namespace is exactly one segment (owner/repository).
+NS_SINGLE = {"github", "bitbucket"}
 NS_FORBIDDEN = {"pypi", "nuget", "cargo", "gem", "pub", "hackage", "cocoapods",
                 "conda", "cran", "oci"}
 # Types whose type definition makes namespace and name case-insensitive,
 # canonically lower-case.
-LOWER_CASE = {"github", "gitlab", "bitbucket", "pypi", "deb", "apk", "composer"}
+LOWER_CASE = {"github", "gitlab", "bitbucket", "pypi", "deb", "apk", "composer", "oci"}
+UNRESERVED_ENCODED = re.compile(r"%(?:[46][1-9A-Fa-f]|[57][0-9Aa]|3[0-9]|2[DEde]|5[Ff]|7[Ee])")
 
 
 def _decode(seg):
@@ -95,7 +98,7 @@ def _decode(seg):
 def _segment_problem(seg, what, allow_slash=False):
     if not seg:
         return f"has an empty {what} segment"
-    if not PATH_SEGMENT.match(seg):
+    if not PATH_SEGMENT.match(seg) or UNRESERVED_ENCODED.search(seg):
         return f"{what} segment {seg!r} is not canonically percent-encoded"
     decoded = _decode(seg)
     if decoded is None:
@@ -133,8 +136,15 @@ def purl_problem(p):
         return f"type {ptype} requires a namespace"
     if ptype in NS_FORBIDDEN and namespace:
         return f"type {ptype} has no namespace"
-    if ptype in LOWER_CASE and rest != rest.lower():
+    if ptype in NS_SINGLE and len(namespace) != 1:
+        return f"type {ptype} is <owner>/<repository> (a URL path pasted in?)"
+    if ptype == "npm" and namespace and not namespace[0].startswith("%40"):
+        return "npm scope must start with an encoded '@' (%40)"
+    decoded_rest = "/".join(_decode(x) for x in segs)
+    if ptype in LOWER_CASE and decoded_rest != decoded_rest.lower():
         return f"type {ptype} is canonically lower-case"
+    if ptype == "pypi" and re.search(r"[_.]", _decode(name)):
+        return "pypi names are canonically normalised: '-' for '_' and '.'"
     if has_q:
         keys = set()
         for pair in quals.split("&"):
@@ -146,7 +156,7 @@ def purl_problem(p):
             if key in keys:
                 return f"qualifier {key} appears twice"
             keys.add(key)
-            if not QUAL_VALUE.match(val) or _decode(val) is None:
+            if not QUAL_VALUE.match(val) or UNRESERVED_ENCODED.search(val) or _decode(val) is None:
                 return f"qualifier {key} value is not canonically percent-encoded"
     if has_sub:
         for seg in subpath.strip("/").split("/"):
@@ -296,12 +306,14 @@ GOOD_PURLS = [
     "pkg:maven/org.bouncycastle/bcprov-jdk18on",
     "pkg:npm/%40noble/post-quantum",
     "pkg:pypi/cryptography",
-    "pkg:generic/libssh?vcs_url=git%2Bhttps://git.libssh.org/projects/libssh.git",
+    "pkg:generic/libssh?vcs_url=git%2Bhttps:%2F%2Fgit.libssh.org%2Fprojects%2Flibssh.git",
     "pkg:golang/golang.org/x/crypto",
     "pkg:generic/foo#src/lib",
     "pkg:generic/foo%2Fbar",                # decoded slash allowed in a name
     "pkg:huggingface/google/bert",
-    "pkg:oci/debian?repository_url=docker.io/library",
+    "pkg:oci/debian?repository_url=docker.io%2Flibrary",
+    "pkg:deb/debian/libcrypto%2B%2B8t64",   # %2B is upper-case hex, name is lower-case
+    "pkg:gitlab/group/subgroup/project",    # gitlab allows subgroups
 ]
 BAD_PURLS = [
     "https://github.com/openssl/openssl",   # a URL
@@ -330,6 +342,13 @@ BAD_PURLS = [
     "pkg:oci/acme/image",                   # oci has no namespace
     "pkg:huggingface/bert",                 # huggingface needs a namespace
     "pkg:maven/org%2Fbouncycastle/bcprov",  # encoded slash in namespace
+    "pkg:oci/debian?repository_url=docker.io/library",  # '/' in qualifier not encoded
+    "pkg:github/openssl/%6fpen%73sl",       # unreserved characters encoded
+    "pkg:npm/noble/post-quantum",           # npm scope without %40
+    "pkg:github/openssl/openssl/tree/main", # URL path pasted as a PURL
+    "pkg:git/openssl",                      # git needs a host namespace
+    "pkg:pypi/typing_extensions",           # pypi not normalised
+    "pkg:oci/Debian",                       # oci is lower-case
 ]
 GOOD_CPES = [
     "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
