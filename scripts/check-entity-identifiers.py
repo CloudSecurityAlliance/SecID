@@ -129,7 +129,8 @@ def purl_problem(p):
         problem = _segment_problem(seg, "namespace")
         if problem:
             return problem
-    problem = _segment_problem(name, "name", allow_slash=True)
+    # Only generic names may hold a decoded '/'; elsewhere it hides a path.
+    problem = _segment_problem(name, "name", allow_slash=(ptype == "generic"))
     if problem:
         return problem
     if ptype in NS_REQUIRED and not namespace:
@@ -138,8 +139,8 @@ def purl_problem(p):
         return f"type {ptype} has no namespace"
     if ptype in NS_SINGLE and len(namespace) != 1:
         return f"type {ptype} is <owner>/<repository> (a URL path pasted in?)"
-    if ptype == "npm" and namespace and not namespace[0].startswith("%40"):
-        return "npm scope must start with an encoded '@' (%40)"
+    if ptype == "npm" and namespace and (len(namespace) != 1 or not namespace[0].startswith("%40")):
+        return "npm scope is one segment starting with an encoded '@' (%40)"
     decoded_rest = "/".join(_decode(x) for x in segs)
     if ptype in LOWER_CASE and decoded_rest != decoded_rest.lower():
         return f"type {ptype} is canonically lower-case"
@@ -155,6 +156,8 @@ def purl_problem(p):
                 return f"qualifier key {key!r} is not lower-case"
             if key in keys:
                 return f"qualifier {key} appears twice"
+            if key == "vers":
+                return "carries a version range (vers); versions belong in the data rows"
             keys.add(key)
             if not QUAL_VALUE.match(val) or UNRESERVED_ENCODED.search(val) or _decode(val) is None:
                 return f"qualifier {key} value is not canonically percent-encoded"
@@ -349,6 +352,10 @@ BAD_PURLS = [
     "pkg:git/openssl",                      # git needs a host namespace
     "pkg:pypi/typing_extensions",           # pypi not normalised
     "pkg:oci/Debian",                       # oci is lower-case
+    "pkg:pypi/cryptography?vers=vers:pypi%2F%3E%3D41.0.0",  # version range
+    "pkg:github/openssl/openssl%2Ftree%2Fmain",             # encoded path in name
+    "pkg:npm/%40noble%2Fpost-quantum",                      # scope hidden in name
+    "pkg:npm/%40a/b/c",                                     # two npm namespace segments
 ]
 GOOD_CPES = [
     "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
