@@ -1313,3 +1313,27 @@ generator or manifest, with `--check` catching registry-only drift (D5).
 - **Numbers up to a guessed limit** (any number, like the old `nsm-\d+`). Against: it confirms numbers that were never issued.
 
 **Consequences:** A new directive is not found until the list is refreshed and the highest number raised. Numbers inferred from the highest known one are a stated assumption (caveat `numbers-inferred` in the data set's `SOURCE.md`).
+
+---
+
+## ADR-025: Products and services are `entity` records named by their repository or vendor domain, carrying their PURLs and CPEs (#650)
+
+**Date:** 2026-12-31
+**Status:** Accepted. Kurt decided the naming (repository where possible, vendor domain otherwise) and that PURLs and CPEs go in the entity record (2026-12-31). The field shape, the validation rules and the handling of mirrors and multi-repository projects were decided by the AI.
+
+**Context:** SecID is building a data set of software and services that implement cryptography, and whether each supports post-quantum algorithms. NIST's CAVP and CMVP records alone name about 14,000 implementations from 1,623 vendors. Each row needs a stable name for the thing it describes. The standard identifiers each cover part of the space: a PURL names a package in one distribution channel, so one project has many; CPE coverage is uneven and has almost nothing for cloud services; neither covers SaaS well. The `entity` type already said it is for products "when PURL or SPDX identifiers aren't applicable".
+
+**Decision:**
+- **Every product or service gets an `entity` record.** Open-source software is named by its GitHub repository where one exists, `secid:entity/github.com/<org>/<repo>` (namespace `github.com/<org>`, one product node per repository). Everything else is named under the vendor's domain, `secid:entity/microsoft.com/<product>`.
+- **A project whose main repository is not on GitHub** uses its official GitHub mirror if it runs one (`github.com/openssh/openssh-portable`), and otherwise its own domain (`secid:entity/libssh.org/libssh`).
+- **The product node lists the standard identifiers that name the same thing** in `data.purl` and `data.cpe`, as arrays without versions: `"purl": ["pkg:github/openssl/openssl"]`, `"cpe": ["cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*"]`. Finding one thing by any of its names is identity and disambiguation, the registry's job, and the mapping changes rarely.
+- **Claims stay in the data repositories** (ADR-010): which versions support which algorithms, certificates and evidence. Version ranges live there too.
+- `scripts/check-entity-identifiers.py`, run in CI, checks both fields: arrays of unique strings, PURLs `pkg:<type>/<name>` without `@version`, CPEs as 13-component CPE 2.3 formatted strings with version `*` or `-`, and only on entity records.
+
+**Alternatives considered:**
+- **PURL alone as the identifier.** For: the industry standard for packages, read by SBOM and vulnerability tools. Against: one project has many PURLs, a distribution's package can differ from upstream, and products and services have none.
+- **A separate repository mapping projects to PURLs.** For: keeps the registry small. Against: a second place to look for something that is identity, not a claim.
+- **CPE as the anchor for commercial products.** For: what NVD and scanners use. Against: uneven coverage, inconsistent names, nothing for most cloud services. It is recorded as a cross-reference instead.
+- **Versioned PURLs and CPEs in the registry.** Against: the list would change with every release, and versions only matter next to the claim they qualify.
+
+**Consequences:** The registry gains many product nodes, starting with the major open-source cryptography libraries and the operating systems' cryptography stacks, then the vendors and implementations named by NIST. A repository renamed on GitHub keeps its SecID; the new name goes in `alternate_names` or a new node that points to the old one.

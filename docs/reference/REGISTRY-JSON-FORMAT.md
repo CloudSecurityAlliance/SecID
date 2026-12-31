@@ -1565,6 +1565,16 @@ Entity match_nodes may include these additional fields in `data`:
 | `issues_type` | string | SecID type this entity issues (`"advisory"`, `"weakness"`, `"ttp"`, `"control"`) |
 | `issues_namespace` | string | SecID namespace for those identifiers |
 | `established` | integer | Year the organization was established |
+| `purl` | array of strings | Package URLs that name the same software, without versions: `["pkg:github/openssl/openssl", "pkg:deb/debian/openssl"]` (ADR-025) |
+| `cpe` | array of strings | CPE 2.3 names for the same product, version `*` or `-`: `["cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*"]` (ADR-025) |
+
+`purl` and `cpe` let someone who arrives with a PURL from an SBOM, or a CPE from a scanner, find the entity. They name the product, not a release: version ranges belong in the data repositories, next to the claims they qualify. `scripts/check-entity-identifiers.py` checks them in CI.
+
+### Naming products and services (ADR-025)
+
+- **Open-source software is named by its GitHub repository** where one exists: `secid:entity/github.com/openssl/openssl` is namespace `github.com/openssl` (file `registry/entity/com/github/openssl.json`) with a product node `openssl`. One node per repository.
+- **A project whose main repository is elsewhere** uses its official GitHub mirror if it runs one (`github.com/openssh/openssh-portable`), and otherwise its own domain (`secid:entity/libssh.org/libssh`).
+- **Commercial products and services are named under the vendor's domain**: `secid:entity/microsoft.com/windows`, `secid:entity/aws.amazon.com/kms`.
 
 ### Example
 

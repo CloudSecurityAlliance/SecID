@@ -469,6 +469,10 @@ python3 scripts/check-canonical-names.py --self-test # verify the detector itsel
 python3 scripts/check-canonical-names.py --list      # list every offending node
 # Tracked debt lives in scripts/canonical-names-todo.json (stale entries fail the gate)
 
+# Entity identifier gate (CI check) — entity purl/cpe fields well-formed, unversioned (ADR-025)
+python3 scripts/check-entity-identifiers.py            # check the working tree
+python3 scripts/check-entity-identifiers.py --self-test # verify the detector itself
+
 # URL-template gate (CI check) — subpath URL templates must live in data.url
 python3 scripts/check-url-templates.py               # check the working tree
 python3 scripts/check-url-templates.py --self-test   # verify the detector itself
@@ -530,7 +534,7 @@ This is a **specification and data repository** — no build system and no compi
 
 | Job | Checks |
 |---|---|
-| `validate-schema` | `validate-registry-schema.py`, `validate-urls.py`, `validate-type-list.py`, `check-url-templates.py` (+ `--self-test`), `validate-version-aliases.py` |
+| `validate-schema` | `validate-registry-schema.py`, `validate-urls.py`, `validate-type-list.py`, `check-url-templates.py` (+ `--self-test`), `validate-version-aliases.py`, `check-entity-identifiers.py` (+ `--self-test`) |
 | `validate-subtypes` | `validate-subtypes.py` |
 | `validate-pattern-breadth` | `check-pattern-breadth.py` and `check-canonical-names.py`, each after its `--self-test` |
 | `tooling-tests` | `scripts/test_*.py` |
