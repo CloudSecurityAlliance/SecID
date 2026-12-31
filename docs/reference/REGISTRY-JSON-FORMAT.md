@@ -1565,6 +1565,24 @@ Entity match_nodes may include these additional fields in `data`:
 | `issues_type` | string | SecID type this entity issues (`"advisory"`, `"weakness"`, `"ttp"`, `"control"`) |
 | `issues_namespace` | string | SecID namespace for those identifiers |
 | `established` | integer | Year the organization was established |
+| `purl` | array of strings, or `null` | Package URLs for the same software, without versions: the project's repository and the packages it publishes itself, e.g. `["pkg:github/bcgit/bc-java", "pkg:maven/org.bouncycastle/bcprov-jdk18on"]` (ADR-025) |
+| `cpe` | array of strings, or `null` | CPE 2.3 names for the same product, version `*` or `-`: `["cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*"]` (ADR-025) |
+
+`purl` and `cpe` let someone who arrives with a PURL from an SBOM, or a CPE from a scanner, find the entity. They name the product, not a release: version ranges belong in the data repositories, next to the claims they qualify.
+
+- **Only identifiers for the same thing.** A distribution's repackaging (`pkg:deb/debian/openssl`) can carry patches and build options upstream does not, so it is a related package, not an alias. It belongs to the relationship and data layers, not to this list.
+- **`null` or `[]` means "looked, none exists"** (a SaaS product with no CPE); leaving the field out means "not yet researched", as everywhere in the registry.
+- **Syntax** follows the specifications: canonical PURLs (ECMA-427), CPE 2.3 formatted strings (NISTIR 7695). **SecID adds:** no PURL `@version`; CPE part `a`, `o` or `h`, a concrete vendor and product, version `*` or `-`.
+
+`scripts/check-entity-identifiers.py` checks the syntax and SecID's restrictions in CI. Whether an identifier really names the same thing (the project's own package, not a repackaging) cannot be checked mechanically: reviewers check it.
+
+Resolvers do not search these fields yet: today a PURL or CPE is found by reading the entity, not by looking it up. Reverse lookup (a PURL or CPE in, the entity out) is future resolver work.
+
+### Naming products and services (ADR-025)
+
+- **Open-source software is named by its GitHub repository** where one exists: `secid:entity/github.com/openssl/openssl` is namespace `github.com/openssl` (file `registry/entity/com/github/openssl.json`) with a product node `openssl`. One node per repository.
+- **A project whose main repository is elsewhere** uses its official GitHub mirror if it runs one (`github.com/openssh/openssh-portable`), and otherwise its own domain (`secid:entity/libssh.org/libssh`).
+- **Commercial products and services are named under the vendor's domain**: `secid:entity/microsoft.com/windows`, `secid:entity/aws.amazon.com/kms`.
 
 ### Example
 

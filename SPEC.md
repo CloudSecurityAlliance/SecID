@@ -532,7 +532,7 @@ secid:regulation/europa.eu/nis2                   # NIS2 Directive
 
 ### 3.8 Entity
 
-Organizations, products, services, platforms - stable anchors when PURL/SPDX are unavailable.
+Organizations, products, services, platforms - stable anchors. A product node lists the PURLs and CPEs that name the same thing in `data.purl` and `data.cpe` (ADR-025); open-source software is named by its repository, e.g. `secid:entity/github.com/openssl/openssl`.
 
 ```
 secid:entity/mitre.org/cve                     # CVE program (operated by MITRE)

@@ -108,6 +108,12 @@ jobs:
         run: python3 scripts/check-regulation-status.py --self-test
       - name: Validate dated regulation Status snapshots
         run: python3 scripts/check-regulation-status.py
+      # Entity product nodes may list the PURLs and CPEs that name the same
+      # software (#650); they must be well-formed and carry no version.
+      - name: Self-test the entity identifier check
+        run: python3 scripts/check-entity-identifiers.py --self-test
+      - name: Validate entity purl/cpe fields
+        run: python3 scripts/check-entity-identifiers.py
 
   validate-subtypes:
     name: validate-subtypes

@@ -1,6 +1,6 @@
 # Entity Type (`entity`)
 
-Identifiers for **vendors, products, and services** - stable anchors when PURL/SPDX are unavailable.
+Identifiers for **vendors, products, and services** - stable anchors. A product node lists the PURLs and CPEs that name the same thing (`data.purl`, `data.cpe`; ADR-025).
 
 ## Identifier Format
 
@@ -99,7 +99,7 @@ secid:entity/github.com/ghsa            # GitHub Security Advisories
 
 Use entity identifiers for:
 
-1. **Vendors and their products/services** that don't have PURL identifiers:
+1. **Vendors and their products/services**, including open-source software, named by its repository (`secid:entity/github.com/openssl/openssl`) with its PURLs listed in `data.purl` (ADR-025):
    - Cloud services (AWS S3, Azure Blob, GCP Cloud Storage)
    - Platforms (OpenShift, Kubernetes distributions)
    - AI models (GPT-4, Claude, Gemini)
@@ -113,7 +113,7 @@ Use entity identifiers for:
 
 ## When NOT to Use Entity Type
 
-- **Packages with PURL support**: Use `pkg:npm/lodash` not `secid:entity/npm/lodash`
+- **Package-manager namespaces**: never `secid:entity/npm/lodash`. The project gets an entity named by its repository (`secid:entity/github.com/lodash/lodash`), and `pkg:npm/lodash` goes in its `data.purl`
 - **Vulnerabilities**: Use `secid:advisory/...`
 - **Standards/frameworks**: Use `secid:control/...` for controls, `secid:weakness/...` for weakness taxonomies
 
